@@ -62,7 +62,7 @@ function wire(root, state, file, data) {
     data.rUrl = normalizeUrlLite(data.rUrl);
     writeForm(form, data);
     updateErrors(root, data);
-    updatePreview(root, data);
+    updatePreviewWithCommon(root, data);
   });
 
   root.querySelector("#btnCopyTag").addEventListener("click", async () => {
