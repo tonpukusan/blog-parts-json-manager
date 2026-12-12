@@ -89,6 +89,13 @@ export function renderList(root, state) {
 
       <input id="q" class="q" placeholder="検索（title / file / desc / URL）" />
 
+      <label class="small">並び順：</label>
+      <select id="sortMode">
+        <option value="title">タイトル順</option>
+        <option value="checkedAsc">確認が古い順（未記録優先）</option>
+        <option value="updatedDesc">更新が新しい順</option>
+      </select>
+
       <button id="btnSearch" type="submit">検索</button>
       <button id="btnClear" type="button">クリア</button>
       <button id="btnNew" type="button">新規</button>
@@ -105,6 +112,12 @@ export function renderList(root, state) {
   // restore draft UI
   brandEl.value = state.brandDraft || "";
   qEl.value = state.qDraft || "";
+  const sortEl = root.querySelector("#sortMode");
+  sortEl.value = state.sortMode || "title";
+  sortEl.addEventListener("change", (e) => {
+    state.sortMode = e.target.value;
+    applyFilterAndRender(root, state);
+  });
 
   brandEl.addEventListener("change", (e) => { state.brandDraft = e.target.value; });
   qEl.addEventListener("input", (e) => { state.qDraft = e.target.value; });
@@ -139,14 +152,33 @@ function applyFilterAndRender(root, state) {
   const brand = state.brandApplied || "";
   const cards = state.cards || [];
 
-  // タイトル辞書順（ja）で安定ソート
-  const sorted = [...cards].sort((a, b) => {
-    const at = String(a?.data?.title || "");
-    const bt = String(b?.data?.title || "");
-    const c = at.localeCompare(bt, "ja");
+  const byTitle = (a, b) => {
+    const c = String(a?.data?.title || "").localeCompare(String(b?.data?.title || ""), "ja");
     if (c !== 0) return c;
     return String(a?.file || "").localeCompare(String(b?.file || ""), "ja");
-  });
+  };
+  const dateKey = (x, key) => {
+    const v = x?.data?.[key];
+    return (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) ? v : "";
+  };
+  let sorted;
+  if (state.sortMode === "checkedAsc") {
+    sorted = [...cards].sort((a, b) => {
+      const ka = dateKey(a, "checkedAt"), kb = dateKey(b, "checkedAt");
+      if (!ka && kb) return -1;
+      if (ka && !kb) return 1;
+      if (ka !== kb) return ka < kb ? -1 : 1;
+      return byTitle(a, b);
+    });
+  } else if (state.sortMode === "updatedDesc") {
+    sorted = [...cards].sort((a, b) => {
+      const ka = dateKey(a, "updatedAt"), kb = dateKey(b, "updatedAt");
+      if (ka !== kb) return ka > kb ? -1 : 1;
+      return byTitle(a, b);
+    });
+  } else {
+    sorted = [...cards].sort(byTitle);
+  }
 
   const filtered = sorted.filter((x) => {
     if (!x) return false;
@@ -215,7 +247,7 @@ function cardHtml(state, x) {
       <div class="card-head">
         <div>
           <div class="card-title">${esc(title)}</div>
-          <div class="card-file">${esc(x.file)}</div>
+          <div class="card-file">${esc(x.file)} ${checkedBadge(x)}</div>
         </div>
         <div class="card-actions">
           <button type="button" data-act="copy-embed" data-file="${esc(x.file)}">埋め込みタグ</button>
@@ -235,4 +267,14 @@ function cardHtml(state, x) {
       </div>
     </div>
   `;
+}
+
+function checkedBadge(x) {
+  const v = x.data?.checkedAt;
+  if (!(typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v))) {
+    return `<span class="badge badge-none">未確認（記録なし）</span>`;
+  }
+  const days = Math.floor((Date.now() - Date.parse(v + "T00:00:00")) / 86400000);
+  const cls = days >= 365 ? "badge-old" : days >= 180 ? "badge-mid" : "badge-ok";
+  return `<span class="badge ${cls}">確認 ${esc(v)}（${days}日前）</span>`;
 }
