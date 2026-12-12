@@ -1,5 +1,5 @@
 // ui_edit.js (DIV preview version)
-import { validateKattene } from "./validate.js";
+import { validateKattene, todayString } from "./validate.js";
 import { normalizeAmazonUrl, normalizeUrlLite } from "./normalize.js";
 import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
@@ -27,7 +27,9 @@ export function renderNew(root, state) {
     yUrl: "",
     rUrl: "",
     btnStyle: "__three",
-    desc: ""
+    desc: "",
+    updatedAt: todayString(),
+    checkedAt: todayString()
   };
   const defaultFile = "new_item.json";
 
@@ -74,11 +76,13 @@ function wire(root, state, file, data) {
 
   root.querySelector("#btnDownload").addEventListener("click", () => {
     readForm(form, data);
+    data.updatedAt = todayString();
     const errs = validateKattene(data);
     if (errs.length) {
       alert("エラーがあります：\n- " + errs.join("\n- "));
       return;
     }
+    writeForm(form, data);
     const fname = currentFilename(root, file);
     downloadJson(fname, data);
   });
@@ -92,6 +96,7 @@ function wire(root, state, file, data) {
       }
 
       readForm(form, data);
+      data.updatedAt = todayString();
       const errs = validateKattene(data);
       if (errs.length) {
         alert("エラーがあります：\n- " + errs.join("\n- "));
@@ -104,6 +109,7 @@ function wire(root, state, file, data) {
         btnSaveLocal.disabled = true;
         btnSaveLocal.textContent = "保存中…";
 
+        writeForm(form, data);
         const saved = await saveJsonToProducts(fname, data);
 
         btnSaveLocal.textContent = "保存しました";
@@ -118,6 +124,17 @@ function wire(root, state, file, data) {
       } finally {
         btnSaveLocal.disabled = false;
       }
+    });
+  }
+
+  const btnChecked = root.querySelector("#btnChecked");
+  if (btnChecked) {
+    btnChecked.addEventListener("click", () => {
+      readForm(form, data);
+      data.checkedAt = todayString();
+      writeForm(form, data);
+      updateErrors(root, data);
+      flash(btnChecked, "確認済みにしました（保存で確定）");
     });
   }
 
@@ -232,6 +249,20 @@ function buildFormHtml(file, data, notes = [], isNew = false) {
         <input name="rUrl" value="${escapeAttr(data.rUrl || "")}" />
       </div>
 
+      <div class="row-dates">
+        <div>
+          <label class="small">updatedAt（保存時に自動更新）</label><br>
+          <input name="updatedAt" value="${escapeAttr(data.updatedAt || "")}" placeholder="YYYY-MM-DD" />
+        </div>
+        <div>
+          <label class="small">checkedAt（最終確認日）</label><br>
+          <input name="checkedAt" value="${escapeAttr(data.checkedAt || "")}" placeholder="YYYY-MM-DD" />
+        </div>
+        <div>
+          <button type="button" id="btnChecked">今日確認済みにする</button>
+        </div>
+      </div>
+
       <div class="row-1col">
         <label class="small">desc</label><br>
         <textarea name="desc">${escapeHtml(data.desc || "")}</textarea>
@@ -256,6 +287,7 @@ function readForm(form, data) {
   const fd = new FormData(form);
   for (const [k, v] of fd.entries()) {
     if (k === "imgWidth") data[k] = v === "" ? 200 : Number(v);
+    else if ((k === "updatedAt" || k === "checkedAt") && String(v).trim() === "") delete data[k];
     else data[k] = String(v);
   }
 }
@@ -269,6 +301,8 @@ function writeForm(form, data) {
   form.yUrl.value = data.yUrl || "";
   form.rUrl.value = data.rUrl || "";
   form.desc.value = data.desc || "";
+  if (form.updatedAt) form.updatedAt.value = data.updatedAt || "";
+  if (form.checkedAt) form.checkedAt.value = data.checkedAt || "";
 }
 
 function updateErrors(root, data) {
