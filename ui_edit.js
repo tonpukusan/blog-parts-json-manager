@@ -1,6 +1,6 @@
 // ui_edit.js (DIV preview version)
-import { validateKattene, todayString } from "./validate.js";
-import { normalizeAmazonUrl, normalizeUrlLite } from "./normalize.js";
+import { validateKattene, validateFilename, DEFAULT_FILENAME, todayString } from "./validate.js";
+import { normalizeAmazonUrl, normalizeUrlLite, stripAffiliateParams, detectAffiliateUrls } from "./normalize.js";
 import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
 import { isSupported as fsSupported, saveJsonToProducts } from "./fs_access.js";
@@ -15,7 +15,7 @@ export function renderEdit(root, state, file) {
   }
   const data = structuredClone(item.data || {});
   root.innerHTML = buildFormHtml(file, data, [], false);
-  wire(root, state, file, data);
+  wire(root, state, file, data, false);
 }
 
 export function renderNew(root, state) {
@@ -31,7 +31,7 @@ export function renderNew(root, state) {
     updatedAt: todayString(),
     checkedAt: todayString()
   };
-  const defaultFile = "new_item.json";
+  const defaultFile = DEFAULT_FILENAME;
 
   root.innerHTML = buildFormHtml(
     defaultFile,
@@ -43,10 +43,10 @@ export function renderNew(root, state) {
     true
   );
 
-  wire(root, state, defaultFile, data);
+  wire(root, state, defaultFile, data, true);
 }
 
-function wire(root, state, file, data) {
+function wire(root, state, file, data, isNew) {
   const form = root.querySelector("form");
 
   const refresh = () => {
@@ -59,9 +59,9 @@ function wire(root, state, file, data) {
 
   root.querySelector("#btnNormalize").addEventListener("click", () => {
     readForm(form, data);
-    data.aUrl = normalizeAmazonUrl(data.aUrl);
-    data.yUrl = normalizeUrlLite(data.yUrl);
-    data.rUrl = normalizeUrlLite(data.rUrl);
+    data.aUrl = normalizeAmazonUrl(stripAffiliateParams(data.aUrl));
+    data.yUrl = normalizeUrlLite(stripAffiliateParams(data.yUrl));
+    data.rUrl = normalizeUrlLite(stripAffiliateParams(data.rUrl));
     writeForm(form, data);
     updateErrors(root, data);
     updatePreviewWithCommon(root, data);
@@ -76,6 +76,8 @@ function wire(root, state, file, data) {
 
   root.querySelector("#btnDownload").addEventListener("click", () => {
     readForm(form, data);
+    if (!preSaveCheck(root, state, file, data, isNew)) return;
+    writeForm(form, data);
     data.updatedAt = todayString();
     const errs = validateKattene(data);
     if (errs.length) {
@@ -96,6 +98,8 @@ function wire(root, state, file, data) {
       }
 
       readForm(form, data);
+      if (!preSaveCheck(root, state, file, data, isNew)) return;
+      writeForm(form, data);
       data.updatedAt = todayString();
       const errs = validateKattene(data);
       if (errs.length) {
@@ -146,6 +150,55 @@ function wire(root, state, file, data) {
   writeForm(form, data);
   updateErrors(root, data);
   updatePreviewWithCommon(root, data);
+}
+
+
+/**
+ * 保存・ダウンロード前の誤入力チェック。続行してよければ true。
+ * - 新規時: ファイル名（デフォルトのまま/形式）はブロック、既存名との重複は強めの確認
+ * - アフィリエイト化URL: 変換可能なものは自動変換を提案、変換不可は警告のうえ確認
+ */
+function preSaveCheck(root, state, file, data, isNew) {
+  if (isNew) {
+    const rawName = (root.querySelector("#filename")?.value || "").trim();
+    const nameErrs = validateFilename(rawName);
+    if (nameErrs.length) {
+      alert("ファイル名を確認してください：\n- " + nameErrs.join("\n- "));
+      root.querySelector("#filename")?.focus();
+      return false;
+    }
+    const fname = currentFilename(root, file);
+    const existing = (state.cards || []).find((c) => c && c.file === fname);
+    const inManifest = (state.manifest?.files || []).includes(fname);
+    if (existing || inManifest) {
+      const title = existing?.data?.title || "(タイトル不明)";
+      const ok = confirm(
+        `ファイル名「${fname}」は既に存在します。\n` +
+        `既存の商品: ${title}\n\n` +
+        "このまま保存すると既存JSONを上書きします。本当に上書きしますか？"
+      );
+      if (!ok) return false;
+    }
+  }
+
+  const affiliate = detectAffiliateUrls(data);
+  if (affiliate.length) {
+    const lines = affiliate.map((a) =>
+      `- ${a.field}: ${a.reason}` + (a.fixed ? "\n  → ソースURLへ変換できます" : "\n  → 自動変換できません（手動でソースURLに直してください）")
+    );
+    const ok = confirm(
+      "アフィリエイト化されたURLが含まれています。\n" +
+      "JSONにはソースURLのみを入れ、アフィリエイト化は表示時に行う設計です。\n\n" +
+      lines.join("\n") +
+      "\n\nOK: 変換できるものはソースURLへ変換して保存を続けます（変換できないものはそのまま）\n" +
+      "キャンセル: 保存を中止します"
+    );
+    if (!ok) return false;
+    for (const a of affiliate) {
+      if (a.fixed) data[a.field] = a.fixed;
+    }
+  }
+  return true;
 }
 
 function updatePreviewWithCommon(root, data) {
