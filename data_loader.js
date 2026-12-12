@@ -5,6 +5,49 @@ export async function loadManifest(url) {
 }
 
 /**
+ * 高速化: 全productsを束ねた products-index.json を1回fetchする。
+ * manifest.json の隣（managerリポジトリ）に置く想定。
+ * 無ければ null を返し、呼び出し側は従来の個別fetchにフォールバックする。
+ * 形式: { generatedAt, baseUrl, count, items: [{ file, data }] }
+ */
+export async function loadProductsIndex(url = "products-index.json") {
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) return null;
+    const idx = await r.json();
+    if (!idx || !Array.isArray(idx.items)) return null;
+    return idx;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 索引からカード配列を作る。manifestが正:
+ * - 索引にあって manifest に無いファイルは除外
+ * - manifest にあって索引に無いファイルは missing として返す
+ *   （呼び出し側がその分だけ個別fetchして補う）
+ */
+export function cardsFromIndex(manifest, index) {
+  const baseUrl = manifest.baseUrl;
+  const files = manifest.files || [];
+  const byFile = new Map();
+  for (const item of index.items || []) {
+    if (item && item.file) byFile.set(item.file, item.data ?? {});
+  }
+  const cards = [];
+  const missing = [];
+  for (const file of files) {
+    if (byFile.has(file)) {
+      cards.push({ file, url: baseUrl + file, data: byFile.get(file) });
+    } else {
+      missing.push(file);
+    }
+  }
+  return { cards, missing };
+}
+
+/**
  * 既存互換: 全件を逐次fetch（遅いがシンプル）
  */
 export async function loadAllCards(manifest) {
@@ -31,7 +74,8 @@ export async function loadAllCards(manifest) {
  */
 export async function loadCardsProgressive(manifest, onBatch, opts = {}) {
   const baseUrl = manifest.baseUrl;
-  const files = manifest.files || [];
+  // opts.files を渡すと、そのファイルだけ取得する（索引未収録分の補完用）
+  const files = opts.files || manifest.files || [];
 
   const concurrency = Math.max(1, opts.concurrency ?? 6);
   const batchSize = Math.max(1, opts.batchSize ?? 20);

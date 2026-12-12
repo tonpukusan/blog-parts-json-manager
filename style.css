@@ -257,3 +257,23 @@ textarea[name="desc"]{
 /* ===== defect badges / quick action ===== */
 .badge-defect-strong{ background:#c0392b; color:#fff; border-color:#c0392b; font-weight:700; }
 .badge-defect-weak{ background:#fff8e6; color:#8a6d00; border-color:#e3cf8f; }
+
+/* ===== usage badge / modal ===== */
+.badge-usage{ background:#e8f0fe; color:#1a56db; border-color:#bcd0f5; }
+.badge-usage-none{ background:#f3e8fd; color:#6b21a8; border-color:#d8b4fe; font-weight:700; }
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.45);
+  display:flex; align-items:flex-start; justify-content:center;
+  padding:40px 16px; z-index:1000; overflow-y:auto;
+}
+.modal-box{
+  background:#fff; border-radius:10px; max-width:860px; width:100%;
+  padding:16px 20px; box-shadow:0 10px 40px rgba(0,0,0,.25);
+}
+.modal-head{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.modal-body{ margin-top:12px; }
+.usage-table{ width:100%; border-collapse:collapse; font-size:13px; }
+.usage-table th, .usage-table td{
+  border-bottom:1px solid var(--border, #ddd); padding:6px 8px; text-align:left; vertical-align:top;
+}
+.usage-table th{ background:#f7f7f7; }

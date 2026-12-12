@@ -4,6 +4,7 @@ import { normalizeAmazonUrl, normalizeUrlLite, stripAffiliateParams, detectAffil
 import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
 import { isSupported as fsSupported, saveJsonToProducts } from "./fs_access.js";
+import { showUsageModal, usageCount } from "./usage.js";
 
 // ★ 追加（common.jsから）
 
@@ -141,6 +142,11 @@ function wire(root, state, file, data, isNew) {
       flash(btnChecked, "確認済みにしました（保存で確定）");
     });
   }
+
+  root.querySelector("#btnUsage").addEventListener("click", () => {
+    if (isNew) { alert("新規作成中のパーツはまだ利用先がありません。"); return; }
+    showUsageModal(state, file, data.title || "");
+  });
 
   root.querySelector("#btnBack").addEventListener("click", () => {
     location.hash = "#/";
@@ -325,6 +331,7 @@ function buildFormHtml(file, data, notes = [], isNew = false) {
     <div class="primary-actions">
       <button type="button" id="btnNormalize">URL正規化</button>
       <button type="button" id="btnCopyTag">埋め込みタグをコピー</button>
+      <button type="button" id="btnUsage">利用先記事確認</button>
       <button type="button" id="btnDownload">JSONをダウンロード</button>
       <button type="button" id="btnSaveLocal">PCへ保存（products）</button>
     </div>
