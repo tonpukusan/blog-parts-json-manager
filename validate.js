@@ -29,3 +29,23 @@ export function todayString() {
   const dd = String(d.getDate()).padStart(2, "0");
   return `${d.getFullYear()}-${mm}-${dd}`;
 }
+
+export const DEFAULT_FILENAME = "new_item.json";
+
+/** 新規作成時のファイル名チェック。問題があればエラーメッセージ配列を返す */
+export function validateFilename(rawName) {
+  const errs = [];
+  const name = String(rawName ?? "").trim();
+  if (!name) {
+    errs.push("ファイル名が空です");
+    return errs;
+  }
+  const withExt = name.endsWith(".json") ? name : name + ".json";
+  if (withExt === DEFAULT_FILENAME) {
+    errs.push(`ファイル名がデフォルト（${DEFAULT_FILENAME}）のままです。商品が分かる名前に変更してください`);
+  }
+  if (!/^[a-z0-9][a-z0-9_-]*\.json$/.test(withExt)) {
+    errs.push("ファイル名は英小文字・数字・_・- のみで、.json 拡張子にしてください（例: shimano_exsence_genos_s96m_rf.json）");
+  }
+  return errs;
+}

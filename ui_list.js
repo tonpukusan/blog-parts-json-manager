@@ -1,6 +1,13 @@
 // ui_list.js (FULL REPLACE)
 import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
+import { todayString } from "./validate.js";
+import { detectAffiliateUrls } from "./normalize.js";
+import {
+  isSupported as fsSupported,
+  getProductsDirHandle,
+  saveJsonToProducts
+} from "./fs_access.js";
 
 /** HTML escape */
 function esc(s) {
@@ -216,6 +223,11 @@ function applyFilterAndRender(root, state) {
         return;
       }
 
+      if (act === "mark-checked") {
+        await markCheckedToday(root, state, item, btn);
+        return;
+      }
+
       let text = "";
       if (act === "copy-embed") text = buildEmbedTag(state.manifest.baseUrl, file);
       if (act === "copy-aurl") text = item.data?.aUrl || "";
@@ -247,11 +259,14 @@ function cardHtml(state, x) {
       <div class="card-head">
         <div>
           <div class="card-title">${esc(title)}</div>
-          <div class="card-file">${esc(x.file)} ${checkedBadge(x)}</div>
+          <div class="card-file">${esc(x.file)} ${checkedBadge(x)} ${defectBadges(x)}</div>
         </div>
         <div class="card-actions">
           <button type="button" data-act="copy-embed" data-file="${esc(x.file)}">埋め込みタグ</button>
           <button type="button" data-act="edit" data-file="${esc(x.file)}">編集</button>
+          ${x.data?.checkedAt === todayString()
+            ? `<button type="button" disabled>今日確認済み</button>`
+            : `<button type="button" data-act="mark-checked" data-file="${esc(x.file)}">今日確認済みにする</button>`}
         </div>
       </div>
 
@@ -277,4 +292,66 @@ function checkedBadge(x) {
   const days = Math.floor((Date.now() - Date.parse(v + "T00:00:00")) / 86400000);
   const cls = days >= 365 ? "badge-old" : days >= 180 ? "badge-mid" : "badge-ok";
   return `<span class="badge ${cls}">確認 ${esc(v)}（${days}日前）</span>`;
+}
+
+/** 不備バッジ: 必須欠落は強め、任意欠落は弱め */
+function defectBadges(x) {
+  if (!x.data || x.data._error) return "";
+  const empty = (v) => v === undefined || v === null || String(v).trim() === "";
+  const strong = [];
+  const weak = [];
+  if (empty(x.data.title)) strong.push("title空");
+  if (empty(x.data.imgUrl)) strong.push("imgUrl空");
+  if (empty(x.data.aUrl)) strong.push("aUrl空");
+  if (empty(x.data.desc)) weak.push("desc空");
+  if (empty(x.data.yUrl)) weak.push("yUrl空");
+  if (empty(x.data.rUrl)) weak.push("rUrl空");
+  // アフィリエイト化URLの可視化（設計ポリシー違反）
+  for (const a of detectAffiliateUrls(x.data)) {
+    if (a.field === "rUrl") strong.push("楽天短縮URL");
+    else strong.push(`${a.field}アフィリ`);
+  }
+  return [
+    ...strong.map((t) => `<span class="badge badge-defect-strong">${esc(t)}</span>`),
+    ...weak.map((t) => `<span class="badge badge-defect-weak">${esc(t)}</span>`)
+  ].join(" ");
+}
+
+/** 一覧から checkedAt / updatedAt を当日にして保存する */
+async function markCheckedToday(root, state, item, btn) {
+  const title = item.data?.title || "(タイトル未設定)";
+
+  // 保存先フォルダ未設定・未対応ブラウザでは編集画面へ誘導する
+  const dir = fsSupported() ? await getProductsDirHandle().catch(() => null) : null;
+  if (!dir) {
+    const goEdit = confirm(
+      "保存先フォルダが未設定のため、一覧から直接保存できません。\n" +
+      "画面上部の「保存先フォルダを設定」で products フォルダを選択するか、編集画面で保存してください。\n\n" +
+      "この商品の編集画面を開きますか？"
+    );
+    if (goEdit) location.hash = `#/edit?file=${encodeURIComponent(item.file)}`;
+    return;
+  }
+
+  // 誤クリック防止の確認
+  if (!confirm(`「${title}」\n(${item.file})\nを今日確認済みにして保存しますか？`)) return;
+
+  const old = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "保存中…";
+  try {
+    const data = structuredClone(item.data || {});
+    delete data._error;
+    data.checkedAt = todayString();
+    data.updatedAt = todayString();
+    await saveJsonToProducts(item.file, data);
+    item.data = data;
+    btn.textContent = "保存しました";
+    // フィードバックを見せてから再描画（古い順ソートではカードが後ろへ移動する）
+    setTimeout(() => applyFilterAndRender(root, state), 800);
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = old;
+    alert("保存に失敗しました: " + (e?.message || e));
+  }
 }

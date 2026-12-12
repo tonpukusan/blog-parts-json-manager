@@ -253,3 +253,7 @@ textarea[name="desc"]{
 .badge-ok{ background:#e8f6ec; color:#1c5c2e; border-color:#b5dec0; }
 .row-dates{ display:grid; grid-template-columns: 180px 180px auto; gap:10px; align-items:end; }
 .row-dates input{ width:160px; }
+
+/* ===== defect badges / quick action ===== */
+.badge-defect-strong{ background:#c0392b; color:#fff; border-color:#c0392b; font-weight:700; }
+.badge-defect-weak{ background:#fff8e6; color:#8a6d00; border-color:#e3cf8f; }
