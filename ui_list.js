@@ -3,6 +3,7 @@ import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
 import { todayString } from "./validate.js";
 import { detectAffiliateUrls } from "./normalize.js";
+import { usageBadge, usageCount, showUsageModal } from "./usage.js";
 import {
   isSupported as fsSupported,
   getProductsDirHandle,
@@ -85,6 +86,7 @@ export function renderList(root, state) {
     <div class="list-toolbar">
       <span class="pill small">${esc(loadingText)}</span>
       <span id="count" class="small"></span>
+      <span class="small">${esc(indexInfoText(state))}</span>
     </div>
 
     <form id="searchForm" class="list-toolbar">
@@ -101,6 +103,8 @@ export function renderList(root, state) {
         <option value="title">タイトル順</option>
         <option value="checkedAsc">確認が古い順（未記録優先）</option>
         <option value="updatedDesc">更新が新しい順</option>
+        <option value="usageDesc">利用が多い順</option>
+        <option value="usageAsc">利用が少ない順（未使用優先）</option>
       </select>
 
       <button id="btnSearch" type="submit">検索</button>
@@ -177,6 +181,15 @@ function applyFilterAndRender(root, state) {
       if (ka !== kb) return ka < kb ? -1 : 1;
       return byTitle(a, b);
     });
+  } else if (state.sortMode === "usageDesc" || state.sortMode === "usageAsc") {
+    const dir = state.sortMode === "usageDesc" ? -1 : 1;
+    sorted = [...cards].sort((a, b) => {
+      const na = usageCount(state, a.file), nb = usageCount(state, b.file);
+      // 索引が無い場合はタイトル順にフォールバック
+      if (na === null || nb === null) return byTitle(a, b);
+      if (na !== nb) return (na - nb) * dir;
+      return byTitle(a, b);
+    });
   } else if (state.sortMode === "updatedDesc") {
     sorted = [...cards].sort((a, b) => {
       const ka = dateKey(a, "updatedAt"), kb = dateKey(b, "updatedAt");
@@ -223,6 +236,11 @@ function applyFilterAndRender(root, state) {
         return;
       }
 
+      if (act === "usage") {
+        showUsageModal(state, file, item.data?.title || "");
+        return;
+      }
+
       if (act === "mark-checked") {
         await markCheckedToday(root, state, item, btn);
         return;
@@ -242,6 +260,18 @@ function applyFilterAndRender(root, state) {
   });
 }
 
+/** 索引の鮮度表示（高速化索引・利用先索引） */
+function indexInfoText(state) {
+  const parts = [];
+  parts.push(state.productsIndexGeneratedAt
+    ? `商品索引: ${state.productsIndexGeneratedAt}`
+    : "商品索引: なし（個別取得）");
+  parts.push(state.usageIndex?.generatedAt
+    ? `利用先索引: ${state.usageIndex.generatedAt}`
+    : "利用先索引: なし");
+  return parts.join(" / ");
+}
+
 function cardHtml(state, x) {
   const title = x.data?.title || "(タイトル未設定)";
   const imgUrl = (x.data?.imgUrl || "").trim();
@@ -259,11 +289,12 @@ function cardHtml(state, x) {
       <div class="card-head">
         <div>
           <div class="card-title">${esc(title)}</div>
-          <div class="card-file">${esc(x.file)} ${checkedBadge(x)} ${defectBadges(x)}</div>
+          <div class="card-file">${esc(x.file)} ${usageBadge(state, x.file)} ${checkedBadge(x)} ${defectBadges(x)}</div>
         </div>
         <div class="card-actions">
           <button type="button" data-act="copy-embed" data-file="${esc(x.file)}">埋め込みタグ</button>
           <button type="button" data-act="edit" data-file="${esc(x.file)}">編集</button>
+          <button type="button" data-act="usage" data-file="${esc(x.file)}">利用先記事確認</button>
           ${x.data?.checkedAt === todayString()
             ? `<button type="button" disabled>今日確認済み</button>`
             : `<button type="button" data-act="mark-checked" data-file="${esc(x.file)}">今日確認済みにする</button>`}

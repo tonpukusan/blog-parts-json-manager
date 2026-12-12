@@ -1,4 +1,5 @@
-import { loadManifest, loadCardsProgressive } from "./data_loader.js";
+import { loadManifest, loadCardsProgressive, loadProductsIndex, cardsFromIndex } from "./data_loader.js";
+import { loadUsageIndex } from "./usage.js";
 import { renderList } from "./ui_list.js";
 import { renderEdit, renderNew } from "./ui_edit.js";
 
@@ -14,7 +15,9 @@ const state = {
   cards: [],
   loading: false,
   loaded: 0,
-  total: 0
+  total: 0,
+  productsIndexGeneratedAt: null, // 高速化索引の生成日時（無ければnull）
+  usageIndex: null // 利用先逆引き索引（無ければnull）
 };
 
 const appEl = document.getElementById("app");
@@ -97,23 +100,41 @@ async function boot() {
   route();
   await renderFsBar();
 
-  // manifest → progressive load
-  state.manifest = await loadManifest("manifest.json");
+  // manifest と高速化索引を並行取得
+  const [manifest, productsIndex] = await Promise.all([
+    loadManifest("manifest.json"),
+    loadProductsIndex("products-index.json")
+  ]);
+  state.manifest = manifest;
   state.total = (state.manifest.files || []).length;
 
-  await loadCardsProgressive(
-    state.manifest,
-    (batch) => {
-      state.cards.push(...batch);
-      state.loaded = state.cards.length;
+  // 利用先索引は表示をブロックしない（取れたら再描画）
+  loadUsageIndex(state.manifest).then((idx) => {
+    state.usageIndex = idx;
+    if (isListRoute()) route();
+  });
 
-      // ui_list がキャッシュ持つ場合に備えて
-      state._brandCacheReady = false;
+  const onBatch = (batch) => {
+    state.cards.push(...batch);
+    state.loaded = state.cards.length;
+    state._brandCacheReady = false;
+    if (isListRoute()) route();
+  };
 
-      if (isListRoute()) route();
-    },
-    { concurrency: 6, batchSize: 20 }
-  );
+  if (productsIndex) {
+    // 高速パス: 索引1回fetchで全件表示。未収録分だけ個別fetchで補う
+    state.productsIndexGeneratedAt = productsIndex.generatedAt || null;
+    const { cards, missing } = cardsFromIndex(state.manifest, productsIndex);
+    onBatch(cards);
+    if (missing.length > 0) {
+      await loadCardsProgressive(state.manifest, onBatch,
+        { concurrency: 6, batchSize: 20, files: missing });
+    }
+  } else {
+    // フォールバック: 従来の個別fetch（progressive）
+    await loadCardsProgressive(state.manifest, onBatch,
+      { concurrency: 6, batchSize: 20 });
+  }
 
   state.loading = false;
   if (isListRoute()) route();
