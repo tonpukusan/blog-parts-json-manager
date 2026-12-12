@@ -2,6 +2,7 @@
 import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
 import { todayString } from "./validate.js";
+import { detectAffiliateUrls } from "./normalize.js";
 import {
   isSupported as fsSupported,
   getProductsDirHandle,
@@ -305,6 +306,11 @@ function defectBadges(x) {
   if (empty(x.data.desc)) weak.push("desc空");
   if (empty(x.data.yUrl)) weak.push("yUrl空");
   if (empty(x.data.rUrl)) weak.push("rUrl空");
+  // アフィリエイト化URLの可視化（設計ポリシー違反）
+  for (const a of detectAffiliateUrls(x.data)) {
+    if (a.field === "rUrl") strong.push("楽天短縮URL");
+    else strong.push(`${a.field}アフィリ`);
+  }
   return [
     ...strong.map((t) => `<span class="badge badge-defect-strong">${esc(t)}</span>`),
     ...weak.map((t) => `<span class="badge badge-defect-weak">${esc(t)}</span>`)
