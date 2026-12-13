@@ -131,13 +131,15 @@ hr{ border: none; border-top: 1px solid var(--border); margin: 12px 0; }
 .form-grid{
   display: grid;
   gap: 10px;
+  max-width: 960px;
 }
 
 .row-compact{
   display: grid;
-  grid-template-columns: 1fr 120px 90px; /* title / btnStyle / imgWidth */
+  grid-template-columns: minmax(280px, 640px) 120px 90px; /* title / btnStyle / imgWidth */
   gap: 10px;
   align-items: center;
+  justify-content: start;
 }
 
 .row-1col input, .row-1col textarea{
@@ -145,9 +147,10 @@ hr{ border: none; border-top: 1px solid var(--border); margin: 12px 0; }
 }
 
 .row-compact input[name="title"]{
-  width: 60%; /* ← 「今の6割くらい」 */
+  width: 100%;
   min-width: 280px;
-  max-width: 900px;
+  max-width: 640px;
+  box-sizing: border-box;
 }
 .row-compact select[name="btnStyle"]{ width: 120px; }
 .row-compact input[name="imgWidth"]{ width: 90px; }
@@ -251,7 +254,7 @@ textarea[name="desc"]{
 .badge-old{ background:#fff3d6; color:#7a5200; border-color:#ecd28a; }
 .badge-mid{ background:#fffbe6; color:#6b5b00; }
 .badge-ok{ background:#e8f6ec; color:#1c5c2e; border-color:#b5dec0; }
-.row-dates{ display:grid; grid-template-columns: 180px 180px auto; gap:10px; align-items:end; }
+.row-dates{ display:grid; grid-template-columns: 180px 180px auto; gap:10px; align-items:end; justify-content:start; }
 .row-dates input{ width:160px; }
 
 /* ===== defect badges / quick action ===== */
