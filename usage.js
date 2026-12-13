@@ -1,12 +1,11 @@
 // usage.js
 // 利用箇所（逆引き索引 usage-index.json）の読み込みと「利用先記事確認」モーダル。
-// 索引は Apps Script buildUsageIndex() が生成し、blog-parts 直下に置く想定。
+// 索引は Blogger同期Apps Script（apps-script-sync）が週1回自動生成し、
+// managerリポジトリ直下（manifest.json の隣）にコミットする。
 // 索引が無い場合は null を返し、呼び出し側は従来表示のまま動く。
 
-/** manifest.baseUrl（.../blog-parts/products/）から usage-index.json のURLを導出 */
+/** usage-index.json のURL（managerリポジトリ直下、manifest.json の隣） */
 export function usageIndexUrl(manifest) {
-  const base = manifest?.baseUrl || "";
-  if (base.endsWith("/products/")) return base.slice(0, -"products/".length) + "usage-index.json";
   return "usage-index.json";
 }
 
@@ -63,9 +62,9 @@ export function showUsageModal(state, file, title) {
   if (entries === null) {
     bodyHtml = `
       <p>利用先索引（usage-index.json）がまだ生成・配置されていません。</p>
-      <p class="small">Apps Script の <code>buildUsageIndex()</code> を実行して生成し、
-      blog-parts リポジトリ直下に <code>usage-index.json</code> を置くと、
-      ここに利用先記事が表示されます。</p>`;
+      <p class="small">Blogger同期（apps-script-sync）の初回実行で
+      managerリポジトリ直下に <code>usage-index.json</code> が自動生成されると、
+      ここに利用先記事が表示されます。以後は週1回自動更新されます。</p>`;
   } else if (entries.length === 0) {
     bodyHtml = `<p>このパーツは、対象ブログのどの記事からも利用されていません（未使用）。</p>`;
   } else {
