@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T14:40:00+09:00",
+  "generatedAt": "2026-12-13T16:33:39+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -15,7 +15,7 @@
     }
   ],
   "totalPosts": 1579,
-  "totalRefs": 2496,
+  "totalRefs": 2497,
   "remainingDataCont": 6,
   "cardsRefs": [],
   "brokenRefs": [
@@ -26,14 +26,6 @@
       "postId": "8444242589582021946",
       "title": "2か月ぶりのウェーディング、ワールドシャウラリミテッド2831R-2でバチ・マイクロベイトパターンを完全攻略！",
       "url": "https://www.small-fishing.com/2026/04/april-seabass-worldshaula-limited-2831r2-bachi-microbait-pattern.html"
-    },
-    {
-      "file": "guy_rover_short-sleeve_pique_shirts_pl190j_591500.json",
-      "blog": "続・スモールフィッシング",
-      "blogId": "5762894905488313779",
-      "postId": "2258935569832800701",
-      "title": "真夏以外通年活躍！一度着ると布帛シャツには戻れないGUY ROVER 長袖カノコシャツ PL190Jのインプレッション！",
-      "url": "https://tonpuku3fishing.blogspot.com/2026/03/guyrover-pl190j-longsleeve-pique-shirt-impression.html"
     }
   ],
   "brokenCheckSkipped": false,
@@ -4733,16 +4725,14 @@
         "url": "https://www.small-fishing.com/2026/02/fishing-waist-support-belt-buy-log.html"
       }
     ],
-    "guy_rover_short-sleeve_pique_shirts_pl190j_591500.json": [
+    "guyrover_longsleeve_pl190j.json": [
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "2258935569832800701",
         "title": "真夏以外通年活躍！一度着ると布帛シャツには戻れないGUY ROVER 長袖カノコシャツ PL190Jのインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2026/03/guyrover-pl190j-longsleeve-pique-shirt-impression.html"
-      }
-    ],
-    "guyrover_longsleeve_pl190j.json": [
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -4766,6 +4756,13 @@
       }
     ],
     "guyrover_shortsleeve_pique_shirts_pc190_591500.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2258935569832800701",
+        "title": "真夏以外通年活躍！一度着ると布帛シャツには戻れないGUY ROVER 長袖カノコシャツ PL190Jのインプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/03/guyrover-pl190j-longsleeve-pique-shirt-impression.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
