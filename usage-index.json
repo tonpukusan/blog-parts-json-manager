@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T16:42:02+09:00",
+  "generatedAt": "2026-12-13T16:48:51+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -15,18 +15,10 @@
     }
   ],
   "totalPosts": 1579,
-  "totalRefs": 2499,
-  "remainingDataCont": 4,
+  "totalRefs": 2502,
+  "remainingDataCont": 1,
   "cardsRefs": [],
   "brokenRefs": [
-    {
-      "file": "goto9_swarm90s.json",
-      "blog": "スモールフィッシング",
-      "blogId": "6710997826196513774",
-      "postId": "8444242589582021946",
-      "title": "2か月ぶりのウェーディング、ワールドシャウラリミテッド2831R-2でバチ・マイクロベイトパターンを完全攻略！",
-      "url": "https://www.small-fishing.com/2026/04/april-seabass-worldshaula-limited-2831r2-bachi-microbait-pattern.html"
-    },
     {
       "file": "pazdesign_light_game_glove_pgv-041.json",
       "blog": "続・スモールフィッシング",
@@ -505,6 +497,15 @@
         "postId": "5495655511720345581",
         "title": "ビジネス＆カジュアル兼用、RIMOWA、TUMIとのセットアップで使える、イケてるトートバッグを探せ！",
         "url": "https://www.small-fishing.com/2025/09/tote-bag-for-rimowa-tumi-setup-business-casual-review.html"
+      }
+    ],
+    "apia_ailedore115f.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7064887126528135820",
+        "title": "ホームの浜は10年に一度レベルの不漁の年みたいだけど、秋シーズン用にひさびさにシーバスルアー買っちゃったよ。",
+        "url": "https://www.small-fishing.com/2022/10/10.html"
       }
     ],
     "apia_baleine125f.json": [
@@ -4235,6 +4236,20 @@
     ],
     "giabs_archivio_masaccio-m1-a5959.json": [
       {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2587739124443139296",
+        "title": "洗濯可能なテクノウールのイタリアン・セットアップスーツ、ジャブスアルキヴィオ STROZZI ＆ masaccio A5959 ニューテクノウールジャケット＆パンツ の インプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2025/10/giabs-archivio-strozzi-and-masaccio-a5959-techwool-review.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2587739124443139296",
+        "title": "洗濯可能なテクノウールのイタリアン・セットアップスーツ、ジャブスアルキヴィオ STROZZI ＆ masaccio A5959 ニューテクノウールジャケット＆パンツ の インプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2025/10/giabs-archivio-strozzi-and-masaccio-a5959-techwool-review.html"
+      },
+      {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
         "postId": "5803359943146164828",
@@ -4615,9 +4630,7 @@
         "postId": "8444242589582021946",
         "title": "2か月ぶりのウェーディング、ワールドシャウラリミテッド2831R-2でバチ・マイクロベイトパターンを完全攻略！",
         "url": "https://www.small-fishing.com/2026/04/april-seabass-worldshaula-limited-2831r2-bachi-microbait-pattern.html"
-      }
-    ],
-    "goto9_swarm90s.json": [
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
