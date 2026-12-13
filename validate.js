@@ -1,3 +1,11 @@
+/** category選択肢（fashion-belt正式追加済み。otherは将来用） */
+export const CATEGORIES = [
+  "fishing-lure", "fishing-gear", "fishing-reel", "fishing-rod",
+  "electronics", "fishing-line", "fishing-wear", "home-daily",
+  "fashion-bag-accessory", "fishing-hook-rig", "fashion-clothing",
+  "fashion-shoes", "fashion-belt", "other"
+];
+
 export function validateKattene(data) {
   const errs = [];
   if (!data.title) errs.push("title が必須です");
@@ -5,6 +13,17 @@ export function validateKattene(data) {
   if (!data.aUrl) errs.push("aUrl が必須です");
   if (data.btnStyle && !["__one","__two","__three","__four","__five"].includes(data.btnStyle)) {
     errs.push("btnStyle が許容値ではありません");
+  }
+  if (data.category !== undefined && data.category !== null && data.category !== ""
+      && !CATEGORIES.includes(data.category)) {
+    errs.push("category が許容値ではありません");
+  }
+  if (data.tags !== undefined) {
+    if (!Array.isArray(data.tags) || data.tags.some((t) => typeof t !== "string" || !t.trim())) {
+      errs.push("tags は空でない文字列の配列で入力してください");
+    } else if (new Set(data.tags).size !== data.tags.length) {
+      errs.push("tags に重複があります");
+    }
   }
   for (const key of ["updatedAt", "checkedAt"]) {
     const v = data[key];

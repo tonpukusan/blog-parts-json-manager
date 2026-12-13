@@ -1,5 +1,5 @@
 // ui_edit.js (DIV preview version)
-import { validateKattene, validateFilename, DEFAULT_FILENAME, todayString } from "./validate.js";
+import { validateKattene, validateFilename, DEFAULT_FILENAME, todayString, CATEGORIES } from "./validate.js";
 import { normalizeAmazonUrl, normalizeUrlLite, stripAffiliateParams, detectAffiliateUrls } from "./normalize.js";
 import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
@@ -15,7 +15,7 @@ export function renderEdit(root, state, file) {
     return;
   }
   const data = structuredClone(item.data || {});
-  root.innerHTML = buildFormHtml(file, data, [], false);
+  root.innerHTML = buildFormHtml(file, data, [], false, state);
   wire(root, state, file, data, false);
 }
 
@@ -41,7 +41,8 @@ export function renderNew(root, state) {
       "※ ファイル名を入力して保存/ダウンロードしてください",
       "※ ローカル保存を使う場合は、画面上部で保存先フォルダを設定してください"
     ],
-    true
+    true,
+    state
   );
 
   wire(root, state, defaultFile, data, true);
@@ -187,6 +188,23 @@ function preSaveCheck(root, state, file, data, isNew) {
     }
   }
 
+  if (!data.category) {
+    const ok = confirm("category が未分類です。このまま保存しますか？");
+    if (!ok) return false;
+  }
+  if (Array.isArray(data.tags) && data.tags.length) {
+    const known = new Set((state.cards || []).flatMap((c) => Array.isArray(c?.data?.tags) ? c.data.tags : []));
+    const newTags = data.tags.filter((t) => !known.has(t));
+    if (newTags.length) {
+      const ok = confirm(
+        "既存にない新しいタグが含まれています（表記ゆれ防止の確認です）。\n\n" +
+        newTags.map((t) => `- ${t}`).join("\n") +
+        "\n\nこのタグで保存しますか？"
+      );
+      if (!ok) return false;
+    }
+  }
+
   const affiliate = detectAffiliateUrls(data);
   if (affiliate.length) {
     const lines = affiliate.map((a) =>
@@ -237,7 +255,10 @@ function currentFilename(root, fallbackFile) {
   return fname;
 }
 
-function buildFormHtml(file, data, notes = [], isNew = false) {
+function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
+  const knownTags = Array.from(new Set(
+    (state?.cards || []).flatMap((c) => Array.isArray(c?.data?.tags) ? c.data.tags : [])
+  )).sort((a, b) => a.localeCompare(b, "ja"));
   const noteHtml = notes.length
     ? `<div class="small">${notes.map(escapeHtml).join("<br>")}</div>`
     : "";
@@ -322,6 +343,25 @@ function buildFormHtml(file, data, notes = [], isNew = false) {
         </div>
       </div>
 
+      <div class="row-dates">
+        <div>
+          <label class="small">category（ジャンル）</label><br>
+          <select name="category">
+            <option value="" ${!data.category ? "selected" : ""}>（未分類）</option>
+            ${CATEGORIES.map(v =>
+              `<option value="${v}" ${data.category===v ? "selected":""}>${v}</option>`
+            ).join("")}
+          </select>
+        </div>
+        <div>
+          <label class="small">tags（日本語、読点・カンマ区切り）</label><br>
+          <input name="tags" list="knownTags" value="${escapeAttr(Array.isArray(data.tags) ? data.tags.join("、") : "")}" placeholder="例: シーバス、ライトゲーム" />
+          <datalist id="knownTags">
+            ${knownTags.map(t => `<option value="${escapeAttr(t)}"></option>`).join("")}
+          </datalist>
+        </div>
+      </div>
+
       <div class="row-1col">
         <label class="small">desc</label><br>
         <textarea name="desc">${escapeHtml(data.desc || "")}</textarea>
@@ -347,7 +387,11 @@ function readForm(form, data) {
   const fd = new FormData(form);
   for (const [k, v] of fd.entries()) {
     if (k === "imgWidth") data[k] = v === "" ? 200 : Number(v);
-    else if ((k === "updatedAt" || k === "checkedAt") && String(v).trim() === "") delete data[k];
+    else if ((k === "updatedAt" || k === "checkedAt" || k === "category") && String(v).trim() === "") delete data[k];
+    else if (k === "tags") {
+      const tags = Array.from(new Set(String(v).split(/[、,]/).map((t) => t.trim()).filter(Boolean)));
+      if (tags.length) data.tags = tags; else delete data.tags;
+    }
     else data[k] = String(v);
   }
 }
@@ -363,6 +407,8 @@ function writeForm(form, data) {
   form.desc.value = data.desc || "";
   if (form.updatedAt) form.updatedAt.value = data.updatedAt || "";
   if (form.checkedAt) form.checkedAt.value = data.checkedAt || "";
+  if (form.category) form.category.value = data.category || "";
+  if (form.tags) form.tags.value = Array.isArray(data.tags) ? data.tags.join("、") : "";
 }
 
 function updateErrors(root, data) {

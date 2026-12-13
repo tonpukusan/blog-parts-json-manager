@@ -1,7 +1,7 @@
 // ui_list.js (FULL REPLACE)
 import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
-import { todayString } from "./validate.js";
+import { todayString, CATEGORIES } from "./validate.js";
 import { detectAffiliateUrls } from "./normalize.js";
 import { usageBadge, usageCount, showUsageModal } from "./usage.js";
 import {
@@ -96,7 +96,14 @@ export function renderList(root, state) {
         ${(state.brandKeys || []).map((k) => `<option value="${esc(k)}">${esc(k)}</option>`).join("")}
       </select>
 
-      <input id="q" class="q" placeholder="検索（title / file / desc / URL）" />
+      <label class="small">category：</label>
+      <select id="categoryFilter">
+        <option value="">（すべて）</option>
+        <option value="__none__">（未分類）</option>
+        ${CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}
+      </select>
+
+      <input id="q" class="q" placeholder="検索（title / file / desc / URL / tags）" />
 
       <label class="small">並び順：</label>
       <select id="sortMode">
@@ -130,6 +137,13 @@ export function renderList(root, state) {
     applyFilterAndRender(root, state);
   });
 
+  const categoryEl = root.querySelector("#categoryFilter");
+  categoryEl.value = state.categoryApplied || "";
+  categoryEl.addEventListener("change", (e) => {
+    state.categoryApplied = e.target.value;
+    applyFilterAndRender(root, state);
+  });
+
   brandEl.addEventListener("change", (e) => { state.brandDraft = e.target.value; });
   qEl.addEventListener("input", (e) => { state.qDraft = e.target.value; });
 
@@ -146,6 +160,8 @@ export function renderList(root, state) {
     state.qDraft = "";
     state.brandApplied = "";
     state.qApplied = "";
+    state.categoryApplied = "";
+    categoryEl.value = "";
     brandEl.value = "";
     qEl.value = "";
     applyFilterAndRender(root, state);
@@ -200,9 +216,12 @@ function applyFilterAndRender(root, state) {
     sorted = [...cards].sort(byTitle);
   }
 
+  const category = state.categoryApplied || "";
   const filtered = sorted.filter((x) => {
     if (!x) return false;
     if (brand && (x.brandKey || "(none)") !== brand) return false;
+    if (category === "__none__" && x.data?.category) return false;
+    if (category && category !== "__none__" && x.data?.category !== category) return false;
     if (!q) return true;
     const t =
       (x.data?.title || "") + " " +
@@ -210,14 +229,16 @@ function applyFilterAndRender(root, state) {
       (x.data?.desc || "") + " " +
       (x.data?.aUrl || "") + " " +
       (x.data?.yUrl || "") + " " +
-      (x.data?.rUrl || "");
+      (x.data?.rUrl || "") + " " +
+      (x.data?.category || "") + " " +
+      (Array.isArray(x.data?.tags) ? x.data.tags.join(" ") : "");
     return t.toLowerCase().includes(q);
   });
 
   const countEl = root.querySelector("#count");
   if (countEl) {
     countEl.textContent =
-      `件数：${filtered.length} / ${cards.length}（適用中：ブランド=${brand || "すべて"} / 検索=${state.qApplied ? "あり" : "なし"}）`;
+      `件数：${filtered.length} / ${cards.length}（適用中：ブランド=${brand || "すべて"} / category=${category === "__none__" ? "未分類" : (category || "すべて")} / 検索=${state.qApplied ? "あり" : "なし"}）`;
   }
 
   const listEl = root.querySelector("#list");
@@ -289,7 +310,7 @@ function cardHtml(state, x) {
       <div class="card-head">
         <div>
           <div class="card-title">${esc(title)}</div>
-          <div class="card-file">${esc(x.file)} ${usageBadge(state, x.file)} ${checkedBadge(x)} ${defectBadges(x)}</div>
+          <div class="card-file">${esc(x.file)} ${usageBadge(state, x.file)} ${checkedBadge(x)} ${categoryBadges(x)} ${defectBadges(x)}</div>
         </div>
         <div class="card-actions">
           <button type="button" data-act="copy-embed" data-file="${esc(x.file)}">埋め込みタグ</button>
@@ -323,6 +344,18 @@ function checkedBadge(x) {
   const days = Math.floor((Date.now() - Date.parse(v + "T00:00:00")) / 86400000);
   const cls = days >= 365 ? "badge-old" : days >= 180 ? "badge-mid" : "badge-ok";
   return `<span class="badge ${cls}">確認 ${esc(v)}（${days}日前）</span>`;
+}
+
+/** category / tags バッジ（未分類は弱め警告） */
+function categoryBadges(x) {
+  if (!x.data || x.data._error) return "";
+  const parts = [];
+  if (x.data.category) parts.push(`<span class="badge badge-cat">${esc(x.data.category)}</span>`);
+  else parts.push(`<span class="badge badge-defect-weak">未分類</span>`);
+  if (Array.isArray(x.data.tags)) {
+    for (const t of x.data.tags) parts.push(`<span class="badge badge-tag">${esc(t)}</span>`);
+  }
+  return parts.join(" ");
 }
 
 /** 不備バッジ: 必須欠落は強め、任意欠落は弱め */
