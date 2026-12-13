@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T16:48:51+09:00",
+  "generatedAt": "2026-12-14T01:29:25+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -18,16 +18,7 @@
   "totalRefs": 2502,
   "remainingDataCont": 1,
   "cardsRefs": [],
-  "brokenRefs": [
-    {
-      "file": "pazdesign_light_game_glove_pgv-041.json",
-      "blog": "続・スモールフィッシング",
-      "blogId": "5762894905488313779",
-      "postId": "1670808627806354131",
-      "title": "2021年新作、蒸れない滑らない引っ掛からない高感度ライトゲーム用グローブ！パズデザイン ライトゲームグローブ PGV-041 のインプレッション",
-      "url": "https://tonpuku3fishing.blogspot.com/2021/11/pazdesign-pgv-041-light-game-glove.html"
-    }
-  ],
+  "brokenRefs": [],
   "brokenCheckSkipped": false,
   "usage": {
     "34_advancement_bcr-56.json": [
