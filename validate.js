@@ -1,3 +1,5 @@
+import { isValidJan } from "./affiliate_urls.js";
+
 /** category選択肢（fashion-belt正式追加済み。otherは将来用） */
 export const CATEGORIES = [
   "fishing-lure", "fishing-gear", "fishing-reel", "fishing-rod",
@@ -23,6 +25,15 @@ export function validateKattene(data) {
       errs.push("tags は空でない文字列の配列で入力してください");
     } else if (new Set(data.tags).size !== data.tags.length) {
       errs.push("tags に重複があります");
+    }
+  }
+  if (data.jans !== undefined) {
+    // jans は任意項目。既存パーツはキー無し＝空。空配列は書かずキー自体を省略する。
+    if (!Array.isArray(data.jans) || data.jans.length === 0
+        || data.jans.some((j) => typeof j !== "string" || !isValidJan(j))) {
+      errs.push("jans はチェックデジットの正しいJANコード文字列の配列で入力してください（空の場合はキー自体を省略）");
+    } else if (new Set(data.jans).size !== data.jans.length) {
+      errs.push("jans に重複があります");
     }
   }
   for (const key of ["updatedAt", "checkedAt"]) {
