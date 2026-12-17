@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T00:55:49+09:00",
+  "generatedAt": "2026-12-18T01:48:14+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -16,7 +16,7 @@
   ],
   "totalPosts": 1579,
   "totalPages": 16,
-  "totalRefs": 2528,
+  "totalRefs": 2537,
   "remainingDataCont": 1,
   "cardsRefs": [
     {
@@ -47,6 +47,60 @@
       "url": "https://www.small-fishing.com/"
     },
     {
+      "file": "amazon_blackfriday_sale_2026_digest.json",
+      "source": "template",
+      "blog": "旧・スモールフィッシング",
+      "blogId": "4570276085332696133",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://fishingtonpuku.blogspot.com/"
+    },
+    {
+      "file": "amazon_blackfriday_sale_2026_digest.json",
+      "source": "template",
+      "blog": "続・スモールフィッシング",
+      "blogId": "5762894905488313779",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://tonpuku3fishing.blogspot.com/"
+    },
+    {
+      "file": "amazon_blackfriday_sale_2026_digest.json",
+      "source": "template",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://www.small-fishing.com/"
+    },
+    {
+      "file": "amazon_blackfriday_sale_2026_digest2.json",
+      "source": "template",
+      "blog": "旧・スモールフィッシング",
+      "blogId": "4570276085332696133",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://fishingtonpuku.blogspot.com/"
+    },
+    {
+      "file": "amazon_blackfriday_sale_2026_digest2.json",
+      "source": "template",
+      "blog": "続・スモールフィッシング",
+      "blogId": "5762894905488313779",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://tonpuku3fishing.blogspot.com/"
+    },
+    {
+      "file": "amazon_blackfriday_sale_2026_digest2.json",
+      "source": "template",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://www.small-fishing.com/"
+    },
+    {
       "file": "amazons-bargain-fishing-gear.json",
       "source": "template",
       "blog": "旧・スモールフィッシング",
@@ -93,6 +147,33 @@
     },
     {
       "file": "rakuten.json",
+      "source": "template",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://www.small-fishing.com/"
+    },
+    {
+      "file": "rakuten_shimano_sppool_sale.json",
+      "source": "template",
+      "blog": "旧・スモールフィッシング",
+      "blogId": "4570276085332696133",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://fishingtonpuku.blogspot.com/"
+    },
+    {
+      "file": "rakuten_shimano_sppool_sale.json",
+      "source": "template",
+      "blog": "続・スモールフィッシング",
+      "blogId": "5762894905488313779",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://tonpuku3fishing.blogspot.com/"
+    },
+    {
+      "file": "rakuten_shimano_sppool_sale.json",
       "source": "template",
       "blog": "スモールフィッシング",
       "blogId": "6710997826196513774",
@@ -130,6 +211,58 @@
   ],
   "cardsUsage": {
     "amazon.json": [
+      {
+        "source": "template",
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://fishingtonpuku.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://tonpuku3fishing.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://www.small-fishing.com/"
+      }
+    ],
+    "amazon_blackfriday_sale_2026_digest.json": [
+      {
+        "source": "template",
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://fishingtonpuku.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://tonpuku3fishing.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://www.small-fishing.com/"
+      }
+    ],
+    "amazon_blackfriday_sale_2026_digest2.json": [
       {
         "source": "template",
         "blog": "旧・スモールフィッシング",
@@ -207,6 +340,32 @@
         "url": "https://www.small-fishing.com/"
       }
     ],
+    "rakuten_shimano_sppool_sale.json": [
+      {
+        "source": "template",
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://fishingtonpuku.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://tonpuku3fishing.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://www.small-fishing.com/"
+      }
+    ],
     "yahoo.json": [
       {
         "source": "template",
@@ -234,16 +393,9 @@
       }
     ]
   },
-  "unusedCards": [
-    "amazon_blackfriday_sale_2026_digest.json",
-    "amazon_blackfriday_sale_2026_digest2.json",
-    "amazon_recent_sale.json",
-    "amazon_smilesale_2026_1.json",
-    "rakuten_shimano_sppool_sale.json",
-    "yahoo copy.json"
-  ],
+  "unusedCards": [],
   "brokenCardRefs": [],
-  "cardsCheckSkipped": false,
+  "cardsCheckSkipped": true,
   "templateScanFailed": [],
   "brokenRefs": [
     {
