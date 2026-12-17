@@ -5,9 +5,10 @@
 // - Amazon : JANをパイプ区切りでOR検索できる。ASINが分かれば dp/ASIN を優先。
 // - 楽天   : JANを "+" で繋ぎ、詳細検索「いずれか」の ?st=O を付けると真のOR。
 //            文字列中の "OR" やパイプはORにならない。除外は -語 ではなく ?nitem=語。
-// - Yahoo! : JANのOR検索は不可（スペース/パイプ/OR すべて0件）。
-//            複数番手では商品名＋追加キーワード（商品種別）、または商品名＋除外語。
-//            単一JANならJAN検索そのものが使える。
+// - Yahoo! : キーワード検索では複数JANのOR不可（スペース/パイプ/OR すべて0件）だが、
+//            ?jan=<JANカンマ区切り> が真のORとして有効（98件=単一34+34+30と一致）。
+//            単一JANでも jan= が有効。jan_code= は無視される。
+//            JANが無い場合のみ商品名＋追加キーワード／除外語にフォールバック。
 //
 // 生成するのはアフィリエイト変換前の「元URL」のみ。
 // Amazonタグ付与・楽天アフィリエイト化は表示側 (common.js) が行う。
@@ -58,7 +59,8 @@ export function extractAsin(url) {
 
 /**
  * 既存の元URLからJANを逆抽出する（パネルの初期表示用）。
- * Amazon JANパイプ検索 / 楽天 ?st=O JAN検索 / Yahoo単一JAN検索に対応。
+ * Amazon JANパイプ検索 / 楽天 ?st=O JAN検索 /
+ * Yahoo ?jan=カンマ区切り・旧形式の単一JAN検索に対応。
  */
 export function extractJansFromUrls({ aUrl = "", yUrl = "", rUrl = "" } = {}) {
   const jans = [];
@@ -80,6 +82,8 @@ export function extractJansFromUrls({ aUrl = "", yUrl = "", rUrl = "" } = {}) {
 
   try {
     const u = new URL(yUrl);
+    const janParam = u.searchParams.get("jan") || "";
+    janParam.split(",").forEach((t) => add(t.trim()));
     const m = u.pathname.match(/\/search\/(\d{13}|\d{8})(?:\/|$)/);
     if (m) add(m[1]);
   } catch { /* URLでなければ無視 */ }
@@ -93,8 +97,8 @@ export function extractJansFromUrls({ aUrl = "", yUrl = "", rUrl = "" } = {}) {
  * @param {string[]} [input.jans]         番手ごとのJANコード一覧（検証済みのもの）
  * @param {string}   [input.asin]         Amazon ASIN（分かれば優先）
  * @param {string}   [input.name]         メーカー＋商品名（title欄の値）
- * @param {string}   [input.extraKeyword] Yahoo用追加キーワード（商品種別。例: スピニングリール）
- * @param {string[]} [input.excludeWords] 同名別カテゴリ等の除外語（例: ["ジェノス","GENOS"]）
+ * @param {string}   [input.extraKeyword] JANが無い場合のYahoo用追加キーワード（商品種別。例: スピニングリール）
+ * @param {string[]} [input.excludeWords] JANが無い場合の除外語（例: ["ジェノス","GENOS"]）
  * @returns {{aUrl: string, yUrl: string, rUrl: string}} 生成できない欄は ""
  */
 export function generateAffiliateSearchUrls(input) {
@@ -129,8 +133,9 @@ export function generateAffiliateSearchUrls(input) {
 
   // --- Yahoo!ショッピング ---
   let yUrl = "";
-  if (jans.length === 1) {
-    yUrl = `https://shopping.yahoo.co.jp/search/${jans[0]}/0/`;
+  if (jans.length > 0) {
+    // ?jan= カンマ区切りが真のOR（単一JANでも有効）
+    yUrl = `https://shopping.yahoo.co.jp/search?jan=${jans.join(",")}`;
   } else if (name && extraKeyword) {
     // 追加キーワード優先（検証例: 上位30件すべて対象リール本体）
     yUrl = `https://shopping.yahoo.co.jp/search/${enc(name + " " + extraKeyword)}/0/`;

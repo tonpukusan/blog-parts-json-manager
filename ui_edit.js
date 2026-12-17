@@ -515,15 +515,15 @@ function buildJanPanelHtml(data, isNew) {
               <input id="janAsin" value="${escapeAttr(initialAsin)}" placeholder="例: B0FBRC274P" />
             </div>
             <div>
-              <label class="small">Yahoo用追加キーワード（商品種別）</label><br>
+              <label class="small">Yahoo用追加キーワード（JANが無い場合のみ）</label><br>
               <input id="janExtraKeyword" placeholder="例: スピニングリール" />
             </div>
             <div>
-              <label class="small">除外語（読点・カンマ区切り）</label><br>
+              <label class="small">除外語（JANが無い場合のみ、読点・カンマ区切り）</label><br>
               <input id="janExcludeWords" placeholder="例: ジェノス、GENOS" />
             </div>
           </div>
-          <div class="small">商品名は title 欄を使います。Yahooは追加キーワード優先、無ければ除外語で絞ります。</div>
+          <div class="small">JANがあれば3モールともJANから生成します（Yahooは ?jan= カンマ区切りのOR検索）。追加キーワード／除外語はJANが無い場合のYahoo・楽天の商品名検索用で、商品名は title 欄を使います（title の「各機種」等が出品に無い語だと0件になることがあります）。</div>
           <div id="janPreview" class="jan-preview"></div>
           <div>
             <button type="button" id="btnApplyJanUrls">チェックした欄に反映</button>
@@ -563,8 +563,8 @@ function updateJanPreview(root, data, janPanel) {
   if (invalid.length) {
     status.push(`⚠ チェックデジット不正 ${invalid.length}件（生成対象外）: ${invalid.join(", ")}`);
   }
-  if (!data.title && valid.length !== 1) {
-    status.push("⚠ title が空のため、商品名を使う生成（Yahoo等）ができません");
+  if (!data.title && valid.length === 0) {
+    status.push("⚠ title が空のため、商品名を使う生成ができません");
   }
   statusEl.textContent = status.join("　");
 
