@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T01:29:25+09:00",
+  "generatedAt": "2026-12-18T00:55:49+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -15,10 +15,246 @@
     }
   ],
   "totalPosts": 1579,
-  "totalRefs": 2502,
+  "totalPages": 16,
+  "totalRefs": 2528,
   "remainingDataCont": 1,
-  "cardsRefs": [],
-  "brokenRefs": [],
+  "cardsRefs": [
+    {
+      "file": "amazon.json",
+      "source": "template",
+      "blog": "旧・スモールフィッシング",
+      "blogId": "4570276085332696133",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://fishingtonpuku.blogspot.com/"
+    },
+    {
+      "file": "amazon.json",
+      "source": "template",
+      "blog": "続・スモールフィッシング",
+      "blogId": "5762894905488313779",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://tonpuku3fishing.blogspot.com/"
+    },
+    {
+      "file": "amazon.json",
+      "source": "template",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://www.small-fishing.com/"
+    },
+    {
+      "file": "amazons-bargain-fishing-gear.json",
+      "source": "template",
+      "blog": "旧・スモールフィッシング",
+      "blogId": "4570276085332696133",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://fishingtonpuku.blogspot.com/"
+    },
+    {
+      "file": "amazons-bargain-fishing-gear.json",
+      "source": "template",
+      "blog": "続・スモールフィッシング",
+      "blogId": "5762894905488313779",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://tonpuku3fishing.blogspot.com/"
+    },
+    {
+      "file": "amazons-bargain-fishing-gear.json",
+      "source": "template",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://www.small-fishing.com/"
+    },
+    {
+      "file": "rakuten.json",
+      "source": "template",
+      "blog": "旧・スモールフィッシング",
+      "blogId": "4570276085332696133",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://fishingtonpuku.blogspot.com/"
+    },
+    {
+      "file": "rakuten.json",
+      "source": "template",
+      "blog": "続・スモールフィッシング",
+      "blogId": "5762894905488313779",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://tonpuku3fishing.blogspot.com/"
+    },
+    {
+      "file": "rakuten.json",
+      "source": "template",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://www.small-fishing.com/"
+    },
+    {
+      "file": "yahoo.json",
+      "source": "template",
+      "blog": "旧・スモールフィッシング",
+      "blogId": "4570276085332696133",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://fishingtonpuku.blogspot.com/"
+    },
+    {
+      "file": "yahoo.json",
+      "source": "template",
+      "blog": "続・スモールフィッシング",
+      "blogId": "5762894905488313779",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://tonpuku3fishing.blogspot.com/"
+    },
+    {
+      "file": "yahoo.json",
+      "source": "template",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://www.small-fishing.com/"
+    }
+  ],
+  "cardsUsage": {
+    "amazon.json": [
+      {
+        "source": "template",
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://fishingtonpuku.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://tonpuku3fishing.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://www.small-fishing.com/"
+      }
+    ],
+    "amazons-bargain-fishing-gear.json": [
+      {
+        "source": "template",
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://fishingtonpuku.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://tonpuku3fishing.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://www.small-fishing.com/"
+      }
+    ],
+    "rakuten.json": [
+      {
+        "source": "template",
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://fishingtonpuku.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://tonpuku3fishing.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://www.small-fishing.com/"
+      }
+    ],
+    "yahoo.json": [
+      {
+        "source": "template",
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://fishingtonpuku.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://tonpuku3fishing.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://www.small-fishing.com/"
+      }
+    ]
+  },
+  "unusedCards": [
+    "amazon_blackfriday_sale_2026_digest.json",
+    "amazon_blackfriday_sale_2026_digest2.json",
+    "amazon_recent_sale.json",
+    "amazon_smilesale_2026_1.json",
+    "rakuten_shimano_sppool_sale.json",
+    "yahoo copy.json"
+  ],
+  "brokenCardRefs": [],
+  "cardsCheckSkipped": false,
+  "templateScanFailed": [],
+  "brokenRefs": [
+    {
+      "file": "ripple_fisher_realcrescent_rc-55.json",
+      "blog": "続・スモールフィッシング",
+      "blogId": "5762894905488313779",
+      "postId": "2683118998263178170",
+      "title": "密林お買い得情報",
+      "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
+    }
+  ],
   "brokenCheckSkipped": false,
   "usage": {
     "34_advancement_bcr-56.json": [
@@ -4509,6 +4745,13 @@
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
         "postId": "4804564730897307650",
         "title": "はじめて6本撚りPEを試してみました！サンライン ソルティメイト キャリアハイ6のインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2026/03/sunline-careerhigh6-pe-line-review.html"
@@ -6453,6 +6696,13 @@
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
         "postId": "5858763821461777493",
         "title": "ライトゲーム初心者必見！ジグヘッドからライン、ロッド、リールまで、おススメのタックル一式はずばりコレだ！",
         "url": "https://tonpuku3fishing.blogspot.com/2021/08/best-light-game-tackle-recommended-for-beginners.html"
@@ -6623,6 +6873,27 @@
         "postId": "2274421451430685409",
         "title": "寒い時こそ魚は釣れる！シャロー限定、1〜3月の冬シーズンにおけるシーバスの狙い方とは！（後編）",
         "url": "https://tonpuku3fishing.blogspot.com/2022/01/how-to-fish-seabass-in-winter-season-2.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
       },
       {
         "blog": "続・スモールフィッシング",
@@ -8834,13 +9105,13 @@
         "url": "https://www.small-fishing.com/2025/08/carryon-suitcase-review-rimowa-samsonite-briefing-2025.html"
       }
     ],
-    "ripple_fisher_real_crescent_rc-55.json": [
+    "ripple_fisher_realcrescent_rc-55.json": [
       {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "9048514049208110115",
-        "title": "今年はアタリ？それともハズレ？兵庫県 西宮浜での11月アジング、シーバス釣行記まとめ！",
-        "url": "https://www.small-fishing.com/2023/11/11.html"
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
       }
     ],
     "ripplefisher_realcrescent_rc-55.json": [
@@ -8927,6 +9198,13 @@
         "postId": "8579812485940004339",
         "title": "しつこく西宮浜でのアジング釣行記２連発！今回も新しいこと？にチャレンジしてみました！",
         "url": "https://www.small-fishing.com/2022/11/blog-post_21.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "9048514049208110115",
+        "title": "今年はアタリ？それともハズレ？兵庫県 西宮浜での11月アジング、シーバス釣行記まとめ！",
+        "url": "https://www.small-fishing.com/2023/11/11.html"
       }
     ],
     "ripplefisher_realcrescent_rc-75.json": [
@@ -9661,6 +9939,13 @@
         "postId": "1876912800168985531",
         "title": "バラし病もコレで解決！絶対バレないシーバスとのファイト方法とは？",
         "url": "https://tonpuku3fishing.blogspot.com/2020/11/how-to-reduce-hooking-out.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
       },
       {
         "blog": "続・スモールフィッシング",
@@ -10522,6 +10807,13 @@
         "postId": "2274421451430685409",
         "title": "寒い時こそ魚は釣れる！シャロー限定、1〜3月の冬シーズンにおけるシーバスの狙い方とは！（後編）",
         "url": "https://tonpuku3fishing.blogspot.com/2022/01/how-to-fish-seabass-in-winter-season-2.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
       },
       {
         "blog": "続・スモールフィッシング",
@@ -11500,6 +11792,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "4446036356175370700",
+        "title": "旧世代S-27互換だけど22ステラ・23ヴァンキ・24ツインパにドラグノブ交換無しで使えます！今回はこの新品純正スプールを激安で購入しました！",
+        "url": "https://www.small-fishing.com/2026/11/shimano-21exsence-c3000m-genuine-spool-s27-compatibility.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "4569106061265928675",
         "title": "あまり釣りに行けなかった2026年秋シーズン、ようやくいいシーバスがキマシタ！",
         "url": "https://www.small-fishing.com/2026/11/2026-10-seabass-night-swing-wobbler-last-day.html"
@@ -12370,6 +12669,13 @@
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
         "postId": "3714971557022064542",
         "title": "全モデル中ステラ色が一番濃厚、ハイギア派の人も一度は買ってみるべき！今更ですが'22ステラ 1000SSPGのインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2024/05/shimano-22-stella-1000sspg-review.html"
@@ -12887,6 +13193,13 @@
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
         "postId": "2937739229203071060",
         "title": "恐るべき汎用性！ツインパワーC2000Sをこのアイテムでカスタマイズするとまるでジグ単アジング専用機に！",
         "url": "https://tonpuku3fishing.blogspot.com/2025/10/shimano-twinpower-c2000s-ajing-custom.html"
@@ -13113,6 +13426,15 @@
         "postId": "8444242589582021946",
         "title": "2か月ぶりのウェーディング、ワールドシャウラリミテッド2831R-2でバチ・マイクロベイトパターンを完全攻略！",
         "url": "https://www.small-fishing.com/2026/04/april-seabass-worldshaula-limited-2831r2-bachi-microbait-pattern.html"
+      }
+    ],
+    "shimano_25exsence_reel.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4446036356175370700",
+        "title": "旧世代S-27互換だけど22ステラ・23ヴァンキ・24ツインパにドラグノブ交換無しで使えます！今回はこの新品純正スプールを激安で購入しました！",
+        "url": "https://www.small-fishing.com/2026/11/shimano-21exsence-c3000m-genuine-spool-s27-compatibility.html"
       }
     ],
     "shimano_26_soare_xtune_s58ult.json": [
@@ -13646,6 +13968,13 @@
       }
     ],
     "shimano_exsence_genos_s96m_rf.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
@@ -18664,6 +18993,13 @@
       }
     ],
     "ygk_sg_d-pet_200m.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2683118998263178170",
+        "title": "密林お買い得情報",
+        "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
