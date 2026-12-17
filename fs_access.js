@@ -112,10 +112,58 @@ async function clearProductsDirSetting() {
   await idbDel(KEY_PRODUCTS_DIR);
 }
 
+/**
+ * products フォルダ内の単体JSONを削除する。
+ * 対象は正確なファイル名で指定する（保存時と違い sanitize で名前を変えない。
+ * 別ファイルを誤って消さないため、パス区切りを含む名前は拒否する）。
+ */
+async function deleteJsonFromProducts(filename) {
+  if (!isSupported()) {
+    throw new Error("このブラウザはローカルファイルの削除に未対応です（Chrome/Edge推奨）。");
+  }
+
+  const fname = String(filename || "").trim();
+  if (!fname || !fname.endsWith(".json") || /[\\/]/.test(fname)) {
+    throw new Error(`削除対象のファイル名が不正です: ${filename}`);
+  }
+
+  const dir = await getProductsDirHandle();
+  if (!dir) {
+    throw new Error("保存先フォルダが未設定です。まず画面上部の「保存先フォルダを設定」で products フォルダを選択してください。");
+  }
+
+  const ok = await ensurePermission(dir);
+  if (!ok) throw new Error("フォルダへの書き込み権限がありません。保存先フォルダの設定を確認してください。");
+
+  const notFound = () => new Error(
+    `ローカルの products フォルダに「${fname}」が見つかりません。` +
+    "既に削除済みか、保存先フォルダが違う可能性があります。" +
+    "GitHub Desktopで blog-parts をPull済みか、保存先フォルダの設定を確認してください。"
+  );
+
+  // 存在確認をしてから削除する（無い場合に分かりやすい案内を出すため）
+  try {
+    await dir.getFileHandle(fname);
+  } catch (e) {
+    if (e?.name === "NotFoundError") throw notFound();
+    throw e;
+  }
+
+  try {
+    await dir.removeEntry(fname);
+  } catch (e) {
+    if (e?.name === "NotFoundError") throw notFound();
+    throw e;
+  }
+
+  return fname;
+}
+
 export {
   isSupported,
   getProductsDirHandle,
   pickProductsDir,
   saveJsonToProducts,
+  deleteJsonFromProducts,
   clearProductsDirSetting
 };

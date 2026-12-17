@@ -3,7 +3,7 @@ import { validateKattene, validateFilename, DEFAULT_FILENAME, todayString, CATEG
 import { normalizeAmazonUrl, normalizeUrlLite, stripAffiliateParams, detectAffiliateUrls } from "./normalize.js";
 import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
-import { isSupported as fsSupported, saveJsonToProducts } from "./fs_access.js";
+import { isSupported as fsSupported, saveJsonToProducts, deleteJsonFromProducts } from "./fs_access.js";
 import { showUsageModal, usageCount } from "./usage.js";
 import { extractJans, extractAsin, extractJansFromUrls, generateAffiliateSearchUrls } from "./affiliate_urls.js";
 
@@ -51,6 +51,9 @@ export function renderNew(root, state) {
 
 function wire(root, state, file, data, isNew) {
   const form = root.querySelector("form");
+  // 削除対象は編集中の元ファイルで固定する（画面上の未保存変更に影響されない）
+  const originalFile = file;
+  const originalTitle = data.title || "(タイトル未設定)";
 
   // JAN生成パネルの状態。パネル入力には name を付けていないため
   // readForm() には取り込まれない（JSON汚染防止）。jans はここで明示的に反映する。
@@ -170,6 +173,67 @@ function wire(root, state, file, data, isNew) {
     if (isNew) { alert("新規作成中のパーツはまだ利用先がありません。"); return; }
     showUsageModal(state, file, data.title || "");
   });
+
+  const btnDeleteJson = root.querySelector("#btnDeleteJson");
+  if (btnDeleteJson && !isNew) {
+    btnDeleteJson.addEventListener("click", async () => {
+      if (!fsSupported()) {
+        alert("このブラウザはローカルファイルの削除に未対応です（Chrome/Edge推奨）");
+        return;
+      }
+
+      const usage = usageCount(state, originalFile);
+      let usageNote;
+      if (usage === null) {
+        usageNote =
+          "\n\n⚠ 利用先索引が読み込めていないため、記事から参照されているか確認できません。" +
+          "参照中の場合、削除してPushするとその記事の商品カードが表示されなくなります。";
+      } else if (usage > 0) {
+        usageNote =
+          `\n\n⚠ このJSONは記事から ${usage}件 参照されています。` +
+          "削除してPushすると、それらの記事の商品カードが表示されなくなります。";
+      } else {
+        usageNote = "\n\n利用先索引では、どの記事からも参照されていません（未使用）。";
+      }
+
+      const ok = confirm(
+        `「${originalTitle}」\n(${originalFile})\nをPCの products フォルダから削除しますか？` +
+        usageNote +
+        `\n\n削除対象は編集中の元ファイル「${originalFile}」です。画面上の未保存の変更は削除対象に影響しません。` +
+        "\n削除後は update_manifest.ps1 を実行し、blog-parts をPushしてください。" +
+        "PushするまではGitHub上にファイルが残るため、誤って削除した場合は復元できます。" +
+        "\n\n本当に削除しますか？"
+      );
+      if (!ok) return;
+
+      btnDeleteJson.disabled = true;
+      btnDeleteJson.textContent = "削除中…";
+      try {
+        const deleted = await deleteJsonFromProducts(originalFile);
+
+        // 画面側の状態からも除去する（再読み込みなしで一覧に残らないように）
+        state.cards = (state.cards || []).filter((c) => c && c.file !== originalFile);
+        if (Array.isArray(state.manifest?.files)) {
+          state.manifest.files = state.manifest.files.filter((f) => f !== originalFile);
+          state.total = state.manifest.files.length;
+        }
+        state.loaded = state.cards.length;
+        state._brandCacheReady = false;
+        if (state.usageIndex?.usage) delete state.usageIndex.usage[originalFile];
+
+        alert(
+          `削除しました：${deleted}\n\n` +
+          "次に update_manifest.ps1 を実行し、GitHub Desktopで blog-parts の削除をCommitしてPushしてください。\n" +
+          "PushするまではGitHub上にファイルが残るため、誤って削除した場合は復元できます。"
+        );
+        location.hash = "#/";
+      } catch (e) {
+        alert("削除に失敗しました: " + (e?.message || e));
+        btnDeleteJson.disabled = false;
+        btnDeleteJson.textContent = "このJSONを削除";
+      }
+    });
+  }
 
   root.querySelector("#btnBack").addEventListener("click", () => {
     location.hash = "#/";
@@ -408,6 +472,7 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
       <button type="button" id="btnUsage">利用先記事確認</button>
       <button type="button" id="btnDownload">JSONをダウンロード</button>
       <button type="button" id="btnSaveLocal">PCへ保存（products）</button>
+      ${isNew ? "" : `<button type="button" id="btnDeleteJson" class="btn-danger">このJSONを削除</button>`}
     </div>
 
     <div class="preview-wrap">
