@@ -5,6 +5,7 @@ import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
 import { isSupported as fsSupported, saveJsonToProducts } from "./fs_access.js";
 import { showUsageModal, usageCount } from "./usage.js";
+import { extractJans, extractAsin, extractJansFromUrls, generateAffiliateSearchUrls } from "./affiliate_urls.js";
 
 // ★ 追加（common.jsから）
 
@@ -51,16 +52,37 @@ export function renderNew(root, state) {
 function wire(root, state, file, data, isNew) {
   const form = root.querySelector("form");
 
-  const refresh = () => {
+  // JAN生成パネルの状態。パネル入力には name を付けていないため
+  // readForm() には取り込まれない（JSON汚染防止）。jans はここで明示的に反映する。
+  // JAN欄を触っていない間は既存の data.jans をそのまま保持し、
+  // URLからの逆抽出分を勝手に保存したり、既存 jans を消したりしない。
+  const janPanel = { touched: false, invalid: [] };
+  const syncJans = () => {
+    const { valid, invalid } = extractJans(root.querySelector("#janInput")?.value || "");
+    janPanel.invalid = invalid;
+    if (!janPanel.touched) return valid;
+    if (valid.length) data.jans = valid;
+    else delete data.jans;
+    return valid;
+  };
+  const readAll = () => {
     readForm(form, data);
+    syncJans();
+  };
+
+  const refresh = () => {
+    readAll();
     updateErrors(root, data);
     updatePreviewWithCommon(root, data);
+    updateJanPreview(root, data, janPanel);
   };
 
   form.addEventListener("input", refresh);
+  root.querySelector("#janInput").addEventListener("input", () => { janPanel.touched = true; });
+  wireJanPanel(root, data, janPanel, readAll, refresh);
 
   root.querySelector("#btnNormalize").addEventListener("click", () => {
-    readForm(form, data);
+    readAll();
     data.aUrl = normalizeAmazonUrl(stripAffiliateParams(data.aUrl));
     data.yUrl = normalizeUrlLite(stripAffiliateParams(data.yUrl));
     data.rUrl = normalizeUrlLite(stripAffiliateParams(data.rUrl));
@@ -77,8 +99,8 @@ function wire(root, state, file, data, isNew) {
   });
 
   root.querySelector("#btnDownload").addEventListener("click", () => {
-    readForm(form, data);
-    if (!preSaveCheck(root, state, file, data, isNew)) return;
+    readAll();
+    if (!preSaveCheck(root, state, file, data, isNew, janPanel)) return;
     writeForm(form, data);
     data.updatedAt = todayString();
     const errs = validateKattene(data);
@@ -99,8 +121,8 @@ function wire(root, state, file, data, isNew) {
         return;
       }
 
-      readForm(form, data);
-      if (!preSaveCheck(root, state, file, data, isNew)) return;
+      readAll();
+      if (!preSaveCheck(root, state, file, data, isNew, janPanel)) return;
       writeForm(form, data);
       data.updatedAt = todayString();
       const errs = validateKattene(data);
@@ -136,7 +158,7 @@ function wire(root, state, file, data, isNew) {
   const btnChecked = root.querySelector("#btnChecked");
   if (btnChecked) {
     btnChecked.addEventListener("click", () => {
-      readForm(form, data);
+      readAll();
       data.checkedAt = todayString();
       writeForm(form, data);
       updateErrors(root, data);
@@ -157,6 +179,7 @@ function wire(root, state, file, data, isNew) {
   writeForm(form, data);
   updateErrors(root, data);
   updatePreviewWithCommon(root, data);
+  updateJanPreview(root, data, janPanel);
 }
 
 
@@ -165,7 +188,7 @@ function wire(root, state, file, data, isNew) {
  * - 新規時: ファイル名（デフォルトのまま/形式）はブロック、既存名との重複は強めの確認
  * - アフィリエイト化URL: 変換可能なものは自動変換を提案、変換不可は警告のうえ確認
  */
-function preSaveCheck(root, state, file, data, isNew) {
+function preSaveCheck(root, state, file, data, isNew, janPanel = null) {
   if (isNew) {
     const rawName = (root.querySelector("#filename")?.value || "").trim();
     const nameErrs = validateFilename(rawName);
@@ -203,6 +226,15 @@ function preSaveCheck(root, state, file, data, isNew) {
       );
       if (!ok) return false;
     }
+  }
+
+  if (janPanel?.touched && janPanel.invalid?.length) {
+    const ok = confirm(
+      "チェックデジットが不正なJAN候補が含まれています（貼り間違いの可能性があります）。\n" +
+      janPanel.invalid.map((j) => `- ${j}`).join("\n") +
+      "\n\nこれらは生成・保存の対象から外れます。このまま保存しますか？"
+    );
+    if (!ok) return false;
   }
 
   const affiliate = detectAffiliateUrls(data);
@@ -313,6 +345,8 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
         <label class="small">imgUrl</label><br>
         <input name="imgUrl" value="${escapeAttr(data.imgUrl || "")}" />
       </div>
+
+      ${buildJanPanelHtml(data, isNew)}
 
       <div class="row-1col">
         <label class="small">aUrl（Amazon）</label><br>
@@ -449,4 +483,171 @@ function escapeHtml(s) {
 
 function escapeAttr(s) {
   return escapeHtml(s).replace(/`/g, "&#96;");
+}
+
+// ===== JANから検索URLを生成パネル =====
+// パネル内の入力には name を付けない（readForm が data に取り込まないため）。
+// jans の保存は wire() 側の syncJans() が明示的に行う。
+
+const JAN_FIELDS = [
+  { field: "aUrl", label: "aUrl（Amazon）", checkId: "janApplyAUrl" },
+  { field: "yUrl", label: "yUrl（Yahoo）", checkId: "janApplyYUrl" },
+  { field: "rUrl", label: "rUrl（楽天）", checkId: "janApplyRUrl" },
+];
+
+function buildJanPanelHtml(data, isNew) {
+  const initialJans = Array.isArray(data.jans) && data.jans.length
+    ? data.jans
+    : extractJansFromUrls(data);
+  const initialAsin = extractAsin(data.aUrl || "");
+  return `
+      <details class="jan-panel" ${isNew ? "open" : ""}>
+        <summary>JANから検索URLを生成</summary>
+        <div class="jan-panel-body">
+          <div class="row-1col">
+            <label class="small">JANコード（1行に1つ、メーカー公式の表の貼り付け可）</label><br>
+            <textarea id="janInput" rows="4" placeholder="例: C3000MHG 4969363048202">${escapeHtml(initialJans.join("\n"))}</textarea>
+            <div id="janStatus" class="small"></div>
+          </div>
+          <div class="jan-panel-row">
+            <div>
+              <label class="small">ASIN（任意、分かればAmazonは商品ページ優先）</label><br>
+              <input id="janAsin" value="${escapeAttr(initialAsin)}" placeholder="例: B0FBRC274P" />
+            </div>
+            <div>
+              <label class="small">Yahoo用追加キーワード（商品種別）</label><br>
+              <input id="janExtraKeyword" placeholder="例: スピニングリール" />
+            </div>
+            <div>
+              <label class="small">除外語（読点・カンマ区切り）</label><br>
+              <input id="janExcludeWords" placeholder="例: ジェノス、GENOS" />
+            </div>
+          </div>
+          <div class="small">商品名は title 欄を使います。Yahooは追加キーワード優先、無ければ除外語で絞ります。</div>
+          <div id="janPreview" class="jan-preview"></div>
+          <div>
+            <button type="button" id="btnApplyJanUrls">チェックした欄に反映</button>
+            <span class="small">反映と同時に、有効なJANは jans として保存対象になります（空にすると jans は削除）。</span>
+          </div>
+        </div>
+      </details>`;
+}
+
+function readJanPanelInput(root, data) {
+  const { valid, invalid } = extractJans(root.querySelector("#janInput")?.value || "");
+  const excludeWords = String(root.querySelector("#janExcludeWords")?.value || "")
+    .split(/[、,\s]+/).map((w) => w.trim()).filter(Boolean);
+  return {
+    valid,
+    invalid,
+    generated: generateAffiliateSearchUrls({
+      jans: valid,
+      asin: root.querySelector("#janAsin")?.value || "",
+      name: data.title || "",
+      extraKeyword: root.querySelector("#janExtraKeyword")?.value || "",
+      excludeWords,
+    }),
+  };
+}
+
+function updateJanPreview(root, data, janPanel) {
+  const statusEl = root.querySelector("#janStatus");
+  const previewEl = root.querySelector("#janPreview");
+  if (!statusEl || !previewEl) return;
+
+  const { valid, invalid, generated } = readJanPanelInput(root, data);
+  janPanel.invalid = invalid;
+  janPanel.generated = generated;
+
+  const status = [`検出: JAN ${valid.length}件`];
+  if (invalid.length) {
+    status.push(`⚠ チェックデジット不正 ${invalid.length}件（生成対象外）: ${invalid.join(", ")}`);
+  }
+  if (!data.title && valid.length !== 1) {
+    status.push("⚠ title が空のため、商品名を使う生成（Yahoo等）ができません");
+  }
+  statusEl.textContent = status.join("　");
+
+  // チェックボックスの状態は再描画をまたいで保持する。
+  // 初回だけ、aUrl が dp/ASIN 形式なら上書き保護のため外しておく。
+  const prevChecked = {};
+  for (const { field, checkId } of JAN_FIELDS) {
+    const el = root.querySelector(`#${checkId}`);
+    if (el) prevChecked[field] = el.checked;
+  }
+  const protectAUrl = Boolean(extractAsin(data.aUrl || ""))
+    && generated.aUrl !== (data.aUrl || "");
+
+  previewEl.innerHTML = JAN_FIELDS.map(({ field, label, checkId }) => {
+    const url = generated[field] || "";
+    const current = data[field] || "";
+    const checked = field in prevChecked
+      ? prevChecked[field]
+      : !(field === "aUrl" && protectAUrl);
+    const diff = !url
+      ? `<span class="badge">生成不可</span>`
+      : url === current
+        ? `<span class="badge badge-ok">現在値と同じ</span>`
+        : current
+          ? `<span class="badge badge-old">現在値と異なる</span>`
+          : `<span class="badge badge-usage">現在値は空</span>`;
+    const protectNote = field === "aUrl" && protectAUrl && !checked
+      ? ` <span class="small">（既存のdp/ASINを保護中。反映するにはチェック）</span>`
+      : "";
+    return `
+      <div class="jan-preview-row">
+        <label><input type="checkbox" id="${checkId}" ${checked ? "checked" : ""} ${url ? "" : "disabled"}> ${label}</label>
+        ${diff}${protectNote}<br>
+        ${url
+          ? `<span class="jan-preview-url">${escapeHtml(url)}</span> <a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">開く</a>`
+          : `<span class="small">（JAN・ASIN・title のいずれかが必要です）</span>`}
+      </div>`;
+  }).join("");
+}
+
+function wireJanPanel(root, data, janPanel, readAll, refresh) {
+  // パネルの単行入力でEnterを押してもフォーム送信（再読み込み）しないようにする
+  for (const id of ["#janAsin", "#janExtraKeyword", "#janExcludeWords"]) {
+    root.querySelector(id)?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") e.preventDefault();
+    });
+  }
+  root.querySelector("#btnApplyJanUrls").addEventListener("click", () => {
+    readAll();
+    const { valid, generated } = readJanPanelInput(root, data);
+    const changes = [];
+    for (const { field, label, checkId } of JAN_FIELDS) {
+      const checked = root.querySelector(`#${checkId}`)?.checked;
+      if (checked && generated[field] && generated[field] !== (data[field] || "")) {
+        changes.push({ field, label, url: generated[field] });
+      }
+    }
+    const jansBefore = Array.isArray(data.jans) ? data.jans.join(",") : "";
+    const jansAfter = valid.join(",");
+    const jansChange = jansBefore !== jansAfter;
+
+    if (!changes.length && !jansChange) {
+      alert("反映する変更がありません（チェックした欄は現在値と同じか、生成不可です）。");
+      return;
+    }
+    const lines = changes.map((c) => `- ${c.label}\n  → ${c.url}`);
+    if (jansChange) {
+      lines.push(valid.length
+        ? `- jans に ${valid.length}件を保存: ${valid.join(", ")}`
+        : "- jans を削除（JAN欄が空のため）");
+    }
+    if (!confirm("以下の欄を変更します。よろしいですか？\n\n" + lines.join("\n"))) return;
+
+    janPanel.touched = true;
+    for (const c of changes) data[c.field] = c.url;
+    if (valid.length) data.jans = valid;
+    else delete data.jans;
+
+    const form = root.querySelector("form");
+    writeForm(form, data);
+    updateErrors(root, data);
+    updatePreviewWithCommon(root, data);
+    updateJanPreview(root, data, janPanel);
+    flash(root.querySelector("#btnApplyJanUrls"), "反映しました（保存で確定）");
+  });
 }

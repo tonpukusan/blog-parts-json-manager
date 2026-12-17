@@ -283,3 +283,29 @@ textarea[name="desc"]{
 
 .badge-cat { background: #e3f2fd; color: #0d47a1; }
 .badge-tag { background: #f3e5f5; color: #6a1b9a; }
+
+/* ===== JAN URL generator panel ===== */
+.jan-panel{
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fcfcfc;
+  max-width: 900px;
+}
+.jan-panel summary{ font-weight: 700; cursor: pointer; }
+.jan-panel-body{ display: grid; gap: 10px; margin-top: 10px; }
+.jan-panel textarea{ width: min(900px, 100%); box-sizing: border-box; }
+.jan-panel-row{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.jan-panel-row input{ width: 100%; box-sizing: border-box; }
+.jan-preview{ display: grid; gap: 8px; }
+.jan-preview-row{
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+}
+.jan-preview-url{ word-break: break-all; font-size: 13px; }
