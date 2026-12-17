@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T01:48:14+09:00",
+  "generatedAt": "2026-12-18T01:49:57+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -393,9 +393,13 @@
       }
     ]
   },
-  "unusedCards": [],
+  "unusedCards": [
+    "amazon_recent_sale.json",
+    "amazon_smilesale_2026_1.json",
+    "yahoo copy.json"
+  ],
   "brokenCardRefs": [],
-  "cardsCheckSkipped": true,
+  "cardsCheckSkipped": false,
   "templateScanFailed": [],
   "brokenRefs": [
     {
