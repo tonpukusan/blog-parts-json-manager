@@ -170,6 +170,16 @@ textarea[name="desc"]{
   font-size: 15px;
 }
 
+/* 危険操作（JSON削除）ボタン */
+.btn-danger{
+  background: #c0392b;
+  border-color: #a93226;
+  color: #fff;
+  font-weight: 700;
+}
+.btn-danger:hover{ background: #a93226; }
+.btn-danger:disabled{ background: #c0392b; }
+
 .preview-wrap{
   margin-top: 14px;
   border: 1px solid var(--border);
