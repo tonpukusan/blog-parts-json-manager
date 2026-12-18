@@ -57,6 +57,32 @@ export function extractAsin(url) {
   return m ? m[1].toUpperCase() : "";
 }
 
+/** ASIN形式チェック（英数字10文字） */
+export function isValidAsin(asin) {
+  return /^[A-Z0-9]{10}$/.test(String(asin ?? "").trim().toUpperCase());
+}
+
+/**
+ * ASIN欄の入力を解析する。1行1ASIN（カンマ・空白区切り可）。
+ * Amazon商品URLを貼った場合はASIN部分を取り出す。
+ * @returns {{valid: string[], invalid: string[], all: string[]}}
+ *   all は入力順・重複除去済みで、不正な入力も含む（検証で弾くため保持する）。
+ */
+export function parseAsins(text) {
+  const valid = [];
+  const invalid = [];
+  const all = [];
+  for (const raw of String(text ?? "").split(/[\s,、]+/)) {
+    const entry = raw.trim();
+    if (!entry) continue;
+    const asin = extractAsin(entry) || entry.toUpperCase();
+    if (!all.includes(asin)) all.push(asin);
+    const bucket = isValidAsin(asin) ? valid : invalid;
+    if (!bucket.includes(asin)) bucket.push(asin);
+  }
+  return { valid, invalid, all };
+}
+
 /**
  * 既存の元URLからJANを逆抽出する（パネルの初期表示用）。
  * Amazon JANパイプ検索 / 楽天 ?st=O JAN検索 /
