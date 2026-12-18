@@ -5,7 +5,7 @@ import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
 import { isSupported as fsSupported, saveJsonToProducts, deleteJsonFromProducts } from "./fs_access.js";
 import { showUsageModal, usageCount } from "./usage.js";
-import { extractJans, extractAsin, extractJansFromUrls, generateAffiliateSearchUrls } from "./affiliate_urls.js";
+import { extractJans, extractAsin, parseAsins, isValidAsin, extractJansFromUrls, generateAffiliateSearchUrls } from "./affiliate_urls.js";
 
 // ★ 追加（common.jsから）
 
@@ -92,6 +92,21 @@ function wire(root, state, file, data, isNew) {
     writeForm(form, data);
     updateErrors(root, data);
     updatePreviewWithCommon(root, data);
+  });
+
+  root.querySelector("#btnExtractAsin")?.addEventListener("click", () => {
+    readAll();
+    const asin = extractAsin(data.aUrl || "");
+    if (!asin) {
+      alert("aUrl からASINを抽出できませんでした（Amazon商品ページURLが必要です）。");
+      return;
+    }
+    const current = Array.isArray(data.asins) ? data.asins : [];
+    // aUrl のASINを代表（先頭）として入れる
+    data.asins = [asin, ...current.filter((a) => a !== asin)];
+    writeForm(form, data);
+    updateErrors(root, data);
+    flash(root.querySelector("#btnExtractAsin"), "抽出しました（保存で確定）");
   });
 
   root.querySelector("#btnCopyTag").addEventListener("click", async () => {
@@ -253,6 +268,11 @@ function wire(root, state, file, data, isNew) {
  * - アフィリエイト化URL: 変換可能なものは自動変換を提案、変換不可は警告のうえ確認
  */
 function preSaveCheck(root, state, file, data, isNew, janPanel = null) {
+  // asins が空で aUrl が商品ページ形式なら、保存時に自動補完する
+  if (!Array.isArray(data.asins) || data.asins.length === 0) {
+    const asin = extractAsin(data.aUrl || "");
+    if (asin) data.asins = [asin];
+  }
   if (isNew) {
     const rawName = (root.querySelector("#filename")?.value || "").trim();
     const nameErrs = validateFilename(rawName);
@@ -418,6 +438,12 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
       </div>
 
       <div class="row-1col">
+        <label class="small">asins（Amazon ASIN、1行に1つ・先頭が代表。将来のAPI画像取得用）</label>
+        <button type="button" id="btnExtractAsin">aUrlから抽出</button><br>
+        <textarea name="asins" rows="2" placeholder="例: B0FBRC274P">${escapeHtml(Array.isArray(data.asins) ? data.asins.join("\n") : "")}</textarea>
+      </div>
+
+      <div class="row-1col">
         <label class="small">yUrl（Yahoo）</label><br>
         <input name="yUrl" value="${escapeAttr(data.yUrl || "")}" />
       </div>
@@ -487,6 +513,10 @@ function readForm(form, data) {
   for (const [k, v] of fd.entries()) {
     if (k === "imgWidth") data[k] = v === "" ? 200 : Number(v);
     else if ((k === "updatedAt" || k === "checkedAt" || k === "category") && String(v).trim() === "") delete data[k];
+    else if (k === "asins") {
+      const { all } = parseAsins(v);
+      if (all.length) data.asins = all; else delete data.asins;
+    }
     else if (k === "tags") {
       const tags = Array.from(new Set(String(v).split(/[、,]/).map((t) => t.trim()).filter(Boolean)));
       if (tags.length) data.tags = tags; else delete data.tags;
@@ -501,6 +531,7 @@ function writeForm(form, data) {
   form.imgUrl.value = data.imgUrl || "";
   form.imgWidth.value = data.imgWidth ?? 200;
   form.aUrl.value = data.aUrl || "";
+  if (form.asins) form.asins.value = Array.isArray(data.asins) ? data.asins.join("\n") : "";
   form.yUrl.value = data.yUrl || "";
   form.rUrl.value = data.rUrl || "";
   form.desc.value = data.desc || "";
@@ -564,7 +595,7 @@ function buildJanPanelHtml(data, isNew) {
   const initialJans = Array.isArray(data.jans) && data.jans.length
     ? data.jans
     : extractJansFromUrls(data);
-  const initialAsin = extractAsin(data.aUrl || "");
+  const initialAsin = (Array.isArray(data.asins) && data.asins[0]) || extractAsin(data.aUrl || "");
   return `
       <details class="jan-panel" ${isNew ? "open" : ""}>
         <summary>JANから検索URLを生成</summary>
@@ -687,11 +718,15 @@ function wireJanPanel(root, data, janPanel, readAll, refresh) {
         changes.push({ field, label, url: generated[field] });
       }
     }
+    const panelAsin = String(root.querySelector("#janAsin")?.value || "").trim().toUpperCase();
+    const asinToAdd = isValidAsin(panelAsin)
+      && !(Array.isArray(data.asins) && data.asins.includes(panelAsin))
+      ? panelAsin : "";
     const jansBefore = Array.isArray(data.jans) ? data.jans.join(",") : "";
     const jansAfter = valid.join(",");
     const jansChange = jansBefore !== jansAfter;
 
-    if (!changes.length && !jansChange) {
+    if (!changes.length && !jansChange && !asinToAdd) {
       alert("反映する変更がありません（チェックした欄は現在値と同じか、生成不可です）。");
       return;
     }
@@ -701,12 +736,16 @@ function wireJanPanel(root, data, janPanel, readAll, refresh) {
         ? `- jans に ${valid.length}件を保存: ${valid.join(", ")}`
         : "- jans を削除（JAN欄が空のため）");
     }
+    if (asinToAdd) lines.push(`- asins の先頭に ${asinToAdd} を追加`);
     if (!confirm("以下の欄を変更します。よろしいですか？\n\n" + lines.join("\n"))) return;
 
     janPanel.touched = true;
     for (const c of changes) data[c.field] = c.url;
     if (valid.length) data.jans = valid;
     else delete data.jans;
+    if (asinToAdd) {
+      data.asins = [asinToAdd, ...(Array.isArray(data.asins) ? data.asins : [])];
+    }
 
     const form = root.querySelector("form");
     writeForm(form, data);

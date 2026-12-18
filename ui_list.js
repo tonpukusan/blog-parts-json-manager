@@ -103,7 +103,14 @@ export function renderList(root, state) {
         ${CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}
       </select>
 
-      <input id="q" class="q" placeholder="検索（title / file / desc / URL / tags）" />
+      <label class="small">ASIN：</label>
+      <select id="asinFilter">
+        <option value="">（すべて）</option>
+        <option value="has">ASINあり</option>
+        <option value="none">ASINなし</option>
+      </select>
+
+      <input id="q" class="q" placeholder="検索（title / file / desc / URL / tags / ASIN / JAN）" />
 
       <label class="small">並び順：</label>
       <select id="sortMode">
@@ -137,6 +144,13 @@ export function renderList(root, state) {
     applyFilterAndRender(root, state);
   });
 
+  const asinEl = root.querySelector("#asinFilter");
+  asinEl.value = state.asinApplied || "";
+  asinEl.addEventListener("change", (e) => {
+    state.asinApplied = e.target.value;
+    applyFilterAndRender(root, state);
+  });
+
   const categoryEl = root.querySelector("#categoryFilter");
   categoryEl.value = state.categoryApplied || "";
   categoryEl.addEventListener("change", (e) => {
@@ -162,6 +176,8 @@ export function renderList(root, state) {
     state.qApplied = "";
     state.categoryApplied = "";
     categoryEl.value = "";
+    state.asinApplied = "";
+    asinEl.value = "";
     brandEl.value = "";
     qEl.value = "";
     applyFilterAndRender(root, state);
@@ -222,6 +238,10 @@ function applyFilterAndRender(root, state) {
     if (brand && (x.brandKey || "(none)") !== brand) return false;
     if (category === "__none__" && x.data?.category) return false;
     if (category && category !== "__none__" && x.data?.category !== category) return false;
+    const asinFilter = state.asinApplied || "";
+    const hasAsin = Array.isArray(x.data?.asins) && x.data.asins.length > 0;
+    if (asinFilter === "has" && !hasAsin) return false;
+    if (asinFilter === "none" && hasAsin) return false;
     if (!q) return true;
     const t =
       (x.data?.title || "") + " " +
@@ -231,14 +251,16 @@ function applyFilterAndRender(root, state) {
       (x.data?.yUrl || "") + " " +
       (x.data?.rUrl || "") + " " +
       (x.data?.category || "") + " " +
-      (Array.isArray(x.data?.tags) ? x.data.tags.join(" ") : "");
+      (Array.isArray(x.data?.tags) ? x.data.tags.join(" ") : "") + " " +
+      (Array.isArray(x.data?.asins) ? x.data.asins.join(" ") : "") + " " +
+      (Array.isArray(x.data?.jans) ? x.data.jans.join(" ") : "");
     return t.toLowerCase().includes(q);
   });
 
   const countEl = root.querySelector("#count");
   if (countEl) {
     countEl.textContent =
-      `件数：${filtered.length} / ${cards.length}（適用中：ブランド=${brand || "すべて"} / category=${category === "__none__" ? "未分類" : (category || "すべて")} / 検索=${state.qApplied ? "あり" : "なし"}）`;
+      `件数：${filtered.length} / ${cards.length}（適用中：ブランド=${brand || "すべて"} / category=${category === "__none__" ? "未分類" : (category || "すべて")} / ASIN=${state.asinApplied === "has" ? "あり" : state.asinApplied === "none" ? "なし" : "すべて"} / 検索=${state.qApplied ? "あり" : "なし"}）`;
   }
 
   const listEl = root.querySelector("#list");
@@ -370,6 +392,7 @@ function defectBadges(x) {
   if (empty(x.data.desc)) weak.push("desc空");
   if (empty(x.data.yUrl)) weak.push("yUrl空");
   if (empty(x.data.rUrl)) weak.push("rUrl空");
+  if (!(Array.isArray(x.data.asins) && x.data.asins.length)) weak.push("ASINなし");
   // アフィリエイト化URLの可視化（設計ポリシー違反）
   for (const a of detectAffiliateUrls(x.data)) {
     if (a.field === "rUrl") strong.push("楽天短縮URL");

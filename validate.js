@@ -1,4 +1,4 @@
-import { isValidJan } from "./affiliate_urls.js";
+import { isValidJan, isValidAsin } from "./affiliate_urls.js";
 
 /** category選択肢（fashion-belt正式追加済み。otherは将来用） */
 export const CATEGORIES = [
@@ -34,6 +34,16 @@ export function validateKattene(data) {
       errs.push("jans はチェックデジットの正しいJANコード文字列の配列で入力してください（空の場合はキー自体を省略）");
     } else if (new Set(data.jans).size !== data.jans.length) {
       errs.push("jans に重複があります");
+    }
+  }
+  if (data.asins !== undefined) {
+    // asins は任意項目（将来のCreators API画像取得用。先頭が代表ASIN）。
+    // 既存パーツはキー無し＝空。空配列は書かずキー自体を省略する。
+    if (!Array.isArray(data.asins) || data.asins.length === 0
+        || data.asins.some((a) => typeof a !== "string" || !isValidAsin(a) || a !== a.toUpperCase())) {
+      errs.push("asins は英数字10文字の大文字ASIN文字列の配列で入力してください（空の場合はキー自体を省略）");
+    } else if (new Set(data.asins).size !== data.asins.length) {
+      errs.push("asins に重複があります");
     }
   }
   for (const key of ["updatedAt", "checkedAt"]) {
