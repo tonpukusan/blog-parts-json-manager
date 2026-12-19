@@ -322,3 +322,8 @@ textarea[name="desc"]{
   background: #fff;
 }
 .jan-preview-url{ word-break: break-all; font-size: 13px; }
+
+.url-row{ display:flex; gap:6px; align-items:center; max-width:960px; }
+.url-row input{ flex:1; min-width:0; }
+.url-row button{ white-space:nowrap; }
+#filename{ min-width:340px; }
