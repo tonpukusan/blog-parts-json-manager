@@ -250,6 +250,18 @@ function wire(root, state, file, data, isNew) {
     });
   }
 
+  root.querySelector("#btnConfirmDraft")?.addEventListener("click", () => {
+    readAll();
+    if (!confirm("AI下書きを解除して通常パーツにしますか？\n（status / needsReview を削除し、checkedAt を今日にします。保存で確定します）")) return;
+    delete data.status;
+    delete data.needsReview;
+    data.checkedAt = todayString();
+    writeForm(form, data);
+    updateErrors(root, data);
+    root.querySelector(".draft-banner")?.remove();
+    flash(root.querySelector("#btnSaveLocal"), "解除しました（保存で確定）");
+  });
+
   root.querySelector("#btnBack").addEventListener("click", () => {
     location.hash = "#/";
   });
@@ -401,6 +413,13 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
     </div>
 
     ${noteHtml}
+    ${data.status === "ai-draft" ? `
+    <div class="draft-banner">
+      <b>AI下書き</b>：内容を確認して不足を埋めたら「確認完了にする」を押して保存してください。
+      ${Array.isArray(data.needsReview) && data.needsReview.length
+        ? `<ul>${data.needsReview.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>` : ""}
+      <button type="button" id="btnConfirmDraft">確認完了にする</button>
+    </div>` : ""}
     <div id="errors" class="small"></div>
 
     <form class="form-grid">
@@ -490,6 +509,11 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
         <label class="small">desc</label><br>
         <textarea name="desc">${escapeHtml(data.desc || "")}</textarea>
       </div>
+
+      <div class="row-1col">
+        <label class="small">needsReview（AI下書きの要確認事項、1行に1つ）</label><br>
+        <textarea name="needsReview" rows="2">${escapeHtml(Array.isArray(data.needsReview) ? data.needsReview.join("\n") : "")}</textarea>
+      </div>
     </form>
 
     <div class="primary-actions">
@@ -517,6 +541,10 @@ function readForm(form, data) {
       const { all } = parseAsins(v);
       if (all.length) data.asins = all; else delete data.asins;
     }
+    else if (k === "needsReview") {
+      const items = String(v).split("\n").map((t) => t.trim()).filter(Boolean);
+      if (items.length) data.needsReview = items; else delete data.needsReview;
+    }
     else if (k === "tags") {
       const tags = Array.from(new Set(String(v).split(/[、,]/).map((t) => t.trim()).filter(Boolean)));
       if (tags.length) data.tags = tags; else delete data.tags;
@@ -535,6 +563,7 @@ function writeForm(form, data) {
   form.yUrl.value = data.yUrl || "";
   form.rUrl.value = data.rUrl || "";
   form.desc.value = data.desc || "";
+  if (form.needsReview) form.needsReview.value = Array.isArray(data.needsReview) ? data.needsReview.join("\n") : "";
   if (form.updatedAt) form.updatedAt.value = data.updatedAt || "";
   if (form.checkedAt) form.checkedAt.value = data.checkedAt || "";
   if (form.category) form.category.value = data.category || "";

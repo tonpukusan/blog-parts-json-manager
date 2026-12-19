@@ -110,6 +110,13 @@ export function renderList(root, state) {
         <option value="none">ASINなし</option>
       </select>
 
+      <label class="small">状態：</label>
+      <select id="statusFilter">
+        <option value="">（すべて）</option>
+        <option value="ai-draft">AI下書きのみ</option>
+        <option value="normal">通常のみ</option>
+      </select>
+
       <input id="q" class="q" placeholder="検索（title / file / desc / URL / tags / ASIN / JAN）" />
 
       <label class="small">並び順：</label>
@@ -151,6 +158,13 @@ export function renderList(root, state) {
     applyFilterAndRender(root, state);
   });
 
+  const statusEl = root.querySelector("#statusFilter");
+  statusEl.value = state.statusApplied || "";
+  statusEl.addEventListener("change", (e) => {
+    state.statusApplied = e.target.value;
+    applyFilterAndRender(root, state);
+  });
+
   const categoryEl = root.querySelector("#categoryFilter");
   categoryEl.value = state.categoryApplied || "";
   categoryEl.addEventListener("change", (e) => {
@@ -178,6 +192,8 @@ export function renderList(root, state) {
     categoryEl.value = "";
     state.asinApplied = "";
     asinEl.value = "";
+    state.statusApplied = "";
+    statusEl.value = "";
     brandEl.value = "";
     qEl.value = "";
     applyFilterAndRender(root, state);
@@ -242,6 +258,10 @@ function applyFilterAndRender(root, state) {
     const hasAsin = Array.isArray(x.data?.asins) && x.data.asins.length > 0;
     if (asinFilter === "has" && !hasAsin) return false;
     if (asinFilter === "none" && hasAsin) return false;
+    const statusFilter = state.statusApplied || "";
+    const draft = x.data?.status === "ai-draft";
+    if (statusFilter === "ai-draft" && !draft) return false;
+    if (statusFilter === "normal" && draft) return false;
     if (!q) return true;
     const t =
       (x.data?.title || "") + " " +
@@ -332,7 +352,7 @@ function cardHtml(state, x) {
       <div class="card-head">
         <div>
           <div class="card-title">${esc(title)}</div>
-          <div class="card-file">${esc(x.file)} ${usageBadge(state, x.file)} ${checkedBadge(x)} ${categoryBadges(x)} ${defectBadges(x)}</div>
+          <div class="card-file">${esc(x.file)} ${usageBadge(state, x.file)} ${checkedBadge(x)} ${categoryBadges(x)} ${draftBadge(x)} ${defectBadges(x)}</div>
         </div>
         <div class="card-actions">
           <button type="button" data-act="copy-embed" data-file="${esc(x.file)}">埋め込みタグ</button>
@@ -380,6 +400,13 @@ function categoryBadges(x) {
   return parts.join(" ");
 }
 
+/** AI下書きバッジ（needsReview件数付き） */
+function draftBadge(x) {
+  if (x.data?.status !== "ai-draft") return "";
+  const n = Array.isArray(x.data.needsReview) ? x.data.needsReview.length : 0;
+  return `<span class="badge badge-draft">AI下書き${n ? `（要確認${n}件）` : ""}</span>`;
+}
+
 /** 不備バッジ: 必須欠落は強め、任意欠落は弱め */
 function defectBadges(x) {
   if (!x.data || x.data._error) return "";
@@ -387,7 +414,11 @@ function defectBadges(x) {
   const strong = [];
   const weak = [];
   if (empty(x.data.title)) strong.push("title空");
-  if (empty(x.data.imgUrl)) strong.push("imgUrl空");
+  if (empty(x.data.imgUrl)) {
+    // AI下書きは画像未設定が前提なので弱め表示
+    if (x.data.status === "ai-draft") weak.push("imgUrl空");
+    else strong.push("imgUrl空");
+  }
   if (empty(x.data.aUrl)) strong.push("aUrl空");
   if (empty(x.data.desc)) weak.push("desc空");
   if (empty(x.data.yUrl)) weak.push("yUrl空");
