@@ -81,6 +81,19 @@ function wire(root, state, file, data, isNew) {
   };
 
   form.addEventListener("input", refresh);
+
+  // URL入力欄横の「開く」ボタン: 現在の入力値を新しいタブで開く
+  root.querySelectorAll("[data-open-url]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const field = btn.getAttribute("data-open-url");
+      const value = (form[field]?.value || "").trim();
+      if (!/^https?:\/\//i.test(value)) {
+        alert(`${field} に開けるURL（http/https）が入っていません。`);
+        return;
+      }
+      window.open(value, "_blank", "noopener");
+    });
+  });
   root.querySelector("#janInput").addEventListener("input", () => { janPanel.touched = true; });
   wireJanPanel(root, data, janPanel, readAll, refresh);
 
@@ -128,6 +141,14 @@ function wire(root, state, file, data, isNew) {
     }
     writeForm(form, data);
     const fname = currentFilename(root, file);
+    if (!isNew && fname !== file) {
+      const ok = confirm(
+        `ファイル名が「${file}」から「${fname}」に変更されています。\n` +
+        "ダウンロードでは新ファイル名で保存されるだけで、旧ファイルは消えません。\n" +
+        "旧ファイルの削除と記事内参照の書き換えは別途必要です。このままダウンロードしますか？"
+      );
+      if (!ok) return;
+    }
     downloadJson(fname, data);
   });
 
@@ -150,6 +171,22 @@ function wire(root, state, file, data, isNew) {
       }
 
       const fname = currentFilename(root, file);
+      const renamed = !isNew && fname !== originalFile;
+      if (renamed) {
+        const usage = usageCount(state, originalFile);
+        const usageNote = usage === null
+          ? "\n\n⚠ 利用先索引が読み込めていないため、記事から参照されているか確認できません。"
+          : usage > 0
+            ? `\n\n⚠ このJSONは記事から ${usage}件 参照されています。リネームしてPushすると、参照を書き換えていない記事の商品カードが表示されなくなります。`
+            : "\n\n利用先索引では、どの記事からも参照されていません（未使用）。";
+        const ok = confirm(
+          `ファイル名を変更して保存しますか？\n「${originalFile}」→「${fname}」` +
+          usageNote +
+          "\n\n保存時に旧ファイルはPCの products フォルダから削除されます。" +
+          "\n記事内の参照（data-json）は自動では書き換わりません。"
+        );
+        if (!ok) return;
+      }
 
       try {
         btnSaveLocal.disabled = true;
@@ -157,13 +194,30 @@ function wire(root, state, file, data, isNew) {
 
         writeForm(form, data);
         const saved = await saveJsonToProducts(fname, data);
+        if (renamed) {
+          await deleteJsonFromProducts(originalFile);
+          const card = (state.cards || []).find((c) => c && c.file === originalFile);
+          if (card) { card.file = saved; card.data = structuredClone(data); }
+          if (Array.isArray(state.manifest?.files)) {
+            state.manifest.files = state.manifest.files.map((f) => (f === originalFile ? saved : f));
+          }
+          if (state.usageIndex?.usage && state.usageIndex.usage[originalFile]) {
+            state.usageIndex.usage[saved] = state.usageIndex.usage[originalFile];
+            delete state.usageIndex.usage[originalFile];
+          }
+        }
 
         btnSaveLocal.textContent = "保存しました";
         setTimeout(() => {
           btnSaveLocal.textContent = "PCへ保存（products）";
         }, 900);
 
-        alert(`保存しました：${saved}\n\n次に update_manifest.ps1 を実行してください。`);
+        alert(
+          renamed
+            ? `リネームして保存しました：${originalFile} → ${saved}\n\n次に update_manifest.ps1 を実行し、blog-parts をPushしてください。記事内の参照書き換えも忘れずに。`
+            : `保存しました：${saved}\n\n次に update_manifest.ps1 を実行してください。`
+        );
+        if (renamed) location.hash = `#/edit?file=${encodeURIComponent(saved)}`;
       } catch (e) {
         alert("保存に失敗: " + (e?.message || e));
         btnSaveLocal.textContent = "PCへ保存（products）";
@@ -285,7 +339,9 @@ function preSaveCheck(root, state, file, data, isNew, janPanel = null) {
     const asin = extractAsin(data.aUrl || "");
     if (asin) data.asins = [asin];
   }
-  if (isNew) {
+  const fnameForCheck = currentFilename(root, file);
+  const renamed = !isNew && fnameForCheck !== file;
+  if (isNew || renamed) {
     const rawName = (root.querySelector("#filename")?.value || "").trim();
     const nameErrs = validateFilename(rawName);
     if (nameErrs.length) {
@@ -293,9 +349,9 @@ function preSaveCheck(root, state, file, data, isNew, janPanel = null) {
       root.querySelector("#filename")?.focus();
       return false;
     }
-    const fname = currentFilename(root, file);
-    const existing = (state.cards || []).find((c) => c && c.file === fname);
-    const inManifest = (state.manifest?.files || []).includes(fname);
+    const fname = fnameForCheck;
+    const existing = (state.cards || []).find((c) => c && c.file === fname && c.file !== file);
+    const inManifest = fname !== file && (state.manifest?.files || []).includes(fname);
     if (existing || inManifest) {
       const title = existing?.data?.title || "(タイトル不明)";
       const ok = confirm(
@@ -391,16 +447,11 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
     ? `<div class="small">${notes.map(escapeHtml).join("<br>")}</div>`
     : "";
 
-  const headerLeft = isNew
-    ? `
+  const headerLeft = `
       <div class="left">
         <label class="small">ファイル名（.json）</label>
         <input id="filename" value="${escapeAttr(file)}" />
-      </div>
-    `
-    : `
-      <div class="left">
-        <h2>${escapeHtml(file)}</h2>
+        ${isNew ? "" : `<span class="small">変更して保存するとリネームされます（旧ファイルは削除）。記事内の参照は自動では書き換わりません。</span>`}
       </div>
     `;
 
@@ -446,14 +497,14 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
 
       <div class="row-1col">
         <label class="small">imgUrl</label><br>
-        <input name="imgUrl" value="${escapeAttr(data.imgUrl || "")}" />
+        <div class="url-row"><input name="imgUrl" value="${escapeAttr(data.imgUrl || "")}" /><button type="button" data-open-url="imgUrl" title="入力欄のURLを新しいタブで開く">開く</button></div>
       </div>
 
       ${buildJanPanelHtml(data, isNew)}
 
       <div class="row-1col">
         <label class="small">aUrl（Amazon）</label><br>
-        <input name="aUrl" value="${escapeAttr(data.aUrl || "")}" />
+        <div class="url-row"><input name="aUrl" value="${escapeAttr(data.aUrl || "")}" /><button type="button" data-open-url="aUrl" title="入力欄のURLを新しいタブで開く">開く</button></div>
       </div>
 
       <div class="row-1col">
@@ -464,12 +515,12 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
 
       <div class="row-1col">
         <label class="small">yUrl（Yahoo）</label><br>
-        <input name="yUrl" value="${escapeAttr(data.yUrl || "")}" />
+        <div class="url-row"><input name="yUrl" value="${escapeAttr(data.yUrl || "")}" /><button type="button" data-open-url="yUrl" title="入力欄のURLを新しいタブで開く">開く</button></div>
       </div>
 
       <div class="row-1col">
         <label class="small">rUrl（楽天）</label><br>
-        <input name="rUrl" value="${escapeAttr(data.rUrl || "")}" />
+        <div class="url-row"><input name="rUrl" value="${escapeAttr(data.rUrl || "")}" /><button type="button" data-open-url="rUrl" title="入力欄のURLを新しいタブで開く">開く</button></div>
       </div>
 
       <div class="row-dates">
