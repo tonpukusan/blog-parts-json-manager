@@ -327,3 +327,7 @@ textarea[name="desc"]{
 .url-row input{ flex:1; min-width:0; }
 .url-row button{ white-space:nowrap; }
 #filename{ min-width:340px; }
+
+.usage-section{ margin-top:14px; max-width:960px; }
+.usage-section summary{ cursor:pointer; font-weight:bold; }
+#renameHint{ margin:6px 0; }

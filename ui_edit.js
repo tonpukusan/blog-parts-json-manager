@@ -4,7 +4,7 @@ import { normalizeAmazonUrl, normalizeUrlLite, stripAffiliateParams, detectAffil
 import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
 import { isSupported as fsSupported, saveJsonToProducts, deleteJsonFromProducts } from "./fs_access.js";
-import { showUsageModal, usageCount } from "./usage.js";
+import { showUsageModal, usageCount, usageEntries, bloggerEditUrl } from "./usage.js";
 import { extractJans, extractAsin, parseAsins, isValidAsin, extractJansFromUrls, generateAffiliateSearchUrls } from "./affiliate_urls.js";
 
 // ★ 追加（common.jsから）
@@ -81,6 +81,22 @@ function wire(root, state, file, data, isNew) {
   };
 
   form.addEventListener("input", refresh);
+
+  // ファイル名変更時、記事側で置換すべき文字列を表示する
+  const updateRenameHint = () => {
+    const hint = root.querySelector("#renameHint");
+    if (!hint || isNew) return;
+    const fname = currentFilename(root, originalFile);
+    hint.innerHTML = fname === originalFile
+      ? ""
+      : `ファイル名変更中: 記事HTML内の <code>${escapeHtml(originalFile)}</code> を <code>${escapeHtml(fname)}</code> に置換してください。` +
+        ` <button type="button" id="btnCopyRenamePair">置換ペアをコピー</button>`;
+    hint.querySelector("#btnCopyRenamePair")?.addEventListener("click", async (ev) => {
+      const ok = await copyText(`${originalFile}\t${fname}`);
+      flash(ev.currentTarget, ok ? "コピー済" : "失敗");
+    });
+  };
+  root.querySelector("#filename")?.addEventListener("input", updateRenameHint);
 
   // URL入力欄横の「開く」ボタン: 現在の入力値を新しいタブで開く
   root.querySelectorAll("[data-open-url]").forEach((btn) => {
@@ -576,11 +592,48 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
       ${isNew ? "" : `<button type="button" id="btnDeleteJson" class="btn-danger">このJSONを削除</button>`}
     </div>
 
+    ${isNew ? "" : buildUsageSectionHtml(state, file)}
+
     <div class="preview-wrap">
       <div class="preview-title">プレビュー</div>
       <div id="previewArea"></div>
     </div>
   `;
+}
+
+
+/** 編集画面内の利用先記事一覧（リネーム時の参照書き換え用に編集リンク付き） */
+function buildUsageSectionHtml(state, file) {
+  const entries = state ? usageEntries(state, file) : null;
+  let body;
+  if (entries === null) {
+    body = `<p class="small">利用先索引が読み込めていないため、参照記事を表示できません。</p>`;
+  } else if (entries.length === 0) {
+    body = `<p class="small">どの記事からも参照されていません（未使用）。リネームしても記事側の修正は不要です。</p>`;
+  } else {
+    const rows = entries.map((e) => `
+      <tr>
+        <td>${escapeHtml(e.blog || "")}</td>
+        <td>${e.url
+          ? `<a href="${escapeAttr(e.url)}" target="_blank" rel="noopener">${escapeHtml(e.title || "(タイトルなし)")}</a>`
+          : escapeHtml(e.title || "(タイトルなし)")}</td>
+        <td>${(e.blogId && e.postId)
+          ? `<a href="${escapeAttr(bloggerEditUrl(e.blogId, e.postId))}" target="_blank" rel="noopener">Bloggerで編集</a>`
+          : ""}</td>
+      </tr>`).join("");
+    body = `
+      <table class="usage-table">
+        <thead><tr><th>ブログ</th><th>記事タイトル</th><th>Blogger</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+  const count = entries === null ? "" : `（${entries.length}件）`;
+  return `
+    <details class="usage-section" open>
+      <summary>リンク元記事${count}</summary>
+      <div id="renameHint" class="small"></div>
+      ${body}
+    </details>`;
 }
 
 function readForm(form, data) {
