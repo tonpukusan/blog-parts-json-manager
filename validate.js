@@ -8,10 +8,25 @@ export const CATEGORIES = [
   "fashion-shoes", "fashion-belt", "other"
 ];
 
+/** AI下書き判定（status: "ai-draft"。キー無し＝通常パーツ） */
+export function isAiDraft(data) {
+  return data?.status === "ai-draft";
+}
+
 export function validateKattene(data) {
   const errs = [];
   if (!data.title) errs.push("title が必須です");
-  if (!data.imgUrl) errs.push("imgUrl が必須です");
+  // AI下書きの間だけ imgUrl 空を許容する（画像未設定のまま量産し、後から埋める運用）
+  if (!data.imgUrl && !isAiDraft(data)) errs.push("imgUrl が必須です");
+  if (data.status !== undefined && data.status !== "ai-draft") {
+    errs.push('status は "ai-draft" のみ許容されます（通常パーツはキー自体を省略）');
+  }
+  if (data.needsReview !== undefined) {
+    if (!Array.isArray(data.needsReview)
+        || data.needsReview.some((t) => typeof t !== "string" || !t.trim())) {
+      errs.push("needsReview は空でない文字列の配列で入力してください（空の場合はキー自体を省略）");
+    }
+  }
   if (!data.aUrl) errs.push("aUrl が必須です");
   if (data.btnStyle && !["__one","__two","__three","__four","__five"].includes(data.btnStyle)) {
     errs.push("btnStyle が許容値ではありません");
