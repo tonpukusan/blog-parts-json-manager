@@ -327,3 +327,12 @@ textarea[name="desc"]{
 .url-row input{ flex:1; min-width:0; }
 .url-row button{ white-space:nowrap; }
 #filename{ min-width:340px; }
+
+.list-sticky{ position:sticky; top:0; z-index:20; background:#fff; padding:8px 0 2px; border-bottom:1px solid var(--border); margin-bottom:6px; }
+.badge-row{ display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+.badge-id-ok{ background:#e6f4ea; border-color:#9fd3ae; }
+.badge-id-none{ background:#f3f3f3; color:#888; }
+.badge-url-ok{ background:#e8f0fe; border-color:#a8c2f5; }
+.badge-url-none{ background:#fdecea; border-color:#f2b8b5; color:#a33; }
+.badge-img{ background:#fff4e0; border-color:#f0cd8a; }
+.badge-attr{ background:#f7f7f7; }

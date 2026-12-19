@@ -53,17 +53,6 @@ function ensureBrandCache(state) {
   state._brandCacheReady = true;
 }
 
-function kvLine(label, value, act, file) {
-  const v = value ?? "";
-  return `
-    <div class="kv">
-      <div class="small">${esc(label)}</div>
-      <pre>${esc(v)}</pre>
-      <button type="button" data-act="${act}" data-file="${esc(file)}">Copy</button>
-    </div>
-  `;
-}
-
 function kvLineNoCopy(label, value) {
   const v = value ?? "";
   return `
@@ -83,6 +72,7 @@ export function renderList(root, state) {
     : `読み込み完了 ${state.loaded ?? (state.cards?.length ?? 0)} / ${state.total ?? (state.cards?.length ?? 0)}`;
 
   root.innerHTML = `
+    <div class="list-sticky">
     <div class="list-toolbar">
       <span class="pill small">${esc(loadingText)}</span>
       <span id="count" class="small"></span>
@@ -110,6 +100,13 @@ export function renderList(root, state) {
         <option value="none">ASINなし</option>
       </select>
 
+      <label class="small">JAN：</label>
+      <select id="janFilter">
+        <option value="">（すべて）</option>
+        <option value="has">JANあり</option>
+        <option value="none">JANなし</option>
+      </select>
+
       <label class="small">状態：</label>
       <select id="statusFilter">
         <option value="">（すべて）</option>
@@ -132,6 +129,7 @@ export function renderList(root, state) {
       <button id="btnClear" type="button">クリア</button>
       <button id="btnNew" type="button">新規</button>
     </form>
+    </div>
 
     ${state.loading ? `<div class="loading-box">JSONを取得しています。表示は随時更新されます。</div>` : ""}
 
@@ -155,6 +153,13 @@ export function renderList(root, state) {
   asinEl.value = state.asinApplied || "";
   asinEl.addEventListener("change", (e) => {
     state.asinApplied = e.target.value;
+    applyFilterAndRender(root, state);
+  });
+
+  const janEl = root.querySelector("#janFilter");
+  janEl.value = state.janApplied || "";
+  janEl.addEventListener("change", (e) => {
+    state.janApplied = e.target.value;
     applyFilterAndRender(root, state);
   });
 
@@ -192,6 +197,8 @@ export function renderList(root, state) {
     categoryEl.value = "";
     state.asinApplied = "";
     asinEl.value = "";
+    state.janApplied = "";
+    janEl.value = "";
     state.statusApplied = "";
     statusEl.value = "";
     brandEl.value = "";
@@ -258,6 +265,10 @@ function applyFilterAndRender(root, state) {
     const hasAsin = Array.isArray(x.data?.asins) && x.data.asins.length > 0;
     if (asinFilter === "has" && !hasAsin) return false;
     if (asinFilter === "none" && hasAsin) return false;
+    const janFilter = state.janApplied || "";
+    const hasJan = Array.isArray(x.data?.jans) && x.data.jans.length > 0;
+    if (janFilter === "has" && !hasJan) return false;
+    if (janFilter === "none" && hasJan) return false;
     const statusFilter = state.statusApplied || "";
     const draft = x.data?.status === "ai-draft";
     if (statusFilter === "ai-draft" && !draft) return false;
@@ -311,9 +322,6 @@ function applyFilterAndRender(root, state) {
 
       let text = "";
       if (act === "copy-embed") text = buildEmbedTag(state.manifest.baseUrl, file);
-      if (act === "copy-aurl") text = item.data?.aUrl || "";
-      if (act === "copy-yurl") text = item.data?.yUrl || "";
-      if (act === "copy-rurl") text = item.data?.rUrl || "";
 
       const ok = await copyText(text);
       const old = btn.textContent;
@@ -352,7 +360,8 @@ function cardHtml(state, x) {
       <div class="card-head">
         <div>
           <div class="card-title">${esc(title)}</div>
-          <div class="card-file">${esc(x.file)} ${usageBadge(state, x.file)} ${checkedBadge(x)} ${categoryBadges(x)} ${draftBadge(x)} ${defectBadges(x)}</div>
+          <div class="card-file">${esc(x.file)}</div>
+          <div class="badge-row">${usageBadge(state, x.file)} ${checkedBadge(x)} ${categoryBadges(x)} ${draftBadge(x)} ${attributeBadges(x)} ${defectBadges(x)}</div>
         </div>
         <div class="card-actions">
           <button type="button" data-act="copy-embed" data-file="${esc(x.file)}">埋め込みタグ</button>
@@ -367,9 +376,6 @@ function cardHtml(state, x) {
       <div class="card-body">
         ${thumb}
         <div>
-          ${kvLine("aUrl", x.data?.aUrl, "copy-aurl", x.file)}
-          ${kvLine("yUrl", x.data?.yUrl, "copy-yurl", x.file)}
-          ${kvLine("rUrl", x.data?.rUrl, "copy-rurl", x.file)}
           ${kvLineNoCopy("desc", x.data?.desc)}
           ${err}
         </div>
@@ -407,6 +413,44 @@ function draftBadge(x) {
   return `<span class="badge badge-draft">AI下書き${n ? `（要確認${n}件）` : ""}</span>`;
 }
 
+
+/** レコード属性バッジ: JAN/ASIN/URL有無/画像/表示形式/更新日などを一目で把握できるように */
+function attributeBadges(x) {
+  if (!x.data || x.data._error) return "";
+  const d = x.data;
+  const parts = [];
+  const badge = (cls, text) => parts.push(`<span class="badge ${cls}">${esc(text)}</span>`);
+  const jans = Array.isArray(d.jans) ? d.jans.length : 0;
+  badge(jans ? "badge-id-ok" : "badge-id-none", jans ? `JAN ${jans}件` : "JANなし");
+  const asins = Array.isArray(d.asins) ? d.asins.length : 0;
+  badge(asins ? "badge-id-ok" : "badge-id-none", asins ? `ASIN ${asins}件` : "ASINなし");
+  const urlKind = (u) => {
+    const v = String(u || "").trim();
+    if (!v) return "なし";
+    if (/\/(?:dp|gp\/product)\/[A-Z0-9]{10}/.test(v)) return "商品ページ";
+    if (/[?&](?:k|jan)=/.test(v) || /\/search\//.test(v) || /search\?/.test(v)) return "検索";
+    return "有";
+  };
+  badge(d.aUrl ? "badge-url-ok" : "badge-url-none", `Amazon:${urlKind(d.aUrl)}`);
+  badge(d.yUrl ? "badge-url-ok" : "badge-url-none", `Yahoo:${urlKind(d.yUrl)}`);
+  badge(d.rUrl ? "badge-url-ok" : "badge-url-none", `楽天:${urlKind(d.rUrl)}`);
+  if (d.imgUrl) {
+    const host = /media-amazon|ssl-images-amazon/.test(d.imgUrl) ? "Amazon画像"
+      : /blogspot|googleusercontent/.test(d.imgUrl) ? "自前画像" : "外部画像";
+    badge("badge-img", asins ? `${host}・API差替可` : host);
+  } else {
+    badge("badge-url-none", "画像なし");
+  }
+  if (d.btnStyle) badge("badge-attr", `ボタン${d.btnStyle.replace("__", "")}`);
+  if (d.imgWidth) badge("badge-attr", `画像幅${d.imgWidth}`);
+  if (d.desc) badge("badge-attr", `desc ${String(d.desc).length}字`);
+  if (d.updatedAt) badge("badge-attr", `更新 ${d.updatedAt}`);
+  if (Array.isArray(d.needsReview)) {
+    for (const n of d.needsReview) badge("badge-draft", `要確認:${n}`);
+  }
+  return parts.join(" ");
+}
+
 /** 不備バッジ: 必須欠落は強め、任意欠落は弱め */
 function defectBadges(x) {
   if (!x.data || x.data._error) return "";
@@ -423,7 +467,6 @@ function defectBadges(x) {
   if (empty(x.data.desc)) weak.push("desc空");
   if (empty(x.data.yUrl)) weak.push("yUrl空");
   if (empty(x.data.rUrl)) weak.push("rUrl空");
-  if (!(Array.isArray(x.data.asins) && x.data.asins.length)) weak.push("ASINなし");
   // アフィリエイト化URLの可視化（設計ポリシー違反）
   for (const a of detectAffiliateUrls(x.data)) {
     if (a.field === "rUrl") strong.push("楽天短縮URL");
