@@ -52,9 +52,30 @@ hr{ border: none; border-top: 1px solid var(--border); margin: 12px 0; }
 }
 
 .list-toolbar .q{
-  width: 260px;   /* ← 大きすぎ問題をここで解決（必要なら 220px 等へ） */
-  max-width: 60vw;
+  flex: 1 1 340px;
+  max-width: 560px;
+  font-size: 16px;
+  padding: 10px 14px;
+  border: 2px solid #1a73e8;
+  border-radius: 999px;
+  background: #f0f6ff;
+  box-shadow: 0 1px 4px rgba(26,115,232,.25);
 }
+.list-toolbar .q:focus{
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(26,115,232,.35);
+}
+.list-toolbar #btnSearch{
+  font-size: 15px;
+  font-weight: 700;
+  padding: 10px 22px;
+  color: #fff;
+  background: #1a73e8;
+  border: 2px solid #1a73e8;
+  border-radius: 999px;
+}
+.list-toolbar #btnSearch:hover{ background: #1765cc; }
 
 .pill{
   display: inline-block;
