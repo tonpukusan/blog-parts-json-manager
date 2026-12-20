@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T15:18:42+09:00",
+  "generatedAt": "2026-12-20T23:47:53+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -14,9 +14,9 @@
       "blogId": "4570276085332696133"
     }
   ],
-  "totalPosts": 1581,
+  "totalPosts": 1582,
   "totalPages": 17,
-  "totalRefs": 2652,
+  "totalRefs": 2659,
   "remainingDataCont": 1,
   "cardsRefs": [
     {
@@ -1287,6 +1287,14 @@
       "postId": "6865490219950148478",
       "title": "ウェーダーのサイズやタイプを選ばず装着できる唯一のエイガード、リトルプレゼンツ OA-24 EIガードⅢのインプレッション！",
       "url": "https://tonpuku3fishing.blogspot.com/2022/09/little-presents-oa-24-ray-guard-3-product-impression.html"
+    },
+    {
+      "file": "ripple_fisher_real_crescent_rc-55.json",
+      "blog": "続・スモールフィッシング",
+      "blogId": "5762894905488313779",
+      "postId": "2683118998263178170",
+      "title": "密林お買い得情報",
+      "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
     },
     {
       "file": "sanyo_nylon_applaud_nanodax_shockleader7lb.json",
@@ -4685,6 +4693,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "7907406997336875913",
+        "title": "今年もアジングシーズンがやってきた！12月西宮アジング、潮が全く動かない中粘っていいサイズがキマシタ！",
+        "url": "https://www.small-fishing.com/2026/12/nishinomiya-ajing-20261218.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "7986661498328046420",
         "title": "2023年も西宮でのアジング初調査にいってきました！今年もアジは期待できそう！",
         "url": "https://www.small-fishing.com/2023/09/2023_15.html"
@@ -5803,6 +5818,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "7907406997336875913",
+        "title": "今年もアジングシーズンがやってきた！12月西宮アジング、潮が全く動かない中粘っていいサイズがキマシタ！",
+        "url": "https://www.small-fishing.com/2026/12/nishinomiya-ajing-20261218.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "8348904555678121399",
         "title": "開幕したんとちゃうんかい！再び神明間メジャー漁港のメバリング！",
         "url": "https://www.small-fishing.com/2022/03/blog-post.html"
@@ -6862,6 +6884,13 @@
         "postId": "515703755019529007",
         "title": "2025年秋シーズン、ついに西宮浜でもアジングシーズン突入か？",
         "url": "https://www.small-fishing.com/2025/10/2025-nishinomiya-ajing-season-fishing-diary.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7907406997336875913",
+        "title": "今年もアジングシーズンがやってきた！12月西宮アジング、潮が全く動かない中粘っていいサイズがキマシタ！",
+        "url": "https://www.small-fishing.com/2026/12/nishinomiya-ajing-20261218.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -11212,6 +11241,13 @@
         "postId": "5537313541843242412",
         "title": "まさに待ち望んでいたオカッパラー向けアイテムが登場！プロックス PROX 3Dフィッシングニーパッド ブラック PX348K のインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2026/10/prox-3d-fishing-kneepad-px348k-impression.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7907406997336875913",
+        "title": "今年もアジングシーズンがやってきた！12月西宮アジング、潮が全く動かない中粘っていいサイズがキマシタ！",
+        "url": "https://www.small-fishing.com/2026/12/nishinomiya-ajing-20261218.html"
       }
     ],
     "prox_replacement_rubber_landing_net.json": [
@@ -11566,14 +11602,16 @@
         "url": "https://www.small-fishing.com/2025/08/carryon-suitcase-review-rimowa-samsonite-briefing-2025.html"
       }
     ],
-    "ripplefisher_realcrescent_rc-55.json": [
+    "ripple_fisher_real_crescent_rc-55.json": [
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "2683118998263178170",
         "title": "密林お買い得情報",
         "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
-      },
+      }
+    ],
+    "ripplefisher_realcrescent_rc-55.json": [
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -13770,6 +13808,13 @@
         "postId": "6736143865328085445",
         "title": "魚が釣れない最高水温期はこういう釣りもあり。サーフシャローのライトゲーム。",
         "url": "https://www.small-fishing.com/2022/08/blog-post_27.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7907406997336875913",
+        "title": "今年もアジングシーズンがやってきた！12月西宮アジング、潮が全く動かない中粘っていいサイズがキマシタ！",
+        "url": "https://www.small-fishing.com/2026/12/nishinomiya-ajing-20261218.html"
       }
     ],
     "shimano_21_soare_xtune_mb_s76ul-s.json": [
@@ -15760,6 +15805,13 @@
         "postId": "7352856027081143864",
         "title": "2025年３月下旬のメバリング、まさかのあの魚をキャッチするも今年はなかなかメバルが浮いてこない？",
         "url": "https://www.small-fishing.com/2025/03/mebaring-report-2025-03.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7907406997336875913",
+        "title": "今年もアジングシーズンがやってきた！12月西宮アジング、潮が全く動かない中粘っていいサイズがキマシタ！",
+        "url": "https://www.small-fishing.com/2026/12/nishinomiya-ajing-20261218.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -21796,6 +21848,13 @@
         "postId": "5078786048344467730",
         "title": "２種のリールを使い分けてリップルフィッシャーのリアルクレセント55入魂式！今回もしつこく好調の西宮アジングに行ってきました。",
         "url": "https://www.small-fishing.com/2022/11/55.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7907406997336875913",
+        "title": "今年もアジングシーズンがやってきた！12月西宮アジング、潮が全く動かない中粘っていいサイズがキマシタ！",
+        "url": "https://www.small-fishing.com/2026/12/nishinomiya-ajing-20261218.html"
       },
       {
         "blog": "スモールフィッシング",
