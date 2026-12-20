@@ -114,7 +114,7 @@ export function renderList(root, state) {
         <option value="normal">通常のみ</option>
       </select>
 
-      <input id="q" class="q" placeholder="検索（title / file / desc / URL / tags / ASIN / JAN）" />
+      <input id="q" class="q" placeholder="🔍 検索（title / file / desc / URL / tags / ASIN / JAN）" />
 
       <label class="small">並び順：</label>
       <select id="sortMode">
