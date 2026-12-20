@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T10:56:01+09:00",
+  "generatedAt": "2026-12-20T13:42:19+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -15,8 +15,8 @@
     }
   ],
   "totalPosts": 1581,
-  "totalPages": 16,
-  "totalRefs": 2643,
+  "totalPages": 17,
+  "totalRefs": 2648,
   "remainingDataCont": 1,
   "cardsRefs": [
     {
@@ -399,7 +399,16 @@
   "brokenCardRefs": [],
   "cardsCheckSkipped": false,
   "templateScanFailed": [],
-  "brokenRefs": [],
+  "brokenRefs": [
+    {
+      "file": "duo_bayruf_manic95.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "8444242589582021946",
+      "title": "2か月ぶりのウェーディング、ワールドシャウラリミテッド2831R-2でバチ・マイクロベイトパターンを完全攻略！",
+      "url": "https://www.small-fishing.com/2026/04/april-seabass-worldshaula-limited-2831r2-bachi-microbait-pattern.html"
+    }
+  ],
   "brokenCheckSkipped": false,
   "usage": {
     "34_advancement_bcr-56.json": [
@@ -3507,7 +3516,9 @@
         "postId": "499323311630266440",
         "title": "まさかディアルーナが殉職？！急遽代打のあのモバイルロッドでウェーディング、無事５月は初釣行でノルマ達成！",
         "url": "https://www.small-fishing.com/2023/05/blog-post_3.html"
-      },
+      }
+    ],
+    "duo_bayfuf_manicfish77.json": [
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
@@ -3516,7 +3527,7 @@
         "url": "https://www.small-fishing.com/2026/04/april-seabass-worldshaula-limited-2831r2-bachi-microbait-pattern.html"
       }
     ],
-    "duo_bayfuf_manicfish77.json": [
+    "duo_bayruf_manic95.json": [
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
@@ -9358,6 +9369,13 @@
         "postId": "5304124168061140342",
         "title": "ポジドラ初のバイブレーションルアーはいかに？ポジドライブガレージ クリスタルサリー60 のファーストインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2021/09/pozidrivegarage-cristal-sally-60-impression.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4350097070023014135",
+        "title": "やっぱりこの時期ナイトゲームは厳しいよね。6月ノルマは達成したもののイマイチ調子よくないウェーディング釣行記。",
+        "url": "https://www.small-fishing.com/2023/06/6.html"
       }
     ],
     "pozidrivegarage_frilled_swimmer_75f.json": [
@@ -9401,6 +9419,20 @@
         "postId": "3955189629882189828",
         "title": "S字系ルアーの中でも使い勝手はトップクラス！ポジドライブガレージ　ジグザグベイトのインプレッション",
         "url": "https://tonpuku3fishing.blogspot.com/2022/02/pozidrivegarage-zigzagbait-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3955189629882189828",
+        "title": "S字系ルアーの中でも使い勝手はトップクラス！ポジドライブガレージ　ジグザグベイトのインプレッション",
+        "url": "https://tonpuku3fishing.blogspot.com/2022/02/pozidrivegarage-zigzagbait-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "5114806918670639042",
+        "title": "スローに誘うS字系！ダイワ モアザン スイッチヒッター85S-LV のインプレッション",
+        "url": "https://tonpuku3fishing.blogspot.com/2022/02/daiwa-morethan-switchhitter-85s-lv-impression.html"
       }
     ],
     "pozidrivegarage_zigzag_bait_80s.json": [
@@ -9410,6 +9442,20 @@
         "postId": "3955189629882189828",
         "title": "S字系ルアーの中でも使い勝手はトップクラス！ポジドライブガレージ　ジグザグベイトのインプレッション",
         "url": "https://tonpuku3fishing.blogspot.com/2022/02/pozidrivegarage-zigzagbait-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3955189629882189828",
+        "title": "S字系ルアーの中でも使い勝手はトップクラス！ポジドライブガレージ　ジグザグベイトのインプレッション",
+        "url": "https://tonpuku3fishing.blogspot.com/2022/02/pozidrivegarage-zigzagbait-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "5114806918670639042",
+        "title": "スローに誘うS字系！ダイワ モアザン スイッチヒッター85S-LV のインプレッション",
+        "url": "https://tonpuku3fishing.blogspot.com/2022/02/daiwa-morethan-switchhitter-85s-lv-impression.html"
       }
     ],
     "provare_qsnap_stainless.json": [
