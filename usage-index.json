@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T00:09:59+09:00",
+  "generatedAt": "2026-12-20T10:56:01+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -14,9 +14,9 @@
       "blogId": "4570276085332696133"
     }
   ],
-  "totalPosts": 1580,
+  "totalPosts": 1581,
   "totalPages": 16,
-  "totalRefs": 2641,
+  "totalRefs": 2643,
   "remainingDataCont": 1,
   "cardsRefs": [
     {
@@ -14421,6 +14421,20 @@
       }
     ],
     "shimano_dialuna_telescopic_s96m-t.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3806124138923789739",
+        "title": "テレスコだけどサブロッドはもちろんメインも十分張れる実力派！シマノ 24ディアルーナ振出しモデル S96M-Tのインプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/12/shimano-dialuna-telescopic-s96m-t-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3806124138923789739",
+        "title": "テレスコだけどサブロッドはもちろんメインも十分張れる実力派！シマノ 24ディアルーナ振出しモデル S96M-Tのインプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/12/shimano-dialuna-telescopic-s96m-t-impression.html"
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
