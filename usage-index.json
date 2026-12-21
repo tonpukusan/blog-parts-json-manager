@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T12:36:08+09:00",
+  "generatedAt": "2026-12-21T13:47:14+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -16,7 +16,7 @@
   ],
   "totalPosts": 1583,
   "totalPages": 17,
-  "totalRefs": 2699,
+  "totalRefs": 2704,
   "remainingDataCont": 1,
   "cardsRefs": [
     {
@@ -5790,6 +5790,13 @@
         "postId": "6084308592272574435",
         "title": "2022年第二回アジング調査！今回は暗闇ポイントを偵察してきましたが釣れるのはあの魚。",
         "url": "https://www.small-fishing.com/2022/08/blog-post.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7159668777741937227",
+        "title": "そろそろアジさんにもハンデを与えてあげないと！またまた西宮に平日夜のジグ単アジングに出かけてみました！",
+        "url": "https://www.small-fishing.com/2022/11/blog-post_23.html"
       }
     ],
     "ecogear_ajichon_head.json": [
@@ -5833,9 +5840,23 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "2082200049401166395",
+        "title": "なかなか悶絶だけど大漁！子供と一緒に神明某メジャー漁港で楽しむ夏の豆アジング！",
+        "url": "https://www.small-fishing.com/2022/08/blog-post_31.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "2387620433133226732",
         "title": "どういうわけかあの魚たちまで登場？！今年もようやく神明間メバリングに行くことができました！",
         "url": "https://www.small-fishing.com/2026/04/april-mebaring-twinpower-c2500sxg-first-use.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "3326417026376549764",
+        "title": "秘密兵器を投入して再び西宮アジング！さらに自身初、あのメーカーのロッドをポチってしまいました。",
+        "url": "https://www.small-fishing.com/2022/11/blog-post.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -5850,6 +5871,13 @@
         "postId": "4344832289663356627",
         "title": "ブルカレ62TZ/NANOが火を噴く！ついに垂水メバル開幕か？！年間最低水温の２月下旬にメバリングは成立するのか試してきました！",
         "url": "https://www.small-fishing.com/2022/02/blog-post_26.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "5078786048344467730",
+        "title": "２種のリールを使い分けてリップルフィッシャーのリアルクレセント55入魂式！今回もしつこく好調の西宮アジングに行ってきました。",
+        "url": "https://www.small-fishing.com/2022/11/55.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -5903,6 +5931,20 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "6474831320917796925",
+        "title": "ブルーカレント62TZ/NANOでアジングしたてら、とあるロッドが欲しくなってきました。やっぱりジグ単は〇〇〇ロッドがいいですよね～！",
+        "url": "https://www.small-fishing.com/2022/11/62tznano.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "6906807233318311426",
+        "title": "自己最長ノーフィッシュ記録もついに終了！サヨリパターン調査でようやく秋らしいシーバスが釣れました！",
+        "url": "https://www.small-fishing.com/2022/10/blog-post_23.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "6950571951934463712",
         "title": "2022年第三回アジング調査は大漁！またまた神明間超メジャースポットにアジ釣りに行ってきました！",
         "url": "https://www.small-fishing.com/2022/08/2022.html"
@@ -5924,6 +5966,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "7159668777741937227",
+        "title": "そろそろアジさんにもハンデを与えてあげないと！またまた西宮に平日夜のジグ単アジングに出かけてみました！",
+        "url": "https://www.small-fishing.com/2022/11/blog-post_23.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "7907406997336875913",
         "title": "今年もアジングシーズンがやってきた！12月西宮アジング、潮が全く動かない中粘っていいサイズがキマシタ！",
         "url": "https://www.small-fishing.com/2026/12/nishinomiya-ajing-20261218.html"
@@ -5934,9 +5983,23 @@
         "postId": "8348904555678121399",
         "title": "開幕したんとちゃうんかい！再び神明間メジャー漁港のメバリング！",
         "url": "https://www.small-fishing.com/2022/03/blog-post.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "8579812485940004339",
+        "title": "しつこく西宮浜でのアジング釣行記２連発！今回も新しいこと？にチャレンジしてみました！",
+        "url": "https://www.small-fishing.com/2022/11/blog-post_21.html"
       }
     ],
     "ecogear_ajimust_softsansun.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7159668777741937227",
+        "title": "そろそろアジさんにもハンデを与えてあげないと！またまた西宮に平日夜のジグ単アジングに出かけてみました！",
+        "url": "https://www.small-fishing.com/2022/11/blog-post_23.html"
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
@@ -6106,20 +6169,6 @@
         "postId": "3263614644442162464",
         "title": "ライトゲーマーに超絶おススメな便利グッズ！ダイワ 月下美人 ローテーションケース のインプレッション",
         "url": "https://tonpuku3fishing.blogspot.com/2021/07/daiwa-gekkabijin-rotation-case-impression.html"
-      },
-      {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "3263614644442162464",
-        "title": "ライトゲーマーに超絶おススメな便利グッズ！ダイワ 月下美人 ローテーションケース のインプレッション",
-        "url": "https://tonpuku3fishing.blogspot.com/2021/07/daiwa-gekkabijin-rotation-case-impression.html"
-      },
-      {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "5858763821461777493",
-        "title": "ライトゲーム初心者必見！ジグヘッドからライン、ロッド、リールまで、おススメのタックル一式はずばりコレだ！",
-        "url": "https://tonpuku3fishing.blogspot.com/2021/08/best-light-game-tackle-recommended-for-beginners.html"
       },
       {
         "blog": "続・スモールフィッシング",
@@ -12142,13 +12191,6 @@
         "url": "https://tonpuku3fishing.blogspot.com/2026/11/rimowa-classic-cabin-long-term-review.html"
       },
       {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "7222936216139173900",
-        "title": "【RIMOWA クラシックキャビン 長期レビュー】1年以上毎週使い倒して分かったリモワ定番スーツケースの価値と不満とは？",
-        "url": "https://tonpuku3fishing.blogspot.com/2026/11/rimowa-classic-cabin-long-term-review.html"
-      },
-      {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
         "postId": "1930060543758996497",
@@ -14162,13 +14204,6 @@
         "postId": "4182967749799828660",
         "title": "シマノ最高峰シーバスロッド！ '22 エクスセンス インフィニティ S90ML の開封インプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2022/12/shimano-2022-exsence-infinity-first-impression.html"
-      },
-      {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "7037852948701097804",
-        "title": "歴代エクスセンス史上最高の出来栄え！シマノ '22 エクスセンス インフィニティ の実釣インプレッション！",
-        "url": "https://tonpuku3fishing.blogspot.com/2023/03/shimano-exsence-infinity-s90ml-fishing-impressions.html"
       },
       {
         "blog": "続・スモールフィッシング",
