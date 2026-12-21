@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T13:47:14+09:00",
+  "generatedAt": "2026-12-21T15:50:16+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -1335,14 +1335,6 @@
       "postId": "6865490219950148478",
       "title": "ウェーダーのサイズやタイプを選ばず装着できる唯一のエイガード、リトルプレゼンツ OA-24 EIガードⅢのインプレッション！",
       "url": "https://tonpuku3fishing.blogspot.com/2022/09/little-presents-oa-24-ray-guard-3-product-impression.html"
-    },
-    {
-      "file": "ripple_fisher_real_crescent_rc-55.json",
-      "blog": "続・スモールフィッシング",
-      "blogId": "5762894905488313779",
-      "postId": "2683118998263178170",
-      "title": "密林お買い得情報",
-      "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
     },
     {
       "file": "sanyo_nylon_applaud_nanodax_shockleader7lb.json",
@@ -11880,16 +11872,14 @@
         "url": "https://www.small-fishing.com/2025/08/carryon-suitcase-review-rimowa-samsonite-briefing-2025.html"
       }
     ],
-    "ripple_fisher_real_crescent_rc-55.json": [
+    "ripplefisher_realcrescent_rc-55.json": [
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "2683118998263178170",
         "title": "密林お買い得情報",
         "url": "https://tonpuku3fishing.blogspot.com/p/amazons-bargain-fishing-gear.html"
-      }
-    ],
-    "ripplefisher_realcrescent_rc-55.json": [
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
