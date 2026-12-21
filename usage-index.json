@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T01:38:48+09:00",
+  "generatedAt": "2026-12-21T12:36:08+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -14,9 +14,9 @@
       "blogId": "4570276085332696133"
     }
   ],
-  "totalPosts": 1582,
+  "totalPosts": 1583,
   "totalPages": 17,
-  "totalRefs": 2660,
+  "totalRefs": 2699,
   "remainingDataCont": 1,
   "cardsRefs": [
     {
@@ -1084,6 +1084,14 @@
       "file": "kureha_seaguar_premium_max_shickleader.json",
       "blog": "スモールフィッシング",
       "blogId": "6710997826196513774",
+      "postId": "1337248528240806166",
+      "title": "8月最後のシーバス釣行、またバラしちゃったよ。この時期の釣りにはこういうタックルが欲しいなぁ～ということで、ポチってしまいました。",
+      "url": "https://www.small-fishing.com/2023/09/8_2.html"
+    },
+    {
+      "file": "kureha_seaguar_premium_max_shickleader.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
       "postId": "1787520472880443028",
       "title": "2023年初フィッシュはこの魚から！初釣りの釣行記。",
       "url": "https://www.small-fishing.com/2023/01/2023_8.html"
@@ -1095,6 +1103,14 @@
       "postId": "2082200049401166395",
       "title": "なかなか悶絶だけど大漁！子供と一緒に神明某メジャー漁港で楽しむ夏の豆アジング！",
       "url": "https://www.small-fishing.com/2022/08/blog-post_31.html"
+    },
+    {
+      "file": "kureha_seaguar_premium_max_shickleader.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "232282853618440713",
+      "title": "お久シーバス！ハイシーズン突入を予感させる超ひさしぶりのいつもの浜ウェーディング！オカッパリは釣り禁止になったので要注意！",
+      "url": "https://www.small-fishing.com/2025/10/2025autumn-seabass-fishing.html"
     },
     {
       "file": "kureha_seaguar_premium_max_shickleader.json",
@@ -1127,6 +1143,14 @@
       "postId": "3493153762868270679",
       "title": "秋爆を堪能！ジグ単とプラグで楽しむ神明超メジャーポイント、垂水漁港での秋アジング！",
       "url": "https://www.small-fishing.com/2022/10/blog-post_20.html"
+    },
+    {
+      "file": "kureha_seaguar_premium_max_shickleader.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "4024369475815093254",
+      "title": "異常事態？！今年の西宮、現時点で一匹もアジが釣れていません。",
+      "url": "https://www.small-fishing.com/2024/11/2024-nishinomiya-aji-no-catch.html"
     },
     {
       "file": "kureha_seaguar_premium_max_shickleader.json",
@@ -1172,6 +1196,14 @@
       "file": "kureha_seaguar_premium_max_shickleader.json",
       "blog": "スモールフィッシング",
       "blogId": "6710997826196513774",
+      "postId": "5805259814810278772",
+      "title": "2024年は西宮冬アジングの限界に挑戦！1月中旬でもまだアジが釣れますね～！",
+      "url": "https://www.small-fishing.com/2024/01/20241.html"
+    },
+    {
+      "file": "kureha_seaguar_premium_max_shickleader.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
       "postId": "5902982335470095148",
       "title": "ひさびさに気合を入れてフル装備釣行に臨むもなんとも悲惨な結果に。あのリールへの不満も。",
       "url": "https://www.small-fishing.com/2022/02/blog-post_12.html"
@@ -1191,6 +1223,14 @@
       "postId": "6474831320917796925",
       "title": "ブルーカレント62TZ/NANOでアジングしたてら、とあるロッドが欲しくなってきました。やっぱりジグ単は〇〇〇ロッドがいいですよね～！",
       "url": "https://www.small-fishing.com/2022/11/62tznano.html"
+    },
+    {
+      "file": "kureha_seaguar_premium_max_shickleader.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "6588709840808756543",
+      "title": "20年ぶりにテレスコシーバスロッドを買ってみました！シマノ 24ディアルーナ振出しモデル S96M-T購入記＆実釣記",
+      "url": "https://www.small-fishing.com/2026/10/shimano-dialuna-telescopic-s96m-t-purchase-report.html"
     },
     {
       "file": "kureha_seaguar_premium_max_shickleader.json",
@@ -1255,6 +1295,14 @@
       "postId": "8548718699248304364",
       "title": "西宮シーバス、バチパターン開幕！のハズでしたが、アリャリャどうして？",
       "url": "https://www.small-fishing.com/2022/02/blog-post_20.html"
+    },
+    {
+      "file": "kureha_seaguar_premium_max_shickleader.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "8860827761672425931",
+      "title": "ちょっくら偵察してきましたがノーフィッシュ！しかし今年もこの時期恒例のアレを見ることができたので期待大！",
+      "url": "https://www.small-fishing.com/2026/02/winter-seabass-bachi-pattern-202601.html"
     },
     {
       "file": "little_presents_little_presents_raygurard_iii_oa-24.json",
@@ -3191,6 +3239,13 @@
         "postId": "974201185958943578",
         "title": "いよいよ開幕！今年は梅雨メバルじゃなく梅雨シーバスだ！今週も雨の中いつもの浜を偵察してきました。",
         "url": "https://www.small-fishing.com/2025/06/2025rainyseasonseabassfishingreport.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "974201185958943578",
+        "title": "いよいよ開幕！今年は梅雨メバルじゃなく梅雨シーバスだ！今週も雨の中いつもの浜を偵察してきました。",
+        "url": "https://www.small-fishing.com/2025/06/2025rainyseasonseabassfishingreport.html"
       }
     ],
     "bassday_ultra_snap.json": [
@@ -3797,6 +3852,13 @@
         "postId": "974201185958943578",
         "title": "いよいよ開幕！今年は梅雨メバルじゃなく梅雨シーバスだ！今週も雨の中いつもの浜を偵察してきました。",
         "url": "https://www.small-fishing.com/2025/06/2025rainyseasonseabassfishingreport.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "974201185958943578",
+        "title": "いよいよ開幕！今年は梅雨メバルじゃなく梅雨シーバスだ！今週も雨の中いつもの浜を偵察してきました。",
+        "url": "https://www.small-fishing.com/2025/06/2025rainyseasonseabassfishingreport.html"
       }
     ],
     "coreman_powerhead_ph-03.json": [
@@ -3937,6 +3999,20 @@
       }
     ],
     "daiichiseiko_mc_quicksnapholder.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3281510234091418721",
+        "title": "2個目も欲しいと言ったけど結局買わなかった！第一精工 MCクイックスナップホルダーを数か月使った正直インプレ！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/12/daiichiseiko-mc-quick-snap-holder-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3281510234091418721",
+        "title": "2個目も欲しいと言ったけど結局買わなかった！第一精工 MCクイックスナップホルダーを数か月使った正直インプレ！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/12/daiichiseiko-mc-quick-snap-holder-impression.html"
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
@@ -4693,6 +4769,20 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "4024369475815093254",
+        "title": "異常事態？！今年の西宮、現時点で一匹もアジが釣れていません。",
+        "url": "https://www.small-fishing.com/2024/11/2024-nishinomiya-aji-no-catch.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "5805259814810278772",
+        "title": "2024年は西宮冬アジングの限界に挑戦！1月中旬でもまだアジが釣れますね～！",
+        "url": "https://www.small-fishing.com/2024/01/20241.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "7907406997336875913",
         "title": "今年もアジングシーズンがやってきた！12月西宮アジング、潮が全く動かない中粘っていいサイズがキマシタ！",
         "url": "https://www.small-fishing.com/2026/12/nishinomiya-ajing-20261218.html"
@@ -4893,6 +4983,15 @@
         "postId": "6644233682105983261",
         "title": "廉価版と侮るなかれ！ライトゲーム用としては意外な実力派ライン、DUEL アーマードSのインプレ",
         "url": "https://tonpuku3fishing.blogspot.com/2020/12/duel-armored-s-impression.html"
+      }
+    ],
+    "duel_pink_fluorocarbon_shockleader.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "974201185958943578",
+        "title": "いよいよ開幕！今年は梅雨メバルじゃなく梅雨シーバスだ！今週も雨の中いつもの浜を偵察してきました。",
+        "url": "https://www.small-fishing.com/2025/06/2025rainyseasonseabassfishingreport.html"
       }
     ],
     "duel_pink_fulorocarbon_shockleader.json": [
@@ -5779,6 +5878,13 @@
         "postId": "5802232958609391248",
         "title": "2022年の西宮でのアジングはついにシーズン終了かも？！11月最終アジング釣行記３連発！",
         "url": "https://www.small-fishing.com/2022/11/202211.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "5805259814810278772",
+        "title": "2024年は西宮冬アジングの限界に挑戦！1月中旬でもまだアジが釣れますね～！",
+        "url": "https://www.small-fishing.com/2024/01/20241.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -6856,6 +6962,15 @@
         "url": "https://www.small-fishing.com/2026/05/5.html"
       }
     ],
+    "gosen_answer_casting_pe8.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "6588709840808756543",
+        "title": "20年ぶりにテレスコシーバスロッドを買ってみました！シマノ 24ディアルーナ振出しモデル S96M-T購入記＆実釣記",
+        "url": "https://www.small-fishing.com/2026/10/shimano-dialuna-telescopic-s96m-t-purchase-report.html"
+      }
+    ],
     "gosen_answer_liminashine.json": [
       {
         "blog": "続・スモールフィッシング",
@@ -6881,9 +6996,23 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "4024369475815093254",
+        "title": "異常事態？！今年の西宮、現時点で一匹もアジが釣れていません。",
+        "url": "https://www.small-fishing.com/2024/11/2024-nishinomiya-aji-no-catch.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "515703755019529007",
         "title": "2025年秋シーズン、ついに西宮浜でもアジングシーズン突入か？",
         "url": "https://www.small-fishing.com/2025/10/2025-nishinomiya-ajing-season-fishing-diary.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "5805259814810278772",
+        "title": "2024年は西宮冬アジングの限界に挑戦！1月中旬でもまだアジが釣れますね～！",
+        "url": "https://www.small-fishing.com/2024/01/20241.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -6951,6 +7080,20 @@
         "postId": "8256472275124928144",
         "title": "約1年使ってみたけどかなりの良ライン！ゴーセン ROOTS PE X8 のインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2024/05/gosen-roots-pe-x8-review-1-year-experience.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1337248528240806166",
+        "title": "8月最後のシーバス釣行、またバラしちゃったよ。この時期の釣りにはこういうタックルが欲しいなぁ～ということで、ポチってしまいました。",
+        "url": "https://www.small-fishing.com/2023/09/8_2.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "232282853618440713",
+        "title": "お久シーバス！ハイシーズン突入を予感させる超ひさしぶりのいつもの浜ウェーディング！オカッパリは釣り禁止になったので要注意！",
+        "url": "https://www.small-fishing.com/2025/10/2025autumn-seabass-fishing.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -8206,6 +8349,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "232282853618440713",
+        "title": "お久シーバス！ハイシーズン突入を予感させる超ひさしぶりのいつもの浜ウェーディング！オカッパリは釣り禁止になったので要注意！",
+        "url": "https://www.small-fishing.com/2025/10/2025autumn-seabass-fishing.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "2551051623101356244",
         "title": "6月シーバスノルマも無事達成！中潮デイ＆ナイト西宮シーバス釣行記！",
         "url": "https://www.small-fishing.com/2022/06/6.html"
@@ -9179,6 +9329,13 @@
         "postId": "8545539502810393676",
         "title": "好調だった西宮バチシーバスに早くも暗雲が立ちこめる？GW後半もウェーディング三昧でした。",
         "url": "https://www.small-fishing.com/2023/05/gw.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "8860827761672425931",
+        "title": "ちょっくら偵察してきましたがノーフィッシュ！しかし今年もこの時期恒例のアレを見ることができたので期待大！",
+        "url": "https://www.small-fishing.com/2026/02/winter-seabass-bachi-pattern-202601.html"
       }
     ],
     "kureha_seaguar_premium_max_shickleader.json": [
@@ -9241,6 +9398,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "1337248528240806166",
+        "title": "8月最後のシーバス釣行、またバラしちゃったよ。この時期の釣りにはこういうタックルが欲しいなぁ～ということで、ポチってしまいました。",
+        "url": "https://www.small-fishing.com/2023/09/8_2.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "1787520472880443028",
         "title": "2023年初フィッシュはこの魚から！初釣りの釣行記。",
         "url": "https://www.small-fishing.com/2023/01/2023_8.html"
@@ -9251,6 +9415,13 @@
         "postId": "2082200049401166395",
         "title": "なかなか悶絶だけど大漁！子供と一緒に神明某メジャー漁港で楽しむ夏の豆アジング！",
         "url": "https://www.small-fishing.com/2022/08/blog-post_31.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "232282853618440713",
+        "title": "お久シーバス！ハイシーズン突入を予感させる超ひさしぶりのいつもの浜ウェーディング！オカッパリは釣り禁止になったので要注意！",
+        "url": "https://www.small-fishing.com/2025/10/2025autumn-seabass-fishing.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -9279,6 +9450,13 @@
         "postId": "3493153762868270679",
         "title": "秋爆を堪能！ジグ単とプラグで楽しむ神明超メジャーポイント、垂水漁港での秋アジング！",
         "url": "https://www.small-fishing.com/2022/10/blog-post_20.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4024369475815093254",
+        "title": "異常事態？！今年の西宮、現時点で一匹もアジが釣れていません。",
+        "url": "https://www.small-fishing.com/2024/11/2024-nishinomiya-aji-no-catch.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -9318,6 +9496,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "5805259814810278772",
+        "title": "2024年は西宮冬アジングの限界に挑戦！1月中旬でもまだアジが釣れますね～！",
+        "url": "https://www.small-fishing.com/2024/01/20241.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "5902982335470095148",
         "title": "ひさびさに気合を入れてフル装備釣行に臨むもなんとも悲惨な結果に。あのリールへの不満も。",
         "url": "https://www.small-fishing.com/2022/02/blog-post_12.html"
@@ -9335,6 +9520,13 @@
         "postId": "6474831320917796925",
         "title": "ブルーカレント62TZ/NANOでアジングしたてら、とあるロッドが欲しくなってきました。やっぱりジグ単は〇〇〇ロッドがいいですよね～！",
         "url": "https://www.small-fishing.com/2022/11/62tznano.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "6588709840808756543",
+        "title": "20年ぶりにテレスコシーバスロッドを買ってみました！シマノ 24ディアルーナ振出しモデル S96M-T購入記＆実釣記",
+        "url": "https://www.small-fishing.com/2026/10/shimano-dialuna-telescopic-s96m-t-purchase-report.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -9391,6 +9583,13 @@
         "postId": "8548718699248304364",
         "title": "西宮シーバス、バチパターン開幕！のハズでしたが、アリャリャどうして？",
         "url": "https://www.small-fishing.com/2022/02/blog-post_20.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "8860827761672425931",
+        "title": "ちょっくら偵察してきましたがノーフィッシュ！しかし今年もこの時期恒例のアレを見ることができたので期待大！",
+        "url": "https://www.small-fishing.com/2026/02/winter-seabass-bachi-pattern-202601.html"
       }
     ],
     "kureha_seaguar_r18_complete_seabass.json": [
@@ -10355,6 +10554,13 @@
     ],
     "mazume_snap_stocker_mzas131.json": [
       {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3281510234091418721",
+        "title": "2個目も欲しいと言ったけど結局買わなかった！第一精工 MCクイックスナップホルダーを数か月使った正直インプレ！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/12/daiichiseiko-mc-quick-snap-holder-impression.html"
+      },
+      {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
         "postId": "3222490594893270859",
@@ -10442,6 +10648,13 @@
     ],
     "meiho_hook_case_clear.json": [
       {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3281510234091418721",
+        "title": "2個目も欲しいと言ったけど結局買わなかった！第一精工 MCクイックスナップホルダーを数か月使った正直インプレ！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/12/daiichiseiko-mc-quick-snap-holder-impression.html"
+      },
+      {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
         "postId": "7397176536099170458",
@@ -10466,6 +10679,13 @@
       }
     ],
     "meiho_vs420_136808.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3281510234091418721",
+        "title": "2個目も欲しいと言ったけど結局買わなかった！第一精工 MCクイックスナップホルダーを数か月使った正直インプレ！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/12/daiichiseiko-mc-quick-snap-holder-impression.html"
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
@@ -13152,6 +13372,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "4024369475815093254",
+        "title": "異常事態？！今年の西宮、現時点で一匹もアジが釣れていません。",
+        "url": "https://www.small-fishing.com/2024/11/2024-nishinomiya-aji-no-catch.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "4133969724696452558",
         "title": "遅くなりましたが2022年初釣り釣行記は垂水漁港ライトゲームと西宮浜シーバスの２本立て！",
         "url": "https://www.small-fishing.com/2022/01/2021.html"
@@ -13176,6 +13403,13 @@
         "postId": "5457073250961649867",
         "title": "まさか5月に西宮でアジングが成立するとは！'23ヴァンキッシュ1000SSPG入魂式で西宮春アジング初挑戦 & 神明メバルラスト釣行記？",
         "url": "https://www.small-fishing.com/2024/05/5_25.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "5805259814810278772",
+        "title": "2024年は西宮冬アジングの限界に挑戦！1月中旬でもまだアジが釣れますね～！",
+        "url": "https://www.small-fishing.com/2024/01/20241.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -13623,6 +13857,13 @@
         "postId": "8411802775113826997",
         "title": "ソアレ エクスチューン S80L-Sの入魂式、シーバス初釣りに行ってきました！2025年ファーストフィッシュ出た！",
         "url": "https://www.small-fishing.com/2025/01/2025-first-fishing.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "8860827761672425931",
+        "title": "ちょっくら偵察してきましたがノーフィッシュ！しかし今年もこの時期恒例のアレを見ることができたので期待大！",
+        "url": "https://www.small-fishing.com/2026/02/winter-seabass-bachi-pattern-202601.html"
       }
     ],
     "shimano_20_twinpower_c2000shg.json": [
@@ -14048,6 +14289,20 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "1337248528240806166",
+        "title": "8月最後のシーバス釣行、またバラしちゃったよ。この時期の釣りにはこういうタックルが欲しいなぁ～ということで、ポチってしまいました。",
+        "url": "https://www.small-fishing.com/2023/09/8_2.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "232282853618440713",
+        "title": "お久シーバス！ハイシーズン突入を予感させる超ひさしぶりのいつもの浜ウェーディング！オカッパリは釣り禁止になったので要注意！",
+        "url": "https://www.small-fishing.com/2025/10/2025autumn-seabass-fishing.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "3209691224568633842",
         "title": "5月中旬！今シーズン初のシーバスデイゲーム＆今シーズン最後の神明間メバリング釣行記！",
         "url": "https://www.small-fishing.com/2026/05/5.html"
@@ -14100,6 +14355,13 @@
         "postId": "941344005761345803",
         "title": "南風＋濁りで条件としては最高！再び西宮ウェーディングでシーバスを狙ってみました！",
         "url": "https://www.small-fishing.com/2025/05/nishinomiya-seabass-wading-southwind-muddy.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "974201185958943578",
+        "title": "いよいよ開幕！今年は梅雨メバルじゃなく梅雨シーバスだ！今週も雨の中いつもの浜を偵察してきました。",
+        "url": "https://www.small-fishing.com/2025/06/2025rainyseasonseabassfishingreport.html"
       }
     ],
     "shimano_22_exsence_infinity_s96m.json": [
@@ -14305,6 +14567,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "232282853618440713",
+        "title": "お久シーバス！ハイシーズン突入を予感させる超ひさしぶりのいつもの浜ウェーディング！オカッパリは釣り禁止になったので要注意！",
+        "url": "https://www.small-fishing.com/2025/10/2025autumn-seabass-fishing.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "3128968630975602752",
         "title": "潮が全く動かない日でも釣れるもんだ！フランキー90のリアクションでイイのがキマシタ！いつもの浜ナイトウェーディング！",
         "url": "https://www.small-fishing.com/2026/12/seabass-wading-franky90-69cm-2026-12.html"
@@ -14336,6 +14605,13 @@
         "postId": "4569106061265928675",
         "title": "あまり釣りに行けなかった2026年秋シーズン、ようやくいいシーバスがキマシタ！",
         "url": "https://www.small-fishing.com/2026/11/2026-10-seabass-night-swing-wobbler-last-day.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "6588709840808756543",
+        "title": "20年ぶりにテレスコシーバスロッドを買ってみました！シマノ 24ディアルーナ振出しモデル S96M-T購入記＆実釣記",
+        "url": "https://www.small-fishing.com/2026/10/shimano-dialuna-telescopic-s96m-t-purchase-report.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -14696,6 +14972,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "1337248528240806166",
+        "title": "8月最後のシーバス釣行、またバラしちゃったよ。この時期の釣りにはこういうタックルが欲しいなぁ～ということで、ポチってしまいました。",
+        "url": "https://www.small-fishing.com/2023/09/8_2.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "1680212918135820428",
         "title": "20年ぶりに〇〇〇のシーバスロッドを買って、入魂式に行ってみました！ちょこっとインプレも。",
         "url": "https://www.small-fishing.com/2022/05/20.html"
@@ -14895,6 +15178,13 @@
         "postId": "8844783174378554046",
         "title": "8月シーバスノルマも無事達成！最高水温で難易度高い今月もヒットパターンはやはりあの釣り方でした！",
         "url": "https://www.small-fishing.com/2023/08/8.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "974201185958943578",
+        "title": "いよいよ開幕！今年は梅雨メバルじゃなく梅雨シーバスだ！今週も雨の中いつもの浜を偵察してきました。",
+        "url": "https://www.small-fishing.com/2025/06/2025rainyseasonseabassfishingreport.html"
       }
     ],
     "shimano_22_stella_c3000xg_generic.json": [
@@ -15085,13 +15375,6 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
-        "postId": "1337248528240806166",
-        "title": "8月最後のシーバス釣行、またバラしちゃったよ。この時期の釣りにはこういうタックルが欲しいなぁ～ということで、ポチってしまいました。",
-        "url": "https://www.small-fishing.com/2023/09/8_2.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
         "postId": "1444275992231273762",
         "title": "2023年秋の新作ロッド、エクスセンスインフィニティ S90MH の入魂式に行ったらいつもの浜でまさかの魚がヒット！",
         "url": "https://www.small-fishing.com/2023/09/2023-s90mh.html"
@@ -15234,6 +15517,13 @@
         "postId": "7057950169555250421",
         "title": "ジグ単アジングならやっぱりコレ一択？！シマノ '23ヴァンキッシュ 1000SSPG のインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2025/10/shimano-vanquish1000sspg-ajing-review.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4024369475815093254",
+        "title": "異常事態？！今年の西宮、現時点で一匹もアジが釣れていません。",
+        "url": "https://www.small-fishing.com/2024/11/2024-nishinomiya-aji-no-catch.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -15900,6 +16190,13 @@
         "postId": "8860827761672425931",
         "title": "ちょっくら偵察してきましたがノーフィッシュ！しかし今年もこの時期恒例のアレを見ることができたので期待大！",
         "url": "https://www.small-fishing.com/2026/02/winter-seabass-bachi-pattern-202601.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "8860827761672425931",
+        "title": "ちょっくら偵察してきましたがノーフィッシュ！しかし今年もこの時期恒例のアレを見ることができたので期待大！",
+        "url": "https://www.small-fishing.com/2026/02/winter-seabass-bachi-pattern-202601.html"
       }
     ],
     "shimano_25_twinpowerxd_4000xg.json": [
@@ -16276,6 +16573,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "6588709840808756543",
+        "title": "20年ぶりにテレスコシーバスロッドを買ってみました！シマノ 24ディアルーナ振出しモデル S96M-T購入記＆実釣記",
+        "url": "https://www.small-fishing.com/2026/10/shimano-dialuna-telescopic-s96m-t-purchase-report.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "7381346297262841921",
         "title": "これまで手放して最も後悔したロッド ベスト３はコレです！",
         "url": "https://www.small-fishing.com/2025/04/most-regretted-rod-list.html"
@@ -16631,6 +16935,13 @@
         "postId": "8683723508457918424",
         "title": "ひさびさにシーバスルアーを購入！シマノ エクスセンス モニカ100F のファーストインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2026/10/shimano-exsence-monica100f-first-impression.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "6588709840808756543",
+        "title": "20年ぶりにテレスコシーバスロッドを買ってみました！シマノ 24ディアルーナ振出しモデル S96M-T購入記＆実釣記",
+        "url": "https://www.small-fishing.com/2026/10/shimano-dialuna-telescopic-s96m-t-purchase-report.html"
       }
     ],
     "shimano_exsence_qoo190f.json": [
@@ -16665,6 +16976,13 @@
         "postId": "4569106061265928675",
         "title": "あまり釣りに行けなかった2026年秋シーズン、ようやくいいシーバスがキマシタ！",
         "url": "https://www.small-fishing.com/2026/11/2026-10-seabass-night-swing-wobbler-last-day.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "6588709840808756543",
+        "title": "20年ぶりにテレスコシーバスロッドを買ってみました！シマノ 24ディアルーナ振出しモデル S96M-T購入記＆実釣記",
+        "url": "https://www.small-fishing.com/2026/10/shimano-dialuna-telescopic-s96m-t-purchase-report.html"
       }
     ],
     "shimano_exsence_slimassasin.json": [
@@ -19466,6 +19784,13 @@
         "postId": "938896495882243740",
         "title": "イナッコパターンで釣果が止まらない！夏シーズンのシーバスナイトゲーム攻略法とは？",
         "url": "https://tonpuku3fishing.blogspot.com/2020/08/howtouseTKRP90.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1337248528240806166",
+        "title": "8月最後のシーバス釣行、またバラしちゃったよ。この時期の釣りにはこういうタックルが欲しいなぁ～ということで、ポチってしまいました。",
+        "url": "https://www.small-fishing.com/2023/09/8_2.html"
       },
       {
         "blog": "スモールフィッシング",
