@@ -47,9 +47,12 @@ function esc(s) {
   }[m]));
 }
 
+// Blogger編集画面をとんぷくのGoogleアカウントで開くための指定
+export const BLOGGER_AUTHUSER = "tonpukusan@gmail.com";
+
 /** Blogger記事編集画面URL */
 export function bloggerEditUrl(blogId, postId) {
-  return `https://www.blogger.com/blog/post/edit/${encodeURIComponent(blogId)}/${encodeURIComponent(postId)}`;
+  return `https://www.blogger.com/blog/post/edit/${encodeURIComponent(blogId)}/${encodeURIComponent(postId)}?authuser=${encodeURIComponent(BLOGGER_AUTHUSER)}`;
 }
 
 /** 「利用先記事確認」モーダルを表示する */
