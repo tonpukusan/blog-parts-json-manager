@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T09:07:08+09:00",
+  "generatedAt": "2026-12-24T23:57:30+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -14,10 +14,10 @@
       "blogId": "4570276085332696133"
     }
   ],
-  "totalPosts": 1587,
+  "totalPosts": 1588,
   "totalPages": 17,
-  "totalRefs": 2737,
-  "remainingDataCont": 1,
+  "totalRefs": 2837,
+  "remainingDataCont": 2001,
   "cardsRefs": [
     {
       "file": "amazon.json",
@@ -1551,6 +1551,13 @@
     ],
     "belmont_lure_retriever_head_mr125.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "8888896745870484579",
+        "title": "必見！エイ対策に必ず持っておきたいおススメアイテム５選",
+        "url": "https://fishingtonpuku.blogspot.com/2017/08/blog-post_20.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "1384158252359588428",
@@ -1559,6 +1566,27 @@
       }
     ],
     "belmont_lure_return_mr245.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2105406920077113339",
+        "title": "西遊記？シーバス求めて西のセレブ浜にも行ってみた！",
+        "url": "https://fishingtonpuku.blogspot.com/2017/07/blog-post_10.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "3185584299498934694",
+        "title": "コレは超絶便利、オカッパリだけでなくウェーディングでも重宝！ベルモント ルアーリターン245 MR-046",
+        "url": "https://fishingtonpuku.blogspot.com/2017/06/245-mr-046.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "8888896745870484579",
+        "title": "必見！エイ対策に必ず持っておきたいおススメアイテム５選",
+        "url": "https://fishingtonpuku.blogspot.com/2017/08/blog-post_20.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -2244,6 +2272,20 @@
     ],
     "daiichiseiko_knotassist_2.0.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1206999796270121256",
+        "title": "装備品について　ノット作成ツールの比較インプレ（第一精工ノットアシスト、昌栄 TOOL システムスティック）",
+        "url": "https://fishingtonpuku.blogspot.com/2012/07/tools.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6263560324589220961",
+        "title": "タックルについて　第一精工　ノットアシスト2.0",
+        "url": "https://fishingtonpuku.blogspot.com/2012/05/20.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "8136778805589849574",
@@ -2252,6 +2294,13 @@
       }
     ],
     "daiichiseiko_knotassist_32104.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1206999796270121256",
+        "title": "装備品について　ノット作成ツールの比較インプレ（第一精工ノットアシスト、昌栄 TOOL システムスティック）",
+        "url": "https://fishingtonpuku.blogspot.com/2012/07/tools.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -2344,6 +2393,20 @@
       }
     ],
     "daiichiseiko_super_line_marky.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6190037350515664965",
+        "title": "ラインについて　クレハシーガー R18完全シーバス　のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2017/06/r18.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "8311431194737541233",
+        "title": "ラインについて　ヤマトヨ テグス　PEストロング8 のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2020/06/pe8.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -2829,6 +2892,20 @@
     ],
     "daiwa_morethan_shallow_upper_slim160f.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1046427413177596903",
+        "title": "個人的に2018年に最も活躍したと思うシーバスルアーMVP６選！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/12/2018mvp.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2055588594956357893",
+        "title": "ルアーについて　ダイワ　モアザン　シャローアッパースリム　160F-SSR　のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2018/11/160f-ssr.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "2121004323997337997",
@@ -2866,6 +2943,13 @@
     ],
     "daiwa_morethan_solaria_70f.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "657088236809583897",
+        "title": "ルアーについて　ダイワ　モアザン　ソラリア70F　のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2018/05/70f.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "3553196548465149156",
@@ -2874,6 +2958,20 @@
       }
     ],
     "daiwa_morethan_switch_hitter_85s-lv.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5335276276016899829",
+        "title": "ルアーについて　ダイワ　モアザン　スイッチヒッター85S-LV　のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2018/04/85s-lv.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "8891763120814476946",
+        "title": "買って、使ってみた2018年春の新作シーバスルアー８本の購入満足度短評",
+        "url": "https://fishingtonpuku.blogspot.com/2018/05/2018.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -3231,6 +3329,55 @@
       }
     ],
     "duel_hardcore_powerleader_cn_50m_clear.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1791124460215190612",
+        "title": "ナイロン？フロロ？　DUEL ハードコアパワーリーダーCNのインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2017/11/duel-cn.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "3615012187154033420",
+        "title": "また今年もスランプ突入か！？不発続きのナイトゲーム",
+        "url": "https://fishingtonpuku.blogspot.com/2017/10/blog-post.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5352241715353732192",
+        "title": "８月も釣れるか？再びリバーシーバス短時間勝負！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/08/blog-post_28.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5799174195706221241",
+        "title": "休日も残り僅かな日曜夕暮れ、たまにはこんな釣りもアリ（リバーシーバス）",
+        "url": "https://fishingtonpuku.blogspot.com/2018/08/blog-post_7.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6294264225797140827",
+        "title": "８月末〜９月初旬、ついつい書きそびれていた最近の釣行記",
+        "url": "https://fishingtonpuku.blogspot.com/2018/09/blog-post_18.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "829735965587684407",
+        "title": "青潮後、海は回復したか？いつもの浜ウェーディングで大満足の釣果！",
+        "url": "https://fishingtonpuku.blogspot.com/2017/09/blog-post_13.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "9165579617442901727",
+        "title": "台風後はどうだ！いつもの浜で撃沈の後、猪名川で久々にウレシイ釣果！",
+        "url": "https://fishingtonpuku.blogspot.com/2017/09/blog-post_21.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -4999,6 +5146,34 @@
     ],
     "fujitoki_zexus_led_light_flasher_zx-130.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1196174964726796062",
+        "title": "ウェーディング装備品（～2020年）",
+        "url": "https://fishingtonpuku.blogspot.com/p/blog-page_20.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2144712018879470914",
+        "title": "トラブル回避！夜釣りするなら必ず買っておくべきあのアイテム",
+        "url": "https://fishingtonpuku.blogspot.com/2017/12/blog-post_15.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2144712018879470914",
+        "title": "トラブル回避！夜釣りするなら必ず買っておくべきあのアイテム",
+        "url": "https://fishingtonpuku.blogspot.com/2017/12/blog-post_15.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6509810152984923944",
+        "title": "やはりイマイチだった！小潮回りいつもの浜調査",
+        "url": "https://fishingtonpuku.blogspot.com/2017/05/blog-post_20.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "2880799259672305998",
@@ -5046,6 +5221,13 @@
       }
     ],
     "gamakatsu_kantsuki_iseama_10.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5910477536877204403",
+        "title": "これでバッチリ！理想を求めてコアマンVJ-16をシングルフック仕様にカスタマイズ！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/05/vj-16.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -5288,6 +5470,13 @@
     ],
     "golden_mean_rod_post_dx_black.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "4710404266482347132",
+        "title": "深淵なるロッドホルダーの世界",
+        "url": "https://fishingtonpuku.blogspot.com/2017/03/blog-post_14.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "2145033548317990805",
@@ -5312,6 +5501,13 @@
       }
     ],
     "goldenmean_gmstick.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1761896494763709678",
+        "title": "ウェーディング中いかにしてエイから身を守るか？最新エイ対策グッズ完全ガイド",
+        "url": "https://fishingtonpuku.blogspot.com/2018/08/blog-post.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -6520,6 +6716,13 @@
     ],
     "ima_collet45.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6902059099557472128",
+        "title": "ルアーについて　アイマ　コレット45 のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2019/01/45.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "2650631143530246730",
@@ -6658,6 +6861,27 @@
       }
     ],
     "ima_iborn_78f_shallow.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1682470466451394549",
+        "title": "ルアーについて　ima iBorn 78F shallowのインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2017/04/ima-iborn78f-shallow.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "4356386847175288542",
+        "title": "雰囲気抜群！夕まずめからのウェーディングゲーム",
+        "url": "https://fishingtonpuku.blogspot.com/2017/06/blog-post_18.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "9165579617442901727",
+        "title": "台風後はどうだ！いつもの浜で撃沈の後、猪名川で久々にウレシイ釣果！",
+        "url": "https://fishingtonpuku.blogspot.com/2017/09/blog-post_21.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -7194,6 +7418,13 @@
     ],
     "jado_envy_95.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "7944576647857439954",
+        "title": "ルアーについて　ValleyHill（邪道）　Envy（エンヴィ）95 ＆ 105　のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2017/04/valleyhillenvy95-105.html"
+      },
+      {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
         "postId": "1753276188849928681",
@@ -7677,6 +7908,13 @@
       }
     ],
     "kureha_seaguar_pex8.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1166922789748401396",
+        "title": "廉価版PEラインの実力やいかに？ラインについて　クレハ　シーガーPE X8 のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2018/03/pepe-x8.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -8352,6 +8590,20 @@
     ],
     "little_presents_little_presents_rayguard_iii_oa-24.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1761896494763709678",
+        "title": "ウェーディング中いかにしてエイから身を守るか？最新エイ対策グッズ完全ガイド",
+        "url": "https://fishingtonpuku.blogspot.com/2018/08/blog-post.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "8888896745870484579",
+        "title": "必見！エイ対策に必ず持っておきたいおススメアイテム５選",
+        "url": "https://fishingtonpuku.blogspot.com/2017/08/blog-post_20.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "1384158252359588428",
@@ -8438,6 +8690,13 @@
       }
     ],
     "little_presents_wader_repair_kit_ac-83.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "7389382543609942982",
+        "title": "初心者も中上級者も？後悔しないウェーダーの選び方2020",
+        "url": "https://fishingtonpuku.blogspot.com/2017/07/blog-post_15.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -8535,6 +8794,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "1087559165892307384",
+        "title": "ショックなニュース！！個人的に一番シーバスを釣っているあのルアーがまさかの廃盤！？",
+        "url": "https://www.small-fishing.com/2026/12/longin-franky-discontinued-news-2026.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "3128968630975602752",
         "title": "潮が全く動かない日でも釣れるもんだ！フランキー90のリアクションでイイのがキマシタ！いつもの浜ナイトウェーディング！",
         "url": "https://www.small-fishing.com/2026/12/seabass-wading-franky90-69cm-2026-12.html"
@@ -8542,11 +8808,39 @@
     ],
     "longin_franky90.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "7851111114980658978",
+        "title": "今のところイマイチ釣れてない今秋シーズン釣行記",
+        "url": "https://fishingtonpuku.blogspot.com/2018/10/blog-post_23.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "7851111114980658978",
+        "title": "今のところイマイチ釣れてない今秋シーズン釣行記",
+        "url": "https://fishingtonpuku.blogspot.com/2018/10/blog-post_23.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "7473703311917403668",
         "title": "傑作中の傑作ルアー！ロンジン フランキー90のインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2021/06/longin-franky-90-impression.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1087559165892307384",
+        "title": "ショックなニュース！！個人的に一番シーバスを釣っているあのルアーがまさかの廃盤！？",
+        "url": "https://www.small-fishing.com/2026/12/longin-franky-discontinued-news-2026.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1087559165892307384",
+        "title": "ショックなニュース！！個人的に一番シーバスを釣っているあのルアーがまさかの廃盤！？",
+        "url": "https://www.small-fishing.com/2026/12/longin-franky-discontinued-news-2026.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -9092,6 +9386,13 @@
       }
     ],
     "meiho_f_grip_bm_black.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1170021405476955331",
+        "title": "ひさびさにシーバス以外もやってみた！初のライトソルトゲームに挑戦！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/12/blog-post_20.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -9831,6 +10132,13 @@
       }
     ],
     "pozidrivegarage_swing_wobbler_85s.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "8827781022321743427",
+        "title": "ルアーについて　ポジドライブガレージ　スウィングウォブラー85　のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2017/06/85.html"
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
@@ -11401,6 +11709,27 @@
       }
     ],
     "shimano_17_exsence_infinity_s900ml_rf.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "3723519563605724801",
+        "title": "新しいロッドを買ってみました。エクスセンスインフィニティS906ML/RF",
+        "url": "https://fishingtonpuku.blogspot.com/2018/02/s906mlrf.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "3879768217859307840",
+        "title": "タックルについて　新兵器導入！エクスセンスインフィニティS906M/RFの実釣インプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2018/10/s906mrf.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "8679361629952288670",
+        "title": "タックルについて　エクスセンスインフィニティ　S906ML/RF の実釣インプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2018/02/s906mlrf_15.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -14800,6 +15129,300 @@
     ],
     "shimano_bb-x_technium_model.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1432018771596865336",
+        "title": "12月でもまだやりますサヨリパターン！渋かったが粘ってハットトリック達成！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/12/12.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1863460557866991011",
+        "title": "タックルについて　シマノ　'16 エクスセンス LB C3000MXG のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2018/03/16-lb-c3000mxg.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1971680826595992608",
+        "title": "７月も釣れるか？雨中のいつもの浜デイウェーディング",
+        "url": "https://fishingtonpuku.blogspot.com/2018/07/blog-post_11.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2168118283892593351",
+        "title": "今日のボイルは最高潮！しつこくサヨリパターン 偵察記",
+        "url": "https://fishingtonpuku.blogspot.com/2018/11/blog-post_10.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2229956915893341816",
+        "title": "２月前半の冷たい雨と強風の中、今年もいつもの浜でバチ抜け調査を開始シマシタ！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/02/blog-post_14.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2236059851857276729",
+        "title": "４月中旬、いつもの浜しつこくウェーディングでまさかの２連敗！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/04/blog-post_18.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2257855324380131016",
+        "title": "３月初頭のいつもの浜、バチパターンで攻めるが何かが違う？！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/03/blog-post.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2455235432594051291",
+        "title": "いよいよ開幕！２月の大潮！今年もバチパターン突入だ！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/02/blog-post_20.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2661895736101118939",
+        "title": "ガマンできない雨の日曜日、いつもの浜短時間釣行！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/05/blog-post_18.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2784669799819174500",
+        "title": "タックルについて　シマノリールあれこれ比較",
+        "url": "https://fishingtonpuku.blogspot.com/2012/12/blog-post_7.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2816802504919452020",
+        "title": "若潮でも釣りに行く！まずめを狙って朝夕デイゲーム２連発！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/06/blog-post_15.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "3054919590837990421",
+        "title": "タックルについて　EXSENCE LB C3000HGMと同LBSSとの比較インプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2012/12/exsence-lb-c3000hgmlbss.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "3181579030509722377",
+        "title": "難攻不落のハクパターンを攻略せよ！中潮初日のいつもの浜デイ＆ナイトゲーム",
+        "url": "https://fishingtonpuku.blogspot.com/2018/05/blog-post_29.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "404748583001298927",
+        "title": "７月中旬いつもの浜ウェーディング＆オカッパリ釣行記５連発！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/07/blog-post_31.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "4255490762988282303",
+        "title": "あまり釣れていない６月最終週まとめて釣行記〜",
+        "url": "https://fishingtonpuku.blogspot.com/2019/07/blog-post_6.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "4332137463240611492",
+        "title": "今日は絶対釣れるハズ！強制終了の週末いつもの浜短時間釣行〜",
+        "url": "https://fishingtonpuku.blogspot.com/2018/08/blog-post_3.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "4504643640465333740",
+        "title": "シビれるヒットシーンを満喫！サヨリパターン釣行記",
+        "url": "https://fishingtonpuku.blogspot.com/2018/11/blog-post.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "4720786650375337717",
+        "title": "タックルについて　2017年シーバス釣りに最適なLBリール大本命とは？",
+        "url": "https://fishingtonpuku.blogspot.com/2017/01/lb.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "4812081864319619035",
+        "title": "またまたライトゲームにチャレンジ！今回は新たなターゲットをゲット！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/12/blog-post_28.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5132255097981167892",
+        "title": "ハイギア、ノーマルギアどちらを選ぶか？",
+        "url": "https://fishingtonpuku.blogspot.com/2018/02/blog-post_28.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5247186612721229",
+        "title": "タックル紹介 リール（～2020年）",
+        "url": "https://fishingtonpuku.blogspot.com/p/blog-page_14.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5301927591639844956",
+        "title": "海に異変？！雨模様の日曜日、親子ウェーディングでひさびさにイイのがｷﾏｼﾀ！",
+        "url": "https://fishingtonpuku.blogspot.com/2019/07/blog-post_17.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5352241715353732192",
+        "title": "８月も釣れるか？再びリバーシーバス短時間勝負！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/08/blog-post_28.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5435503576379789654",
+        "title": "大潮のいつもの浜では春の大キビレ祭が開催中？",
+        "url": "https://fishingtonpuku.blogspot.com/2018/03/blog-post_8.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5462653632476707549",
+        "title": "イロイロと反省・・・超苦戦のいつもの浜、小潮下げの釣行記",
+        "url": "https://fishingtonpuku.blogspot.com/2018/02/blog-post_27.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5477654308936127956",
+        "title": "３月中旬、気温も低く潮回りのイマイチですがしつこくいつもの浜で釣り",
+        "url": "https://fishingtonpuku.blogspot.com/2018/03/blog-post_13.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5521652038235392563",
+        "title": "いよいよシーズンも終盤戦？またまたサヨリパターン釣行に行ってｷﾏｼﾀ！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/11/blog-post_20.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5774150132394216025",
+        "title": "まだやりますかサヨリパターン！今回はなかなか苦戦。",
+        "url": "https://fishingtonpuku.blogspot.com/2018/11/blog-post_29.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "5799174195706221241",
+        "title": "休日も残り僅かな日曜夕暮れ、たまにはこんな釣りもアリ（リバーシーバス）",
+        "url": "https://fishingtonpuku.blogspot.com/2018/08/blog-post_7.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "60350647744558959",
+        "title": "サヨリパターン再び！なかなか渋めのいつもの浜ナイトゲーム！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/11/blog-post_8.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6135748493791123330",
+        "title": "タックルについて　シマノリールあれこれ着せ替え",
+        "url": "https://fishingtonpuku.blogspot.com/2013/12/blog-post.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6244573949463675439",
+        "title": "ヤマガブランクス　バリスティック92ML TZ/NANOを買って入魂式に行ってﾐﾏｼﾀ！",
+        "url": "https://fishingtonpuku.blogspot.com/2019/07/92ml-tznano.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6275695225793335860",
+        "title": "またまたしつこくサヨリパターン。ついに出た！過去最大級の大物！と思いきや・・・",
+        "url": "https://fishingtonpuku.blogspot.com/2018/11/blog-post_27.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6294264225797140827",
+        "title": "８月末〜９月初旬、ついつい書きそびれていた最近の釣行記",
+        "url": "https://fishingtonpuku.blogspot.com/2018/09/blog-post_18.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6555071412534087143",
+        "title": "バチパターンにシビれた！第３回いつもの浜魚釣り大会！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/06/blog-post_7.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6655476590026712127",
+        "title": "スキあらば釣りしたい！日曜夕暮れからの短時間ウェーディングゲーム",
+        "url": "https://fishingtonpuku.blogspot.com/2018/05/blog-post_31.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "7153395424458017964",
+        "title": "行ってきました鳴尾川導流提！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/06/blog-post_28.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "7276132922429709102",
+        "title": "オッサン達の最高の休日！いつもの浜でTwitterメンバーで釣り大会！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/04/twitter.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "7362296630021113016",
+        "title": "諦めずに良かった！中潮上げいつもの浜ナイトゲーム！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/05/blog-post_24.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "7733869640870435521",
+        "title": "果たしてシーバスは釣れるか？いつもの浜小潮のデイ＆ナイトゲーム",
+        "url": "https://fishingtonpuku.blogspot.com/2018/03/blog-post_28.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "7851111114980658978",
+        "title": "今のところイマイチ釣れてない今秋シーズン釣行記",
+        "url": "https://fishingtonpuku.blogspot.com/2018/10/blog-post_23.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "8585734819906432831",
+        "title": "続オッサン達の休日！バチシーズン真っ只中にいつもの浜釣り大会！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/05/blog-post_17.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "1651530990811745900",
@@ -14879,6 +15502,20 @@
       }
     ],
     "shimano_ct541p_pliers_rh_f.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6481710907128706363",
+        "title": "絶妙なサイズ！スプリットリングオープナーとしても優秀！シマノ　ミニリングプライヤー TypeF CT-544P のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2017/03/typef-ct-544p.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "8888896745870484579",
+        "title": "必見！エイ対策に必ず持っておきたいおススメアイテム５選",
+        "url": "https://fishingtonpuku.blogspot.com/2017/08/blog-post_20.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -15230,6 +15867,13 @@
     ],
     "shimano_exsence_genos_s810ml_r.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1605268481312068773",
+        "title": "2019年の釣りに向けてどっちを買う？非常に悩ましい最新シーバスロッド選び！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/10/2019.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "2116109359390446401",
@@ -15296,6 +15940,13 @@
       }
     ],
     "shimano_exsence_genos_s92ml_f.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1605268481312068773",
+        "title": "2019年の釣りに向けてどっちを買う？非常に悩ましい最新シーバスロッド選び！",
+        "url": "https://fishingtonpuku.blogspot.com/2018/10/2019.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -15656,6 +16307,20 @@
       }
     ],
     "shimano_mini_ring_pliers_type-f.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "6481710907128706363",
+        "title": "絶妙なサイズ！スプリットリングオープナーとしても優秀！シマノ　ミニリングプライヤー TypeF CT-544P のインプレ",
+        "url": "https://fishingtonpuku.blogspot.com/2017/03/typef-ct-544p.html"
+      },
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "8888896745870484579",
+        "title": "必見！エイ対策に必ず持っておきたいおススメアイテム５選",
+        "url": "https://fishingtonpuku.blogspot.com/2017/08/blog-post_20.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -16989,6 +17654,13 @@
     ],
     "shimano_yumeya_07_stella_eva_handle_knob_navy.json": [
       {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1813078010024012221",
+        "title": "夏こそおススメ！シマノ夢屋EVAパワーハンドルノブ",
+        "url": "https://fishingtonpuku.blogspot.com/2017/07/eva.html"
+      },
+      {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
         "postId": "8836797943413805482",
@@ -17258,6 +17930,13 @@
       }
     ],
     "shimano_yumeya_bb-x_technium_straight_brake_lever_m.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "3350461316314101149",
+        "title": "タックルについて　BB-XテクニウムMGにエクスセンスのスプールを装着してみました",
+        "url": "https://fishingtonpuku.blogspot.com/2012/09/bb-xmg.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -17720,6 +18399,13 @@
       }
     ],
     "siyouei_systemstick.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "1206999796270121256",
+        "title": "装備品について　ノット作成ツールの比較インプレ（第一精工ノットアシスト、昌栄 TOOL システムスティック）",
+        "url": "https://fishingtonpuku.blogspot.com/2012/07/tools.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -18301,6 +18987,13 @@
       }
     ],
     "tackleinjapan_pocket_snag_remover.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "8593673367403628071",
+        "title": "救出作戦を敢行！大潮ど干潮のいつもの浜、海底大捜査線！",
+        "url": "https://fishingtonpuku.blogspot.com/2017/06/blog-post_11.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -20257,6 +20950,13 @@
       }
     ],
     "yamatoyo_fluoro_shock_leader_generic.json": [
+      {
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "2753700766196993348",
+        "title": "今年もｲｷます！2019年新春釣具屋セール突撃記！",
+        "url": "https://fishingtonpuku.blogspot.com/2019/01/2019_11.html"
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
