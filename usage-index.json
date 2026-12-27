@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T13:55:04+09:00",
+  "generatedAt": "2026-12-27T20:10:47+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -399,32 +399,7 @@
   "brokenCardRefs": [],
   "cardsCheckSkipped": false,
   "templateScanFailed": [],
-  "brokenRefs": [
-    {
-      "file": "orurudo_3d_fisheye_qb500040.json",
-      "blog": "スモールフィッシング",
-      "blogId": "6710997826196513774",
-      "postId": "3072246164734120690",
-      "title": "ルアーの目玉取れ問題を一気に解消！まさに目玉商品 PATIKIL 3D目玉3～6mm183個セット を買ってみました！",
-      "url": "https://www.small-fishing.com/2026/12/patikil-3d-lure-eyes-repair.html"
-    },
-    {
-      "file": "patikil_3d_lure_eyes_183.json",
-      "blog": "スモールフィッシング",
-      "blogId": "6710997826196513774",
-      "postId": "3072246164734120690",
-      "title": "ルアーの目玉取れ問題を一気に解消！まさに目玉商品 PATIKIL 3D目玉3～6mm183個セット を買ってみました！",
-      "url": "https://www.small-fishing.com/2026/12/patikil-3d-lure-eyes-repair.html"
-    },
-    {
-      "file": "patikil_3d_lure_eyes_183.json",
-      "blog": "スモールフィッシング",
-      "blogId": "6710997826196513774",
-      "postId": "3072246164734120690",
-      "title": "ルアーの目玉取れ問題を一気に解消！まさに目玉商品 PATIKIL 3D目玉3～6mm183個セット を買ってみました！",
-      "url": "https://www.small-fishing.com/2026/12/patikil-3d-lure-eyes-repair.html"
-    }
-  ],
+  "brokenRefs": [],
   "brokenCheckSkipped": false,
   "usage": {
     "34_advancement_bcr-56.json": [
@@ -12023,6 +11998,29 @@
         "url": "https://www.small-fishing.com/2022/07/20222022aw.html"
       }
     ],
+    "shimano_18_dialuna_s86l-s.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2276437855454079489",
+        "title": "他のシマノシーバスロッドには無い個性が魅力！シマノ '23ディアルーナ S86L-S の開封インプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2023/01/shimano-2023-dialuna-s86l-s-first-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "5027054043518243196",
+        "title": "異色の使用感のシーバスロッド！シマノ’19エクスセンス ジェノス S87L+/F DarkForce87 の 長期使用インプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2021/06/2019-shimano-excense-genos-s87lplus-f-darkforce87-impression.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1083591213869926323",
+        "title": "2022年シマノ新製品発表大胆予想の第二弾！前回書き忘れてましたがアレも気になる！",
+        "url": "https://www.small-fishing.com/2022/01/2022.html"
+      }
+    ],
     "shimano_18_stella_c2000shg.json": [
       {
         "blog": "続・スモールフィッシング",
@@ -12991,6 +12989,140 @@
         "url": "https://www.small-fishing.com/2022/04/blog-post_07.html"
       }
     ],
+    "shimano_21_soare_xr_500spg.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3715465508888038192",
+        "title": "シマノ最小、最軽量スピニングリール！'22年5月の新製品、ソアレXR 500SPGの開封インプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2022/06/shimano-soare-xr-500-spg-first-impression.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "2082200049401166395",
+        "title": "なかなか悶絶だけど大漁！子供と一緒に神明某メジャー漁港で楽しむ夏の豆アジング！",
+        "url": "https://www.small-fishing.com/2022/08/blog-post_31.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "2082200049401166395",
+        "title": "なかなか悶絶だけど大漁！子供と一緒に神明某メジャー漁港で楽しむ夏の豆アジング！",
+        "url": "https://www.small-fishing.com/2022/08/blog-post_31.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "3326417026376549764",
+        "title": "秘密兵器を投入して再び西宮アジング！さらに自身初、あのメーカーのロッドをポチってしまいました。",
+        "url": "https://www.small-fishing.com/2022/11/blog-post.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "5078786048344467730",
+        "title": "２種のリールを使い分けてリップルフィッシャーのリアルクレセント55入魂式！今回もしつこく好調の西宮アジングに行ってきました。",
+        "url": "https://www.small-fishing.com/2022/11/55.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "5347744872722029227",
+        "title": "果たしてアジは居るのか？ソアレXR 500SPG入魂式で神明間超メジャー漁港へ今季初のアジング釣査に行ってきました。",
+        "url": "https://www.small-fishing.com/2022/07/xr-500spg.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "6084308592272574435",
+        "title": "2022年第二回アジング調査！今回は暗闇ポイントを偵察してきましたが釣れるのはあの魚。",
+        "url": "https://www.small-fishing.com/2022/08/blog-post.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "6474831320917796925",
+        "title": "ブルーカレント62TZ/NANOでアジングしたてら、とあるロッドが欲しくなってきました。やっぱりジグ単は〇〇〇ロッドがいいですよね～！",
+        "url": "https://www.small-fishing.com/2022/11/62tznano.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7777909823539472173",
+        "title": "今季初メバルもGET！再び神明間の超メジャーポイント、垂水漁港に秋のアジングに行ってみました！",
+        "url": "https://www.small-fishing.com/2022/10/blog-post_25.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7986661498328046420",
+        "title": "2023年も西宮でのアジング初調査にいってきました！今年もアジは期待できそう！",
+        "url": "https://www.small-fishing.com/2023/09/2023_15.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "8119723200407790691",
+        "title": "まさか西宮で冬アジングができるとは！あのタックルに持ち替えて12月２回目のアジング釣行は大漁でした！",
+        "url": "https://www.small-fishing.com/2022/12/12_9.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "9048514049208110115",
+        "title": "今年はアタリ？それともハズレ？兵庫県 西宮浜での11月アジング、シーバス釣行記まとめ！",
+        "url": "https://www.small-fishing.com/2023/11/11.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "9217659692368791100",
+        "title": "予想は当たったのか？シマノ2022年新製品発表の結果と早速ポチったものリスト！",
+        "url": "https://www.small-fishing.com/2022/01/2022_22.html"
+      }
+    ],
+    "shimano_21_soare_xr_500spg_spool.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3715465508888038192",
+        "title": "シマノ最小、最軽量スピニングリール！'22年5月の新製品、ソアレXR 500SPGの開封インプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2022/06/shimano-soare-xr-500-spg-first-impression.html"
+      }
+    ],
+    "shimano_21_soare_xr_c2000sshg.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7751919749935471144",
+        "title": "【悲報】シマノのリールが2022年〇月から価格改定で値上げだって？！しかも値上がり幅は〇％？！",
+        "url": "https://www.small-fishing.com/2022/01/2022_27.html"
+      }
+    ],
+    "shimano_21_soare_xr_c2000sspg.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3465009745944329189",
+        "title": "2022年シマノ釣具新製品発表のダイジェスト（第二回）シーバス・ライトゲーム編",
+        "url": "https://tonpuku3fishing.blogspot.com/2022/01/shimano-2022-seabass-and-light-game-product-introduction.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1083591213869926323",
+        "title": "2022年シマノ新製品発表大胆予想の第二弾！前回書き忘れてましたがアレも気になる！",
+        "url": "https://www.small-fishing.com/2022/01/2022.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7751919749935471144",
+        "title": "【悲報】シマノのリールが2022年〇月から価格改定で値上げだって？！しかも値上がり幅は〇％？！",
+        "url": "https://www.small-fishing.com/2022/01/2022_27.html"
+      }
+    ],
     "shimano_21_soare_xr_s54sul-s.json": [
       {
         "blog": "続・スモールフィッシング",
@@ -13014,6 +13146,101 @@
         "postId": "556743066220540527",
         "title": "2021年秋の新作！シマノ ソアレXR S60SUL-Sの実釣ファーストインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2021/12/shimano-soare-xr-s60sul-s-impression.html"
+      }
+    ],
+    "shimano_21_soare_xr_s76ul-t.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2005212255340742650",
+        "title": "前作から大きく進化したメバリングロッド！シマノ ’20 ソアレ エクスチューン S76UL-Tのファーストインプレッション",
+        "url": "https://tonpuku3fishing.blogspot.com/2021/05/shimano-2020-soare-extune-s76ul-t-impression.html"
+      }
+    ],
+    "shimano_21_soare_xr_s80ul_-s.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "207373646863977720",
+        "title": "8ft台メバリングロッド対決！2020年以降使ってきたメバリング用ロングロッドの中でダントツに良かった竿はコレです！",
+        "url": "https://tonpuku3fishing.blogspot.com/2025/03/mebaring-long-rod-best-2020s.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "903087219420773606",
+        "title": "予想以上に使えるおススメロッド！シマノ ’21ソアレXR S80UL+-S のファーストインプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2022/03/shimano-soare-xr-s80ul-plus-s.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1787520472880443028",
+        "title": "2023年初フィッシュはこの魚から！初釣りの釣行記。",
+        "url": "https://www.small-fishing.com/2023/01/2023_8.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1787520472880443028",
+        "title": "2023年初フィッシュはこの魚から！初釣りの釣行記。",
+        "url": "https://www.small-fishing.com/2023/01/2023_8.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "2041544086865272675",
+        "title": "長距離砲ソアレ XR S80UL+-Sをオープンエリアのメバルプラッギングで使うとどうなるか？",
+        "url": "https://www.small-fishing.com/2022/04/xr-s80ul-s.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "2858007187699438066",
+        "title": "最近ときめく釣り道具がないですが、良さげなのでコレを買ってみました！",
+        "url": "https://www.small-fishing.com/2022/02/blog-post_15.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4248686714296004892",
+        "title": "ステラC2000SHG入魂式も大成功！春の神明オープンエリア、メバルプラッギング開幕か？",
+        "url": "https://www.small-fishing.com/2022/04/c2000shg.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "5469350165988948465",
+        "title": "アレを買って初めてメバリングに使ってみたら釣れました！神明オープンエリアのナイトメバリング！",
+        "url": "https://www.small-fishing.com/2022/03/blog-post_13.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "6291653362822329982",
+        "title": "遠距離戦覚悟であのロッドを持参！若潮、低潮位、月明り、夜光虫とイケてない要素満載でも釣れるメバルプラッギング！",
+        "url": "https://www.small-fishing.com/2023/04/blog-post.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "7982154352067181435",
+        "title": "４月ノルマ達成と言っていいのか？寒い日曜日、再び西宮シーバスにトライしましたがやはり春はムラがあるかも？！",
+        "url": "https://www.small-fishing.com/2022/04/blog-post_07.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "8142367618005948248",
+        "title": "バチシーバスに悩ましすぎる３本のロッド、迷いに迷ってあのロッドを買ってみました！",
+        "url": "https://www.small-fishing.com/2022/02/blog-post_23.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "889402314756243865",
+        "title": "2022年秋～2023年、モデルチェンジされたら絶対に買うタックルはコレだ！",
+        "url": "https://www.small-fishing.com/2022/02/20222023.html"
       }
     ],
     "shimano_21_soare_xtune_mb_s510sul_-s.json": [
@@ -14388,6 +14615,29 @@
       }
     ],
     "shimano_23_calcutta_conquest_md.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "902726435843255114",
+        "title": "2023年 シマノ釣具新製品 ソルトルアー関連タックルのダイジェスト！",
+        "url": "https://www.small-fishing.com/2023/01/202312023.html"
+      }
+    ],
+    "shimano_23_dialuna_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "2103909972323359194",
+        "title": "異例の新製品フライング発表！シマノ 新型'23ディアルーナ はこうなった！そのモデルチェンジ内容と魅力を解説！",
+        "url": "https://www.small-fishing.com/2023/01/23.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "3281340318674970820",
+        "title": "今年はアレが出る？！2023年シマノ釣り具 ロッドやリールの 新製品発表内容を大胆予想！",
+        "url": "https://www.small-fishing.com/2023/01/2023.html"
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
@@ -15855,52 +16105,6 @@
         "url": "https://www.small-fishing.com/2023/08/2023aw.html"
       }
     ],
-    "shimano_dialuna.json": [
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "2103909972323359194",
-        "title": "異例の新製品フライング発表！シマノ 新型'23ディアルーナ はこうなった！そのモデルチェンジ内容と魅力を解説！",
-        "url": "https://www.small-fishing.com/2023/01/23.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "3281340318674970820",
-        "title": "今年はアレが出る？！2023年シマノ釣り具 ロッドやリールの 新製品発表内容を大胆予想！",
-        "url": "https://www.small-fishing.com/2023/01/2023.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "902726435843255114",
-        "title": "2023年 シマノ釣具新製品 ソルトルアー関連タックルのダイジェスト！",
-        "url": "https://www.small-fishing.com/2023/01/202312023.html"
-      }
-    ],
-    "shimano_dialuna_s86l-s.json": [
-      {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "2276437855454079489",
-        "title": "他のシマノシーバスロッドには無い個性が魅力！シマノ '23ディアルーナ S86L-S の開封インプレッション！",
-        "url": "https://tonpuku3fishing.blogspot.com/2023/01/shimano-2023-dialuna-s86l-s-first-impression.html"
-      },
-      {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "5027054043518243196",
-        "title": "異色の使用感のシーバスロッド！シマノ’19エクスセンス ジェノス S87L+/F DarkForce87 の 長期使用インプレッション！",
-        "url": "https://tonpuku3fishing.blogspot.com/2021/06/2019-shimano-excense-genos-s87lplus-f-darkforce87-impression.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "1083591213869926323",
-        "title": "2022年シマノ新製品発表大胆予想の第二弾！前回書き忘れてましたがアレも気になる！",
-        "url": "https://www.small-fishing.com/2022/01/2022.html"
-      }
-    ],
     "shimano_dialuna_telescopic_generic.json": [
       {
         "blog": "続・スモールフィッシング",
@@ -17084,47 +17288,6 @@
         "url": "https://tonpuku3fishing.blogspot.com/2021/01/shimano-soare-outshoot-sf-a11q-sf-a21q-impression.html"
       }
     ],
-    "shimano_soare_xr_500spg_spool.json": [
-      {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "3715465508888038192",
-        "title": "シマノ最小、最軽量スピニングリール！'22年5月の新製品、ソアレXR 500SPGの開封インプレッション！",
-        "url": "https://tonpuku3fishing.blogspot.com/2022/06/shimano-soare-xr-500-spg-first-impression.html"
-      }
-    ],
-    "shimano_soare_xr_c2000sshg.json": [
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "7751919749935471144",
-        "title": "【悲報】シマノのリールが2022年〇月から価格改定で値上げだって？！しかも値上がり幅は〇％？！",
-        "url": "https://www.small-fishing.com/2022/01/2022_27.html"
-      }
-    ],
-    "shimano_soare_xr_c2000sspg.json": [
-      {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "3465009745944329189",
-        "title": "2022年シマノ釣具新製品発表のダイジェスト（第二回）シーバス・ライトゲーム編",
-        "url": "https://tonpuku3fishing.blogspot.com/2022/01/shimano-2022-seabass-and-light-game-product-introduction.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "1083591213869926323",
-        "title": "2022年シマノ新製品発表大胆予想の第二弾！前回書き忘れてましたがアレも気になる！",
-        "url": "https://www.small-fishing.com/2022/01/2022.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "7751919749935471144",
-        "title": "【悲報】シマノのリールが2022年〇月から価格改定で値上げだって？！しかも値上がり幅は〇％？！",
-        "url": "https://www.small-fishing.com/2022/01/2022_27.html"
-      }
-    ],
     "shimano_soare_xtune_s64ul-s.json": [
       {
         "blog": "スモールフィッシング",
@@ -17132,194 +17295,6 @@
         "postId": "6180585070486843653",
         "title": "ブルーカレントTZ/NANOでは６本目、いまさらですが62TZ/NANOを買ってみたら予想以上にイイ感じ！",
         "url": "https://www.small-fishing.com/2022/01/tznano62tznano.html"
-      }
-    ],
-    "shimano_soarexr_500spg.json": [
-      {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "3715465508888038192",
-        "title": "シマノ最小、最軽量スピニングリール！'22年5月の新製品、ソアレXR 500SPGの開封インプレッション！",
-        "url": "https://tonpuku3fishing.blogspot.com/2022/06/shimano-soare-xr-500-spg-first-impression.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "2082200049401166395",
-        "title": "なかなか悶絶だけど大漁！子供と一緒に神明某メジャー漁港で楽しむ夏の豆アジング！",
-        "url": "https://www.small-fishing.com/2022/08/blog-post_31.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "2082200049401166395",
-        "title": "なかなか悶絶だけど大漁！子供と一緒に神明某メジャー漁港で楽しむ夏の豆アジング！",
-        "url": "https://www.small-fishing.com/2022/08/blog-post_31.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "3326417026376549764",
-        "title": "秘密兵器を投入して再び西宮アジング！さらに自身初、あのメーカーのロッドをポチってしまいました。",
-        "url": "https://www.small-fishing.com/2022/11/blog-post.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "5078786048344467730",
-        "title": "２種のリールを使い分けてリップルフィッシャーのリアルクレセント55入魂式！今回もしつこく好調の西宮アジングに行ってきました。",
-        "url": "https://www.small-fishing.com/2022/11/55.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "5347744872722029227",
-        "title": "果たしてアジは居るのか？ソアレXR 500SPG入魂式で神明間超メジャー漁港へ今季初のアジング釣査に行ってきました。",
-        "url": "https://www.small-fishing.com/2022/07/xr-500spg.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "6084308592272574435",
-        "title": "2022年第二回アジング調査！今回は暗闇ポイントを偵察してきましたが釣れるのはあの魚。",
-        "url": "https://www.small-fishing.com/2022/08/blog-post.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "6474831320917796925",
-        "title": "ブルーカレント62TZ/NANOでアジングしたてら、とあるロッドが欲しくなってきました。やっぱりジグ単は〇〇〇ロッドがいいですよね～！",
-        "url": "https://www.small-fishing.com/2022/11/62tznano.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "7777909823539472173",
-        "title": "今季初メバルもGET！再び神明間の超メジャーポイント、垂水漁港に秋のアジングに行ってみました！",
-        "url": "https://www.small-fishing.com/2022/10/blog-post_25.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "7986661498328046420",
-        "title": "2023年も西宮でのアジング初調査にいってきました！今年もアジは期待できそう！",
-        "url": "https://www.small-fishing.com/2023/09/2023_15.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "8119723200407790691",
-        "title": "まさか西宮で冬アジングができるとは！あのタックルに持ち替えて12月２回目のアジング釣行は大漁でした！",
-        "url": "https://www.small-fishing.com/2022/12/12_9.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "9048514049208110115",
-        "title": "今年はアタリ？それともハズレ？兵庫県 西宮浜での11月アジング、シーバス釣行記まとめ！",
-        "url": "https://www.small-fishing.com/2023/11/11.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "9217659692368791100",
-        "title": "予想は当たったのか？シマノ2022年新製品発表の結果と早速ポチったものリスト！",
-        "url": "https://www.small-fishing.com/2022/01/2022_22.html"
-      }
-    ],
-    "shimano_soarexr_s76ul-t.json": [
-      {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "2005212255340742650",
-        "title": "前作から大きく進化したメバリングロッド！シマノ ’20 ソアレ エクスチューン S76UL-Tのファーストインプレッション",
-        "url": "https://tonpuku3fishing.blogspot.com/2021/05/shimano-2020-soare-extune-s76ul-t-impression.html"
-      }
-    ],
-    "shimano_soarexr_s80ul_-s.json": [
-      {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "207373646863977720",
-        "title": "8ft台メバリングロッド対決！2020年以降使ってきたメバリング用ロングロッドの中でダントツに良かった竿はコレです！",
-        "url": "https://tonpuku3fishing.blogspot.com/2025/03/mebaring-long-rod-best-2020s.html"
-      },
-      {
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "903087219420773606",
-        "title": "予想以上に使えるおススメロッド！シマノ ’21ソアレXR S80UL+-S のファーストインプレッション！",
-        "url": "https://tonpuku3fishing.blogspot.com/2022/03/shimano-soare-xr-s80ul-plus-s.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "1787520472880443028",
-        "title": "2023年初フィッシュはこの魚から！初釣りの釣行記。",
-        "url": "https://www.small-fishing.com/2023/01/2023_8.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "1787520472880443028",
-        "title": "2023年初フィッシュはこの魚から！初釣りの釣行記。",
-        "url": "https://www.small-fishing.com/2023/01/2023_8.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "2041544086865272675",
-        "title": "長距離砲ソアレ XR S80UL+-Sをオープンエリアのメバルプラッギングで使うとどうなるか？",
-        "url": "https://www.small-fishing.com/2022/04/xr-s80ul-s.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "2858007187699438066",
-        "title": "最近ときめく釣り道具がないですが、良さげなのでコレを買ってみました！",
-        "url": "https://www.small-fishing.com/2022/02/blog-post_15.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "4248686714296004892",
-        "title": "ステラC2000SHG入魂式も大成功！春の神明オープンエリア、メバルプラッギング開幕か？",
-        "url": "https://www.small-fishing.com/2022/04/c2000shg.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "5469350165988948465",
-        "title": "アレを買って初めてメバリングに使ってみたら釣れました！神明オープンエリアのナイトメバリング！",
-        "url": "https://www.small-fishing.com/2022/03/blog-post_13.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "6291653362822329982",
-        "title": "遠距離戦覚悟であのロッドを持参！若潮、低潮位、月明り、夜光虫とイケてない要素満載でも釣れるメバルプラッギング！",
-        "url": "https://www.small-fishing.com/2023/04/blog-post.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "7982154352067181435",
-        "title": "４月ノルマ達成と言っていいのか？寒い日曜日、再び西宮シーバスにトライしましたがやはり春はムラがあるかも？！",
-        "url": "https://www.small-fishing.com/2022/04/blog-post_07.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "8142367618005948248",
-        "title": "バチシーバスに悩ましすぎる３本のロッド、迷いに迷ってあのロッドを買ってみました！",
-        "url": "https://www.small-fishing.com/2022/02/blog-post_23.html"
-      },
-      {
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "889402314756243865",
-        "title": "2022年秋～2023年、モデルチェンジされたら絶対に買うタックルはコレだ！",
-        "url": "https://www.small-fishing.com/2022/02/20222023.html"
       }
     ],
     "shimano_spool_guard_single_pc-018l.json": [
