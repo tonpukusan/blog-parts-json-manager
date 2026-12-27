@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:55:41+09:00",
+  "generatedAt": "2026-12-27T12:57:03+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -14,9 +14,9 @@
       "blogId": "4570276085332696133"
     }
   ],
-  "totalPosts": 1591,
+  "totalPosts": 1592,
   "totalPages": 17,
-  "totalRefs": 2869,
+  "totalRefs": 2872,
   "remainingDataCont": 2001,
   "cardsRefs": [
     {
@@ -399,7 +399,32 @@
   "brokenCardRefs": [],
   "cardsCheckSkipped": false,
   "templateScanFailed": [],
-  "brokenRefs": [],
+  "brokenRefs": [
+    {
+      "file": "orurudo_3d_fisheye_qb500040.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "3072246164734120690",
+      "title": "ルアーの目玉取れ問題を一気に解消！まさに目玉商品 PATIKIL 3D目玉3～6mm183個セット を買ってみました！",
+      "url": "https://www.small-fishing.com/2026/12/patikil-3d-lure-eyes-repair.html"
+    },
+    {
+      "file": "patikil_3d_lure_eyes_183.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "3072246164734120690",
+      "title": "ルアーの目玉取れ問題を一気に解消！まさに目玉商品 PATIKIL 3D目玉3～6mm183個セット を買ってみました！",
+      "url": "https://www.small-fishing.com/2026/12/patikil-3d-lure-eyes-repair.html"
+    },
+    {
+      "file": "patikil_3d_lure_eyes_183.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "3072246164734120690",
+      "title": "ルアーの目玉取れ問題を一気に解消！まさに目玉商品 PATIKIL 3D目玉3～6mm183個セット を買ってみました！",
+      "url": "https://www.small-fishing.com/2026/12/patikil-3d-lure-eyes-repair.html"
+    }
+  ],
   "brokenCheckSkipped": false,
   "usage": {
     "34_advancement_bcr-56.json": [
@@ -9839,6 +9864,15 @@
         "url": "https://www.small-fishing.com/2025/08/carryon-suitcase-review-rimowa-samsonite-briefing-2025.html"
       }
     ],
+    "orurudo_3d_fisheye_qb500040.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "3072246164734120690",
+        "title": "ルアーの目玉取れ問題を一気に解消！まさに目玉商品 PATIKIL 3D目玉3～6mm183個セット を買ってみました！",
+        "url": "https://www.small-fishing.com/2026/12/patikil-3d-lure-eyes-repair.html"
+      }
+    ],
     "outdoors_technologies_strike_alert.json": [
       {
         "blog": "スモールフィッシング",
@@ -9919,6 +9953,22 @@
         "postId": "758347253835242945",
         "title": "ウェーディングスタッフ、トレッキングポールのプッシュボタンが動かなくなったらこのアイテムを使えば修理できる！カヤックパドルスナップ活用術",
         "url": "https://tonpuku3fishing.blogspot.com/2026/05/wading-staff-repair-patikil-paddle-snap-spring-clip.html"
+      }
+    ],
+    "patikil_3d_lure_eyes_183.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "3072246164734120690",
+        "title": "ルアーの目玉取れ問題を一気に解消！まさに目玉商品 PATIKIL 3D目玉3～6mm183個セット を買ってみました！",
+        "url": "https://www.small-fishing.com/2026/12/patikil-3d-lure-eyes-repair.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "3072246164734120690",
+        "title": "ルアーの目玉取れ問題を一気に解消！まさに目玉商品 PATIKIL 3D目玉3～6mm183個セット を買ってみました！",
+        "url": "https://www.small-fishing.com/2026/12/patikil-3d-lure-eyes-repair.html"
       }
     ],
     "pazdesign_albatross150fg.json": [
