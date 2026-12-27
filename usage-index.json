@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T09:21:21+09:00",
+  "generatedAt": "2026-12-27T10:55:41+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -14,9 +14,9 @@
       "blogId": "4570276085332696133"
     }
   ],
-  "totalPosts": 1590,
+  "totalPosts": 1591,
   "totalPages": 17,
-  "totalRefs": 2867,
+  "totalRefs": 2869,
   "remainingDataCont": 2001,
   "cardsRefs": [
     {
@@ -7026,6 +7026,24 @@
         "postId": "7147079450712083921",
         "title": "大潮ナイトメバリング！シーバスしか釣れないと思っていた〇〇〇〇でいいサイズが釣れました！",
         "url": "https://www.small-fishing.com/2022/05/blog-post.html"
+      }
+    ],
+    "ima_empathy_120.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2616712233303136294",
+        "title": "いつか活躍してくれるはず！アイマ　エンパシー90 のインプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/12/ima-empathy-90-impression.html"
+      }
+    ],
+    "ima_empathy_90.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2616712233303136294",
+        "title": "いつか活躍してくれるはず！アイマ　エンパシー90 のインプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/12/ima-empathy-90-impression.html"
       }
     ],
     "ima_iborn_78f_shallow.json": [
