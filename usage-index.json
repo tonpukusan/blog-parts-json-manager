@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T15:59:51+09:00",
+  "generatedAt": "2026-12-30T23:34:01+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -14,9 +14,9 @@
       "blogId": "4570276085332696133"
     }
   ],
-  "totalPosts": 1599,
+  "totalPosts": 1600,
   "totalPages": 16,
-  "totalRefs": 2887,
+  "totalRefs": 2889,
   "remainingDataCont": 2001,
   "cardsRefs": [
     {
@@ -16380,6 +16380,20 @@
       }
     ],
     "shimano_exsence_borakono_80f.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "4746283731259178212",
+        "title": "〖廃盤ルアー〗使えば釣れる隠れた名作か？シマノ エクスセンス ボラコノ80F インプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/12/shimano-exsence-borakono-80f-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "4746283731259178212",
+        "title": "〖廃盤ルアー〗使えば釣れる隠れた名作か？シマノ エクスセンス ボラコノ80F インプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2026/12/shimano-exsence-borakono-80f-impression.html"
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
