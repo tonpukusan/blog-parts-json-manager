@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T23:34:01+09:00",
+  "generatedAt": "2026-12-31T03:15:29+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -401,12 +401,12 @@
   "templateScanFailed": [],
   "brokenRefs": [
     {
-      "file": "yamaga_blanks_bluecurrent_tz_nano_generic.json",
-      "blog": "スモールフィッシング",
-      "blogId": "6710997826196513774",
-      "postId": "1764690321020315116",
-      "title": "TZ/NANO初登場から10年！2027年ヤマガブランクス新作ライトゲームロッド ブルーカレントWizy 2ピース 考察！",
-      "url": "https://www.small-fishing.com/2026/12/yamaga-bluecurrent-wizy-2027-analysis.html"
+      "file": "shimano_exsence_qoo190f.json",
+      "blog": "続・スモールフィッシング",
+      "blogId": "5762894905488313779",
+      "postId": "3584219425304100029",
+      "title": "とりあえず釣りたければコレを使え！サヨリパターン最強ルアー５選＋α！",
+      "url": "https://tonpuku3fishing.blogspot.com/2022/10/the-strongest-lures-recommended-with-halfbreak-pattern.html"
     }
   ],
   "brokenCheckSkipped": false,
