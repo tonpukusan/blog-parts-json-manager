@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T09:07:59+09:00",
+  "generatedAt": "2026-12-30T14:17:16+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -14,9 +14,9 @@
       "blogId": "4570276085332696133"
     }
   ],
-  "totalPosts": 1598,
-  "totalPages": 17,
-  "totalRefs": 2886,
+  "totalPosts": 1599,
+  "totalPages": 16,
+  "totalRefs": 2887,
   "remainingDataCont": 2001,
   "cardsRefs": [
     {
@@ -399,7 +399,16 @@
   "brokenCardRefs": [],
   "cardsCheckSkipped": false,
   "templateScanFailed": [],
-  "brokenRefs": [],
+  "brokenRefs": [
+    {
+      "file": "yamaga_blanks_bluecurrent_tz_nano_generic.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "1764690321020315116",
+      "title": "TZ/NANO初登場から10年！2027年ヤマガブランクス新作ライトゲームロッド ブルーカレントWizy 2ピース 考察！",
+      "url": "https://www.small-fishing.com/2026/12/yamaga-bluecurrent-wizy-2027-analysis.html"
+    }
+  ],
   "brokenCheckSkipped": false,
   "usage": {
     "34_advancement_bcr-56.json": [
@@ -21184,6 +21193,15 @@
         "postId": "5902982335470095148",
         "title": "ひさびさに気合を入れてフル装備釣行に臨むもなんとも悲惨な結果に。あのリールへの不満も。",
         "url": "https://www.small-fishing.com/2022/02/blog-post_12.html"
+      }
+    ],
+    "yamaga_blanks_bluecurrent_tz_nano_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1764690321020315116",
+        "title": "TZ/NANO初登場から10年！2027年ヤマガブランクス新作ライトゲームロッド ブルーカレントWizy 2ピース 考察！",
+        "url": "https://www.small-fishing.com/2026/12/yamaga-bluecurrent-wizy-2027-analysis.html"
       }
     ],
     "yamaga_blanks_bluecurrentiii_510.json": [
