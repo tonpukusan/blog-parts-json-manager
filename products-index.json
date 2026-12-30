@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T11:00:00+09:00",
+  "generatedAt": "2026-12-30T17:45:00+09:00",
   "baseUrl": "https://tonpukusan.github.io/blog-parts/products/",
   "count": 845,
   "items": [
@@ -15460,6 +15460,39 @@
       }
     },
     {
+      "file": "shimano_exsence_coo190f.json",
+      "data": {
+        "title": "シマノ エクスセンス クー190F",
+        "imgUrl": "https://m.media-amazon.com/images/I/31Gp0YJDTOL._AC_.jpg",
+        "imgWidth": 200,
+        "aUrl": "https://www.amazon.co.jp/%E3%82%B7%E3%83%9E%E3%83%8E-SHIMANO-%E3%82%A8%E3%82%AF%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%B9-XL-119R-%E3%82%AD%E3%83%A7%E3%82%A6%E3%83%AA%E3%83%B3GS/dp/B08QJJDNRC?__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&crid=24V29CBF63H47&keywords=%E3%82%B7%E3%83%9E%E3%83%8E%2B%E3%82%A8%E3%82%AF%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%B9%2B%E3%82%AF%E3%83%BC190F&qid=1665714374&qu=eyJxc2MiOiIwLjc2IiwicXNhIjoiMC4wMCIsInFzcCI6IjAuMDAifQ%3D%3D&sprefix=%E3%82%B7%E3%83%9E%E3%83%8E%2B%E3%82%A8%E3%82%AF%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%B9%2B%E3%82%AF%E3%83%BC190f%2Caps%2C203&sr=8-1&th=1&language=ja_JP",
+        "yUrl": "https://shopping.yahoo.co.jp/search?first=1&ss_first=1&ts=1665668347&mcr=ca777c3b3d4c405357d2d65dd227d847&tab_ex=commerce&sretry=0&area=13&astk=&aq=&oq=&p=%E3%82%B7%E3%83%9E%E3%83%8E+%E3%82%A8%E3%82%AF%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%B9+%E3%82%AF%E3%83%BC190F&sc_i=shp_pc_search_searchBox_2",
+        "rUrl": "https://search.rakuten.co.jp/search/mall/シマノ エクスセンス クー190F",
+        "btnStyle": "__three",
+        "desc": "COOは水深10cmのレンジを狙って開発された、水面直下特化型ルアー。シンペンの様な泳ぎなのに、フローティングで浮く。最大サイズの190Fは圧倒的存在感で寄せる、食わせる！",
+        "updatedAt": "2026-12-12",
+        "checkedAt": "2026-12-12",
+        "asins": [
+          "B08QJJDNRC"
+        ],
+        "jans": [
+          "4969363513960",
+          "4969363513984",
+          "4969363513991",
+          "4969363514004",
+          "4969363801586",
+          "4969363801593",
+          "4969363102102",
+          "4969363102119",
+          "4969363102126"
+        ],
+        "category": "fishing-lure",
+        "tags": [
+          "シーバス"
+        ]
+      }
+    },
+    {
       "file": "shimano_exsence_coo70f.json",
       "data": {
         "title": "シマノ エクスセンス Coo70F",
@@ -15838,39 +15871,6 @@
         ],
         "asins": [
           "B0H7WMLWH4"
-        ],
-        "category": "fishing-lure",
-        "tags": [
-          "シーバス"
-        ]
-      }
-    },
-    {
-      "file": "shimano_exsence_qoo190f.json",
-      "data": {
-        "title": "シマノ エクスセンス クー190F",
-        "imgUrl": "https://m.media-amazon.com/images/I/31Gp0YJDTOL._AC_.jpg",
-        "imgWidth": 200,
-        "aUrl": "https://www.amazon.co.jp/%E3%82%B7%E3%83%9E%E3%83%8E-SHIMANO-%E3%82%A8%E3%82%AF%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%B9-XL-119R-%E3%82%AD%E3%83%A7%E3%82%A6%E3%83%AA%E3%83%B3GS/dp/B08QJJDNRC?__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&crid=24V29CBF63H47&keywords=%E3%82%B7%E3%83%9E%E3%83%8E%2B%E3%82%A8%E3%82%AF%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%B9%2B%E3%82%AF%E3%83%BC190F&qid=1665714374&qu=eyJxc2MiOiIwLjc2IiwicXNhIjoiMC4wMCIsInFzcCI6IjAuMDAifQ%3D%3D&sprefix=%E3%82%B7%E3%83%9E%E3%83%8E%2B%E3%82%A8%E3%82%AF%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%B9%2B%E3%82%AF%E3%83%BC190f%2Caps%2C203&sr=8-1&th=1&language=ja_JP",
-        "yUrl": "https://shopping.yahoo.co.jp/search?first=1&ss_first=1&ts=1665668347&mcr=ca777c3b3d4c405357d2d65dd227d847&tab_ex=commerce&sretry=0&area=13&astk=&aq=&oq=&p=%E3%82%B7%E3%83%9E%E3%83%8E+%E3%82%A8%E3%82%AF%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%B9+%E3%82%AF%E3%83%BC190F&sc_i=shp_pc_search_searchBox_2",
-        "rUrl": "https://search.rakuten.co.jp/search/mall/シマノ エクスセンス クー190F",
-        "btnStyle": "__three",
-        "desc": "COOは水深10cmのレンジを狙って開発された、水面直下特化型ルアー。シンペンの様な泳ぎなのに、フローティングで浮く。最大サイズの190Fは圧倒的存在感で寄せる、食わせる！",
-        "updatedAt": "2026-12-12",
-        "checkedAt": "2026-12-12",
-        "asins": [
-          "B08QJJDNRC"
-        ],
-        "jans": [
-          "4969363513960",
-          "4969363513984",
-          "4969363513991",
-          "4969363514004",
-          "4969363801586",
-          "4969363801593",
-          "4969363102102",
-          "4969363102119",
-          "4969363102126"
         ],
         "category": "fishing-lure",
         "tags": [
