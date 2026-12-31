@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:40:31+09:00",
+  "generatedAt": "2027-01-01T01:29:16+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -14,9 +14,9 @@
       "blogId": "4570276085332696133"
     }
   ],
-  "totalPosts": 1602,
+  "totalPosts": 1604,
   "totalPages": 16,
-  "totalRefs": 2896,
+  "totalRefs": 2911,
   "remainingDataCont": 2001,
   "cardsRefs": [
     {
@@ -128,6 +128,24 @@
       "url": "https://www.small-fishing.com/"
     },
     {
+      "file": "featured_2027_new_tackle.json",
+      "source": "template",
+      "blog": "続・スモールフィッシング",
+      "blogId": "5762894905488313779",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://tonpuku3fishing.blogspot.com/"
+    },
+    {
+      "file": "featured_2027_new_tackle.json",
+      "source": "template",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://www.small-fishing.com/"
+    },
+    {
       "file": "rakuten.json",
       "source": "template",
       "blog": "旧・スモールフィッシング",
@@ -162,24 +180,6 @@
       "postId": "",
       "title": "（テンプレート）",
       "url": "https://fishingtonpuku.blogspot.com/"
-    },
-    {
-      "file": "rakuten_shimano_sppool_sale.json",
-      "source": "template",
-      "blog": "続・スモールフィッシング",
-      "blogId": "5762894905488313779",
-      "postId": "",
-      "title": "（テンプレート）",
-      "url": "https://tonpuku3fishing.blogspot.com/"
-    },
-    {
-      "file": "rakuten_shimano_sppool_sale.json",
-      "source": "template",
-      "blog": "スモールフィッシング",
-      "blogId": "6710997826196513774",
-      "postId": "",
-      "title": "（テンプレート）",
-      "url": "https://www.small-fishing.com/"
     },
     {
       "file": "yahoo.json",
@@ -314,6 +314,24 @@
         "url": "https://www.small-fishing.com/"
       }
     ],
+    "featured_2027_new_tackle.json": [
+      {
+        "source": "template",
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://tonpuku3fishing.blogspot.com/"
+      },
+      {
+        "source": "template",
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://www.small-fishing.com/"
+      }
+    ],
     "rakuten.json": [
       {
         "source": "template",
@@ -348,22 +366,6 @@
         "postId": "",
         "title": "（テンプレート）",
         "url": "https://fishingtonpuku.blogspot.com/"
-      },
-      {
-        "source": "template",
-        "blog": "続・スモールフィッシング",
-        "blogId": "5762894905488313779",
-        "postId": "",
-        "title": "（テンプレート）",
-        "url": "https://tonpuku3fishing.blogspot.com/"
-      },
-      {
-        "source": "template",
-        "blog": "スモールフィッシング",
-        "blogId": "6710997826196513774",
-        "postId": "",
-        "title": "（テンプレート）",
-        "url": "https://www.small-fishing.com/"
       }
     ],
     "yahoo.json": [
@@ -396,7 +398,17 @@
   "unusedCards": [
     "amazon_smilesale_2026_1.json"
   ],
-  "brokenCardRefs": [],
+  "brokenCardRefs": [
+    {
+      "file": "rakuten_shimano_sppool_sale.json",
+      "source": "template",
+      "blog": "旧・スモールフィッシング",
+      "blogId": "4570276085332696133",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://fishingtonpuku.blogspot.com/"
+    }
+  ],
   "cardsCheckSkipped": false,
   "templateScanFailed": [],
   "brokenRefs": [
@@ -912,6 +924,15 @@
         "postId": "6011432188830767881",
         "title": "Apiaの新しいグローブを買ってみましたがなかなかイイですね！",
         "url": "https://www.small-fishing.com/2022/01/apia.html"
+      }
+    ],
+    "apia_foojin_ad_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1461422356023633310",
+        "title": "2027年注目の釣具メーカー新製品まとめ！シーバス・アジング・メバリングで本当に買うべきはタックルはどれか？",
+        "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
       }
     ],
     "apia_hbait.json": [
@@ -2461,6 +2482,24 @@
         "url": "https://tonpuku3fishing.blogspot.com/2023/05/shimano-2023-dialuna-s90l-first-impression.html"
       }
     ],
+    "daiwa_27_exist_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1461422356023633310",
+        "title": "2027年注目の釣具メーカー新製品まとめ！シーバス・アジング・メバリングで本当に買うべきはタックルはどれか？",
+        "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
+      }
+    ],
+    "daiwa_27_laguna_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1461422356023633310",
+        "title": "2027年注目の釣具メーカー新製品まとめ！シーバス・アジング・メバリングで本当に買うべきはタックルはどれか？",
+        "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
+      }
+    ],
     "daiwa_aluminum_surf_stand_300.json": [
       {
         "blog": "続・スモールフィッシング",
@@ -3114,6 +3153,15 @@
         "postId": "8963395122774749133",
         "title": "クオリティ高いトリプルエイトノットやクインテットノットが超簡単に作れる秘密兵器！ダイワ 速攻８の字むすび と ルアーノッターLS のインプレッション",
         "url": "https://tonpuku3fishing.blogspot.com/2022/08/daiwa-sokko-hachinoji-musubi-and-lure-knotter-ls-product-impression.html"
+      }
+    ],
+    "daiwa_super_multi_stick_mx_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1461422356023633310",
+        "title": "2027年注目の釣具メーカー新製品まとめ！シーバス・アジング・メバリングで本当に買うべきはタックルはどれか？",
+        "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
       }
     ],
     "daiya_iron_mittens_ceramics_057429_2.json": [
@@ -5097,6 +5145,13 @@
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
+        "postId": "2794362843698081073",
+        "title": "スナップにスイベルはつける派？つけない派？つける派の私が選ぶシーバス・ライトゲーム用小型スイベル決定版！【1位】",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/lure-fishing-swivel-selection.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
         "postId": "3925682534313092859",
         "title": "ライトゲーム用スナップスイベルの決定版！フィッシングファイターズ　鉄腕スーパーＳＵＳクイッククリップスイベル のインプレ",
         "url": "https://tonpuku3fishing.blogspot.com/2020/12/FishingFighters-tetsuwan-super-sus-quickclip-swivel-impression.html"
@@ -5128,6 +5183,15 @@
         "postId": "3222490594893270859",
         "title": "最近買って良かった釣り小物お買い物３選！先日買ったアレにハマって今度は違うタイプのアイテムをいろいろ買ってしまいました！",
         "url": "https://www.small-fishing.com/2026/03/fishingsmallitemsshoppingsnapholdertrashpouch.html"
+      }
+    ],
+    "fishing_fighters_tetsuwan_super_sus_swivel_generic.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2794362843698081073",
+        "title": "スナップにスイベルはつける派？つけない派？つける派の私が選ぶシーバス・ライトゲーム用小型スイベル決定版！【1位】",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/lure-fishing-swivel-selection.html"
       }
     ],
     "fishingfighters_super_sus_snap_round_type.json": [
@@ -5443,6 +5507,15 @@
         "postId": "3900624740430473733",
         "title": "これで完璧！トラブルレスとフッキング性能の理想を求めてコアマンVJ-16をシングルフック仕様にカスタマイズ！",
         "url": "https://tonpuku3fishing.blogspot.com/2022/09/coreman-vj-16-single-hook-tuning.html"
+      }
+    ],
+    "gamakatsu_luxxe_yoihime_ten2_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1461422356023633310",
+        "title": "2027年注目の釣具メーカー新製品まとめ！シーバス・アジング・メバリングで本当に買うべきはタックルはどれか？",
+        "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
       }
     ],
     "gamakatsu_onidume.json": [
@@ -9858,6 +9931,22 @@
         "url": "https://www.small-fishing.com/2025/09/imco-flintstone-revival.html"
       }
     ],
+    "nt_swivel_nt_power_swivel_generic.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2794362843698081073",
+        "title": "スナップにスイベルはつける派？つけない派？つける派の私が選ぶシーバス・ライトゲーム用小型スイベル決定版！【1位】",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/lure-fishing-swivel-selection.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "2794362843698081073",
+        "title": "スナップにスイベルはつける派？つけない派？つける派の私が選ぶシーバス・ライトゲーム用小型スイベル決定版！【1位】",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/lure-fishing-swivel-selection.html"
+      }
+    ],
     "oakley_0oo4141_whisker_prizm_black_polarized.json": [
       {
         "blog": "続・スモールフィッシング",
@@ -9927,6 +10016,24 @@
         "postId": "5861875259302260606",
         "title": "かなり快適！釣り用ヘッドライトのゴムバンドが不満なのでシリコンバンドに交換＆脱着可能バックルを装着してみました！",
         "url": "https://www.small-fishing.com/2023/03/blog-post_11.html"
+      }
+    ],
+    "olympic_27_compatto_ux_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1461422356023633310",
+        "title": "2027年注目の釣具メーカー新製品まとめ！シーバス・アジング・メバリングで本当に買うべきはタックルはどれか？",
+        "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
+      }
+    ],
+    "olympic_27_nuovo_corto_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1461422356023633310",
+        "title": "2027年注目の釣具メーカー新製品まとめ！シーバス・アジング・メバリングで本当に買うべきはタックルはどれか？",
+        "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
       }
     ],
     "orobianco_moventza_suit_case_aluminium_frame_36l_93142.json": [
@@ -10986,6 +11093,13 @@
       }
     ],
     "ripplefisher_realcrescent_2027_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1461422356023633310",
+        "title": "2027年注目の釣具メーカー新製品まとめ！シーバス・アジング・メバリングで本当に買うべきはタックルはどれか？",
+        "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
@@ -15801,6 +15915,15 @@
         "postId": "283782873838822525",
         "title": "寒い時期こそシーバスは釣れる！絶好調の2026年冬シーバス開幕戦！",
         "url": "https://www.small-fishing.com/2026/01/2025-boat-ajing-and-2026-winter-seabass-opening-wading.html"
+      }
+    ],
+    "shimano_27_sahara_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1461422356023633310",
+        "title": "2027年注目の釣具メーカー新製品まとめ！シーバス・アジング・メバリングで本当に買うべきはタックルはどれか？",
+        "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
       }
     ],
     "shimano_air_sweat_pants_wp-032w.json": [
@@ -21258,7 +21381,7 @@
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
         "postId": "1764690321020315116",
-        "title": "TZ/NANO初登場から10年！2027年ヤマガブランクス新作ライトゲームロッド ブルーカレントWizy 2ピース 考察！",
+        "title": "TZ/NANO登場から10年！2027年ヤマガブランクス新作ライトゲームロッド ブルーカレントWizy 2ピース 登場！",
         "url": "https://www.small-fishing.com/2026/12/yamaga-bluecurrent-wizy-2027-analysis.html"
       }
     ],
@@ -21266,8 +21389,15 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "1461422356023633310",
+        "title": "2027年注目の釣具メーカー新製品まとめ！シーバス・アジング・メバリングで本当に買うべきはタックルはどれか？",
+        "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "1764690321020315116",
-        "title": "TZ/NANO初登場から10年！2027年ヤマガブランクス新作ライトゲームロッド ブルーカレントWizy 2ピース 考察！",
+        "title": "TZ/NANO登場から10年！2027年ヤマガブランクス新作ライトゲームロッド ブルーカレントWizy 2ピース 登場！",
         "url": "https://www.small-fishing.com/2026/12/yamaga-bluecurrent-wizy-2027-analysis.html"
       }
     ],
@@ -21345,6 +21475,15 @@
         "postId": "7308204238961667916",
         "title": "阪神間湾奥シーバス最強ロッド？！今時期のシーバスにベストマッチなあのロッドが気になりすぎて夜も眠れない！",
         "url": "https://www.small-fishing.com/2023/05/blog-post_18.html"
+      }
+    ],
+    "yamaga_blanks_new-dawn_tactibait_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1461422356023633310",
+        "title": "2027年注目の釣具メーカー新製品まとめ！シーバス・アジング・メバリングで本当に買うべきはタックルはどれか？",
+        "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
       }
     ],
     "yamatoyo_ester_lightgame_200m.json": [
