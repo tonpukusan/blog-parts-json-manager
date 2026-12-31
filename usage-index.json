@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T03:15:29+09:00",
+  "generatedAt": "2026-12-31T10:40:38+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -14,9 +14,9 @@
       "blogId": "4570276085332696133"
     }
   ],
-  "totalPosts": 1600,
+  "totalPosts": 1602,
   "totalPages": 16,
-  "totalRefs": 2889,
+  "totalRefs": 2896,
   "remainingDataCont": 2001,
   "cardsRefs": [
     {
@@ -401,12 +401,28 @@
   "templateScanFailed": [],
   "brokenRefs": [
     {
+      "file": "ripplefisher_realcrescent_2027_generic.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "6324842283832752503",
+      "title": "リップルフィッシャーの2027年ライトゲーム用新作ロッド全5機種判明！まさかのブルカレWizyと同年登場したそのラインナップとは？",
+      "url": "https://www.small-fishing.com/2026/12/ripple-fisher-realcrescent-2027-analysis.html"
+    },
+    {
       "file": "shimano_exsence_qoo190f.json",
       "blog": "続・スモールフィッシング",
       "blogId": "5762894905488313779",
       "postId": "3584219425304100029",
       "title": "とりあえず釣りたければコレを使え！サヨリパターン最強ルアー５選＋α！",
       "url": "https://tonpuku3fishing.blogspot.com/2022/10/the-strongest-lures-recommended-with-halfbreak-pattern.html"
+    },
+    {
+      "file": "yamaga_blanks_bluecurrent_wizy_generic.json",
+      "blog": "スモールフィッシング",
+      "blogId": "6710997826196513774",
+      "postId": "1764690321020315116",
+      "title": "TZ/NANO初登場から10年！2027年ヤマガブランクス新作ライトゲームロッド ブルーカレントWizy 2ピース 考察！",
+      "url": "https://www.small-fishing.com/2026/12/yamaga-bluecurrent-wizy-2027-analysis.html"
     }
   ],
   "brokenCheckSkipped": false,
@@ -5909,6 +5925,13 @@
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
+        "postId": "3116366975976831680",
+        "title": "コスパ決定版PEラインといえばコレ！クレハ シーガーPEX8を10年使ったインプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/kureha-seaguar-pex8-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
         "postId": "4804564730897307650",
         "title": "はじめて6本撚りPEを試してみました！サンライン ソルティメイト キャリアハイ6のインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2026/03/sunline-careerhigh6-pe-line-review.html"
@@ -8175,6 +8198,20 @@
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
+        "postId": "3116366975976831680",
+        "title": "コスパ決定版PEラインといえばコレ！クレハ シーガーPEX8を10年使ったインプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/kureha-seaguar-pex8-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3116366975976831680",
+        "title": "コスパ決定版PEラインといえばコレ！クレハ シーガーPEX8を10年使ったインプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/kureha-seaguar-pex8-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
         "postId": "666090558684508804",
         "title": "薄コーティングでナチュラルな使用感！しかも強い！東レ シーバスPEパワーゲーム デイタイムX8 のインプレ",
         "url": "https://tonpuku3fishing.blogspot.com/2021/05/torayfishing-seabass-pe-powergame-daytime-x8-impression.html"
@@ -8188,6 +8225,13 @@
       }
     ],
     "kureha_seaguar_pex8_lureedition.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "3116366975976831680",
+        "title": "コスパ決定版PEラインといえばコレ！クレハ シーガーPEX8を10年使ったインプレッション！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/kureha-seaguar-pex8-impression.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -10957,6 +11001,15 @@
         "url": "https://www.small-fishing.com/2025/08/carryon-suitcase-review-rimowa-samsonite-briefing-2025.html"
       }
     ],
+    "ripplefisher_realcrescent_2027_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "6324842283832752503",
+        "title": "リップルフィッシャーの2027年ライトゲーム用新作ロッド全5機種判明！まさかのブルカレWizyと同年登場したそのラインナップとは？",
+        "url": "https://www.small-fishing.com/2026/12/ripple-fisher-realcrescent-2027-analysis.html"
+      }
+    ],
     "ripplefisher_realcrescent_rc-55.json": [
       {
         "blog": "続・スモールフィッシング",
@@ -11027,6 +11080,13 @@
         "postId": "5802232958609391248",
         "title": "2022年の西宮でのアジングはついにシーズン終了かも？！11月最終アジング釣行記３連発！",
         "url": "https://www.small-fishing.com/2022/11/202211.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "6324842283832752503",
+        "title": "リップルフィッシャーの2027年ライトゲーム用新作ロッド全5機種判明！まさかのブルカレWizyと同年登場したそのラインナップとは？",
+        "url": "https://www.small-fishing.com/2026/12/ripple-fisher-realcrescent-2027-analysis.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -21210,6 +21270,15 @@
       }
     ],
     "yamaga_blanks_bluecurrent_tz_nano_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "1764690321020315116",
+        "title": "TZ/NANO初登場から10年！2027年ヤマガブランクス新作ライトゲームロッド ブルーカレントWizy 2ピース 考察！",
+        "url": "https://www.small-fishing.com/2026/12/yamaga-bluecurrent-wizy-2027-analysis.html"
+      }
+    ],
+    "yamaga_blanks_bluecurrent_wizy_generic.json": [
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
