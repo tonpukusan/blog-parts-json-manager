@@ -1,5 +1,5 @@
 // ui_edit.js (DIV preview version)
-import { validateKattene, validateFilename, DEFAULT_FILENAME, todayString, CATEGORIES } from "./validate.js";
+import { validateKattene, validateFilename, DEFAULT_FILENAME, todayString, CATEGORIES, stripEmptyArrayKeys } from "./validate.js";
 import { normalizeAmazonUrl, normalizeUrlLite, stripAffiliateParams, detectAffiliateUrls } from "./normalize.js";
 import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
@@ -50,6 +50,8 @@ export function renderNew(root, state) {
 }
 
 function wire(root, state, file, data, isNew) {
+  // 読み込んだデータに "jans": [] 等の空配列があっても編集・保存できるよう正規化
+  stripEmptyArrayKeys(data);
   const form = root.querySelector("form");
   // 削除対象は編集中の元ファイルで固定する（画面上の未保存変更に影響されない）
   const originalFile = file;
@@ -71,6 +73,8 @@ function wire(root, state, file, data, isNew) {
   const readAll = () => {
     readForm(form, data);
     syncJans();
+    // JAN欄未操作時に既存の空配列 jans が残るケース等を保存前にキー省略形へ
+    stripEmptyArrayKeys(data);
   };
 
   const refresh = () => {
@@ -334,6 +338,7 @@ function wire(root, state, file, data, isNew) {
  * - アフィリエイト化URL: 変換可能なものは自動変換を提案、変換不可は警告のうえ確認
  */
 function preSaveCheck(root, state, file, data, isNew, janPanel = null) {
+  stripEmptyArrayKeys(data);
   // asins が空で aUrl が商品ページ形式なら、保存時に自動補完する
   if (!Array.isArray(data.asins) || data.asins.length === 0) {
     const asin = extractAsin(data.aUrl || "");

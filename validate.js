@@ -13,6 +13,19 @@ export function isAiDraft(data) {
   return data?.status === "ai-draft";
 }
 
+/**
+ * 空配列キー（jans/asins/needsReview/tags）を削除してキー省略形に正規化する。
+ * 既存データに "jans": [] 等が残っていても編集・保存できるようにするための防御。
+ * 空は空のまま扱い、値は補わない。
+ */
+export function stripEmptyArrayKeys(data) {
+  if (!data || typeof data !== "object") return data;
+  for (const key of ["jans", "asins", "needsReview", "tags"]) {
+    if (Array.isArray(data[key]) && data[key].length === 0) delete data[key];
+  }
+  return data;
+}
+
 export function validateKattene(data) {
   const errs = [];
   if (!data.title) errs.push("title が必須です");
@@ -43,8 +56,9 @@ export function validateKattene(data) {
     }
   }
   if (data.jans !== undefined) {
-    // jans は任意項目。既存パーツはキー無し＝空。空配列は書かずキー自体を省略する。
-    if (!Array.isArray(data.jans) || data.jans.length === 0
+    // jans は任意項目。既存パーツはキー無し＝空。空配列が残っていてもエラーにせず、
+    // 保存時に stripEmptyArrayKeys でキー自体を省略する。
+    if (!Array.isArray(data.jans)
         || data.jans.some((j) => typeof j !== "string" || !isValidJan(j))) {
       errs.push("jans はチェックデジットの正しいJANコード文字列の配列で入力してください（空の場合はキー自体を省略）");
     } else if (new Set(data.jans).size !== data.jans.length) {
@@ -53,8 +67,9 @@ export function validateKattene(data) {
   }
   if (data.asins !== undefined) {
     // asins は任意項目（将来のCreators API画像取得用。先頭が代表ASIN）。
-    // 既存パーツはキー無し＝空。空配列は書かずキー自体を省略する。
-    if (!Array.isArray(data.asins) || data.asins.length === 0
+    // 既存パーツはキー無し＝空。空配列が残っていてもエラーにせず、
+    // 保存時に stripEmptyArrayKeys でキー自体を省略する。
+    if (!Array.isArray(data.asins)
         || data.asins.some((a) => typeof a !== "string" || !isValidAsin(a) || a !== a.toUpperCase())) {
       errs.push("asins は英数字10文字の大文字ASIN文字列の配列で入力してください（空の場合はキー自体を省略）");
     } else if (new Set(data.asins).size !== data.asins.length) {
