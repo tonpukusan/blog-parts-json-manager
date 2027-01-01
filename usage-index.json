@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T01:29:16+09:00",
+  "generatedAt": "2027-01-01T09:26:50+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -16,7 +16,7 @@
   ],
   "totalPosts": 1604,
   "totalPages": 16,
-  "totalRefs": 2911,
+  "totalRefs": 2912,
   "remainingDataCont": 2001,
   "cardsRefs": [
     {
@@ -126,6 +126,15 @@
       "postId": "",
       "title": "（テンプレート）",
       "url": "https://www.small-fishing.com/"
+    },
+    {
+      "file": "featured_2027_new_tackle.json",
+      "source": "template",
+      "blog": "旧・スモールフィッシング",
+      "blogId": "4570276085332696133",
+      "postId": "",
+      "title": "（テンプレート）",
+      "url": "https://fishingtonpuku.blogspot.com/"
     },
     {
       "file": "featured_2027_new_tackle.json",
@@ -315,6 +324,14 @@
       }
     ],
     "featured_2027_new_tackle.json": [
+      {
+        "source": "template",
+        "blog": "旧・スモールフィッシング",
+        "blogId": "4570276085332696133",
+        "postId": "",
+        "title": "（テンプレート）",
+        "url": "https://fishingtonpuku.blogspot.com/"
+      },
       {
         "source": "template",
         "blog": "続・スモールフィッシング",
