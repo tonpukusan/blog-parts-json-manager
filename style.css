@@ -363,3 +363,51 @@ textarea[name="desc"]{
 .list-more button{ padding:10px 24px; }
 /* 画面外カードのレイアウト計算を省略（全件表示時も効く） */
 .card{ content-visibility:auto; contain-intrinsic-size:auto 180px; }
+
+/* ===== Edit: 状態バッジ＋グループ枠 ===== */
+.edit-badges{
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px 10px;
+  margin: 8px 0;
+  background: #fcfcfc;
+  max-width: 960px;
+  box-sizing: border-box;
+}
+.edit-badges .badge{ font-size: 12px; padding: 2px 9px; }
+
+.form-group{
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px 14px;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 0; /* fieldset既定のmin-content幅でスマホ時に溢れるのを防ぐ */
+  box-sizing: border-box;
+}
+.form-group > legend{
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0 6px;
+}
+/* モール別アクセント（左辺の色で見分けやすく） */
+.form-group-amazon{ border-left: 5px solid #e47911; }
+.form-group-yahoo{ border-left: 5px solid #ff0033; }
+.form-group-rakuten{ border-left: 5px solid #bf0000; }
+.form-group input, .form-group select, .form-group textarea{
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* スマホ幅：横並び行を折り返して崩れを防ぐ */
+@media (max-width: 640px){
+  body{ margin: 10px; }
+  .edit-top{ flex-wrap: wrap; }
+  #filename{ min-width: 0; width: 100%; }
+  .row-compact{ grid-template-columns: 1fr 110px 80px; }
+  .row-compact input[name="title"]{ min-width: 0; }
+  .row-dates{ grid-template-columns: 1fr 1fr; }
+  .row-dates input{ width: 100%; }
+  .form-group{ padding: 10px; }
+}
