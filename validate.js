@@ -76,6 +76,41 @@ export function validateKattene(data) {
       errs.push("asins に重複があります");
     }
   }
+  // ショートリンク拡張（2027-01-02）: ホスト限定・発行日必須/形式/未来日付・照合用必須。
+  // 照合不一致（aShortSourceAsin が asins に無い）と楽天10年期限は警告相当のため
+  // ここではエラーにしない（blog-parts の validate_products.py が警告として出す）。
+  const SHORTLINK_FIELDS = [
+    ["aShortUrl", "aShortIssuedAt", "aShortSourceAsin", "link.amazon"],
+    ["rShortUrl", "rShortIssuedAt", "rShortSourceUrl", "a.r10.to"],
+    ["yShortUrl", "yShortIssuedAt", "yShortSourceUrl", "yahoo.jp"],
+  ];
+  for (const [urlKey, issuedKey, sourceKey, host] of SHORTLINK_FIELDS) {
+    const v = data[urlKey];
+    if (v === undefined || v === null || v === "") {
+      if (data[issuedKey] || data[sourceKey]) {
+        errs.push(`${urlKey} が空の場合は ${issuedKey} / ${sourceKey} も空にしてください（キー自体を省略）`);
+      }
+      continue;
+    }
+    if (typeof v !== "string" || !new RegExp(`^https://${host.replace(/\./g, "\\.")}/[^\\s/]+/?$`).test(v.trim())) {
+      errs.push(`${urlKey} は https://${host}/ 形式のみ許容されます`);
+    }
+    const issued = data[issuedKey];
+    if (!issued || !isValidDateString(issued)) {
+      errs.push(`${urlKey} がある場合は ${issuedKey}（YYYY-MM-DD）が必須です`);
+    } else if (issued > todayString()) {
+      errs.push(`${issuedKey} が未来日付です`);
+    }
+    if (!data[sourceKey] || !String(data[sourceKey]).trim()) {
+      errs.push(`${urlKey} がある場合は ${sourceKey}（発行時点の控え）が必須です`);
+    }
+  }
+  for (const key of ["aUrl", "yUrl", "rUrl"]) {
+    const v = data[key];
+    if (typeof v === "string" && /^https?:\/\/(link\.amazon|a\.r10\.to|yahoo\.jp)\//.test(v.trim())) {
+      errs.push(`${key} にショートリンクを入れないでください（専用フィールドに保管）`);
+    }
+  }
   for (const key of ["updatedAt", "checkedAt"]) {
     const v = data[key];
     if (v !== undefined && v !== null && v !== "" && !isValidDateString(v)) {

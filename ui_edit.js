@@ -512,6 +512,21 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
         <div class="url-row"><input name="aUrl" value="${escapeAttr(data.aUrl || "")}" /><button type="button" data-open-url="aUrl" title="入力欄のURLを新しいタブで開く">開く</button></div>
       </div>
 
+
+      <div class="row-1col">
+        <label class="small">aShortUrl（Amazonショートリンク。モバイル表示で使用、ディープリンク用）</label><br>
+        <input name="aShortUrl" value="${escapeAttr(data.aShortUrl || "")}" placeholder="空欄ならキー削除" />
+      </div>
+      <div class="row-dates">
+        <div>
+          <label class="small">aShortIssuedAt（発行日）</label><br>
+          <input name="aShortIssuedAt" value="${escapeAttr(data.aShortIssuedAt || "")}" placeholder="YYYY-MM-DD" />
+        </div>
+        <div>
+          <label class="small">aShortSourceAsin（発行時点のASIN）</label><br>
+          <input name="aShortSourceAsin" value="${escapeAttr(data.aShortSourceAsin || "")}" />
+        </div>
+      </div>
       <div class="row-1col">
         <label class="small">asins（Amazon ASIN、1行に1つ・先頭が代表。将来のAPI画像取得用）</label>
         <button type="button" id="btnExtractAsin">aUrlから抽出</button><br>
@@ -523,11 +538,41 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
         <div class="url-row"><input name="yUrl" value="${escapeAttr(data.yUrl || "")}" /><button type="button" data-open-url="yUrl" title="入力欄のURLを新しいタブで開く">開く</button></div>
       </div>
 
+
+      <div class="row-1col">
+        <label class="small">yShortUrl（Yahooショートリンク。保管用、表示には使わない）</label><br>
+        <input name="yShortUrl" value="${escapeAttr(data.yShortUrl || "")}" placeholder="空欄ならキー削除" />
+      </div>
+      <div class="row-dates">
+        <div>
+          <label class="small">yShortIssuedAt（発行日）</label><br>
+          <input name="yShortIssuedAt" value="${escapeAttr(data.yShortIssuedAt || "")}" placeholder="YYYY-MM-DD" />
+        </div>
+        <div>
+          <label class="small">yShortSourceUrl（発行時点の生URL）</label><br>
+          <input name="yShortSourceUrl" value="${escapeAttr(data.yShortSourceUrl || "")}" />
+        </div>
+      </div>
       <div class="row-1col">
         <label class="small">rUrl（楽天）</label><br>
         <div class="url-row"><input name="rUrl" value="${escapeAttr(data.rUrl || "")}" /><button type="button" data-open-url="rUrl" title="入力欄のURLを新しいタブで開く">開く</button></div>
       </div>
 
+
+      <div class="row-1col">
+        <label class="small">rShortUrl（楽天ショートリンク。保管用、表示には使わない。発行後10年で成果対象外）</label><br>
+        <input name="rShortUrl" value="${escapeAttr(data.rShortUrl || "")}" placeholder="空欄ならキー削除" />
+      </div>
+      <div class="row-dates">
+        <div>
+          <label class="small">rShortIssuedAt（発行日）</label><br>
+          <input name="rShortIssuedAt" value="${escapeAttr(data.rShortIssuedAt || "")}" placeholder="YYYY-MM-DD" />
+        </div>
+        <div>
+          <label class="small">rShortSourceUrl（発行時点の生URL）</label><br>
+          <input name="rShortSourceUrl" value="${escapeAttr(data.rShortSourceUrl || "")}" />
+        </div>
+      </div>
       <div class="row-dates">
         <div>
           <label class="small">updatedAt（保存時に自動更新）</label><br>
@@ -592,7 +637,11 @@ function readForm(form, data) {
   const fd = new FormData(form);
   for (const [k, v] of fd.entries()) {
     if (k === "imgWidth") data[k] = v === "" ? 200 : Number(v);
-    else if ((k === "updatedAt" || k === "checkedAt" || k === "category") && String(v).trim() === "") delete data[k];
+    else if ((k === "updatedAt" || k === "checkedAt" || k === "category"
+        || k === "aShortUrl" || k === "aShortIssuedAt" || k === "aShortSourceAsin"
+        || k === "yShortUrl" || k === "yShortIssuedAt" || k === "yShortSourceUrl"
+        || k === "rShortUrl" || k === "rShortIssuedAt" || k === "rShortSourceUrl")
+        && String(v).trim() === "") delete data[k];
     else if (k === "asins") {
       const { all } = parseAsins(v);
       if (all.length) data.asins = all; else delete data.asins;
@@ -618,6 +667,11 @@ function writeForm(form, data) {
   if (form.asins) form.asins.value = Array.isArray(data.asins) ? data.asins.join("\n") : "";
   form.yUrl.value = data.yUrl || "";
   form.rUrl.value = data.rUrl || "";
+  for (const k of ["aShortUrl", "aShortIssuedAt", "aShortSourceAsin",
+      "yShortUrl", "yShortIssuedAt", "yShortSourceUrl",
+      "rShortUrl", "rShortIssuedAt", "rShortSourceUrl"]) {
+    if (form[k]) form[k].value = data[k] || "";
+  }
   form.desc.value = data.desc || "";
   if (form.needsReview) form.needsReview.value = Array.isArray(data.needsReview) ? data.needsReview.join("\n") : "";
   if (form.updatedAt) form.updatedAt.value = data.updatedAt || "";
