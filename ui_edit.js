@@ -4,7 +4,8 @@ import { normalizeAmazonUrl, normalizeUrlLite, stripAffiliateParams, detectAffil
 import { buildEmbedTag } from "./template.js";
 import { copyText } from "./clipboard.js";
 import { isSupported as fsSupported, saveJsonToProducts, deleteJsonFromProducts } from "./fs_access.js";
-import { showUsageModal, usageCount } from "./usage.js";
+import { showUsageModal, usageCount, usageBadge } from "./usage.js";
+import { editBadgesHtml } from "./badges.js";
 import { extractJans, extractAsin, parseAsins, isValidAsin, extractJansFromUrls, generateAffiliateSearchUrls } from "./affiliate_urls.js";
 
 // ★ 追加（common.jsから）
@@ -77,8 +78,15 @@ function wire(root, state, file, data, isNew) {
     stripEmptyArrayKeys(data);
   };
 
+  // 一覧と同じ状態バッジを編集画面上部に表示し、入力のたびに更新する
+  const updateBadges = () => {
+    const el = root.querySelector("#editBadges");
+    if (el) el.innerHTML = editBadgesHtml(data, isNew ? "" : usageBadge(state, file));
+  };
+
   const refresh = () => {
     readAll();
+    updateBadges();
     updateErrors(root, data);
     updatePreviewWithCommon(root, data);
     updateJanPreview(root, data, janPanel);
@@ -99,7 +107,7 @@ function wire(root, state, file, data, isNew) {
     });
   });
   root.querySelector("#janInput").addEventListener("input", () => { janPanel.touched = true; });
-  wireJanPanel(root, data, janPanel, readAll, refresh);
+  wireJanPanel(root, data, janPanel, readAll, refresh, updateBadges);
 
   root.querySelector("#btnNormalize").addEventListener("click", () => {
     readAll();
@@ -107,6 +115,7 @@ function wire(root, state, file, data, isNew) {
     data.yUrl = normalizeUrlLite(stripAffiliateParams(data.yUrl));
     data.rUrl = normalizeUrlLite(stripAffiliateParams(data.rUrl));
     writeForm(form, data);
+    updateBadges();
     updateErrors(root, data);
     updatePreviewWithCommon(root, data);
   });
@@ -122,6 +131,7 @@ function wire(root, state, file, data, isNew) {
     // aUrl のASINを代表（先頭）として入れる
     data.asins = [asin, ...current.filter((a) => a !== asin)];
     writeForm(form, data);
+    updateBadges();
     updateErrors(root, data);
     flash(root.querySelector("#btnExtractAsin"), "抽出しました（保存で確定）");
   });
@@ -237,6 +247,7 @@ function wire(root, state, file, data, isNew) {
       readAll();
       data.checkedAt = todayString();
       writeForm(form, data);
+      updateBadges();
       updateErrors(root, data);
       flash(btnChecked, "確認済みにしました（保存で確定）");
     });
@@ -315,6 +326,7 @@ function wire(root, state, file, data, isNew) {
     delete data.needsReview;
     data.checkedAt = todayString();
     writeForm(form, data);
+    updateBadges();
     updateErrors(root, data);
     root.querySelector(".draft-banner")?.remove();
     flash(root.querySelector("#btnSaveLocal"), "解除しました（保存で確定）");
@@ -326,6 +338,7 @@ function wire(root, state, file, data, isNew) {
 
   // 初期描画
   writeForm(form, data);
+  updateBadges();
   updateErrors(root, data);
   updatePreviewWithCommon(root, data);
   updateJanPreview(root, data, janPanel);
@@ -476,9 +489,15 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
         ? `<ul>${data.needsReview.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>` : ""}
       <button type="button" id="btnConfirmDraft">確認完了にする</button>
     </div>` : ""}
+    <div class="edit-badges">
+      <div class="small">状態バッジ（一覧画面と同じ判定。不足項目はここで確認、編集すると即時更新されます）</div>
+      <div id="editBadges" class="badge-row">${editBadgesHtml(data, state && !isNew ? usageBadge(state, file) : "")}</div>
+    </div>
     <div id="errors" class="small"></div>
 
     <form class="form-grid">
+      <fieldset class="form-group">
+        <legend>基本情報</legend>
       <div class="row-compact">
         <div>
           <label class="small">title</label><br>
@@ -505,7 +524,12 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
         <div class="url-row"><input name="imgUrl" value="${escapeAttr(data.imgUrl || "")}" /><button type="button" data-open-url="imgUrl" title="入力欄のURLを新しいタブで開く">開く</button></div>
       </div>
 
+      </fieldset>
+
       ${buildJanPanelHtml(data, isNew)}
+
+      <fieldset class="form-group form-group-amazon">
+        <legend>Amazon</legend>
 
       <div class="row-1col">
         <label class="small">aUrl（Amazon）</label><br>
@@ -533,6 +557,10 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
         <textarea name="asins" rows="2" placeholder="例: B0FBRC274P">${escapeHtml(Array.isArray(data.asins) ? data.asins.join("\n") : "")}</textarea>
       </div>
 
+      </fieldset>
+
+      <fieldset class="form-group form-group-yahoo">
+        <legend>Yahoo!ショッピング</legend>
       <div class="row-1col">
         <label class="small">yUrl（Yahoo）</label><br>
         <div class="url-row"><input name="yUrl" value="${escapeAttr(data.yUrl || "")}" /><button type="button" data-open-url="yUrl" title="入力欄のURLを新しいタブで開く">開く</button></div>
@@ -553,6 +581,10 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
           <input name="yShortSourceUrl" value="${escapeAttr(data.yShortSourceUrl || "")}" />
         </div>
       </div>
+      </fieldset>
+
+      <fieldset class="form-group form-group-rakuten">
+        <legend>楽天市場</legend>
       <div class="row-1col">
         <label class="small">rUrl（楽天）</label><br>
         <div class="url-row"><input name="rUrl" value="${escapeAttr(data.rUrl || "")}" /><button type="button" data-open-url="rUrl" title="入力欄のURLを新しいタブで開く">開く</button></div>
@@ -573,20 +605,10 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
           <input name="rShortSourceUrl" value="${escapeAttr(data.rShortSourceUrl || "")}" />
         </div>
       </div>
-      <div class="row-dates">
-        <div>
-          <label class="small">updatedAt（保存時に自動更新）</label><br>
-          <input name="updatedAt" value="${escapeAttr(data.updatedAt || "")}" placeholder="YYYY-MM-DD" />
-        </div>
-        <div>
-          <label class="small">checkedAt（最終確認日）</label><br>
-          <input name="checkedAt" value="${escapeAttr(data.checkedAt || "")}" placeholder="YYYY-MM-DD" />
-        </div>
-        <div>
-          <button type="button" id="btnChecked">今日確認済みにする</button>
-        </div>
-      </div>
+      </fieldset>
 
+      <fieldset class="form-group">
+        <legend>分類・説明・管理</legend>
       <div class="row-dates">
         <div>
           <label class="small">category（ジャンル）</label><br>
@@ -615,6 +637,21 @@ function buildFormHtml(file, data, notes = [], isNew = false, state = null) {
         <label class="small">needsReview（AI下書きの要確認事項、1行に1つ）</label><br>
         <textarea name="needsReview" rows="2">${escapeHtml(Array.isArray(data.needsReview) ? data.needsReview.join("\n") : "")}</textarea>
       </div>
+
+      <div class="row-dates">
+        <div>
+          <label class="small">updatedAt（保存時に自動更新）</label><br>
+          <input name="updatedAt" value="${escapeAttr(data.updatedAt || "")}" placeholder="YYYY-MM-DD" />
+        </div>
+        <div>
+          <label class="small">checkedAt（最終確認日）</label><br>
+          <input name="checkedAt" value="${escapeAttr(data.checkedAt || "")}" placeholder="YYYY-MM-DD" />
+        </div>
+        <div>
+          <button type="button" id="btnChecked">今日確認済みにする</button>
+        </div>
+      </div>
+      </fieldset>
     </form>
 
     <div class="primary-actions">
@@ -840,7 +877,7 @@ function updateJanPreview(root, data, janPanel) {
   }).join("");
 }
 
-function wireJanPanel(root, data, janPanel, readAll, refresh) {
+function wireJanPanel(root, data, janPanel, readAll, refresh, updateBadges = () => {}) {
   // パネルの単行入力でEnterを押してもフォーム送信（再読み込み）しないようにする
   for (const id of ["#janAsin", "#janExtraKeyword", "#janExcludeWords"]) {
     root.querySelector(id)?.addEventListener("keydown", (e) => {
@@ -888,6 +925,7 @@ function wireJanPanel(root, data, janPanel, readAll, refresh) {
 
     const form = root.querySelector("form");
     writeForm(form, data);
+    updateBadges();
     updateErrors(root, data);
     updatePreviewWithCommon(root, data);
     updateJanPreview(root, data, janPanel);
