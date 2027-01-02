@@ -12,7 +12,7 @@ export function usageIndexUrl(manifest) {
 /** usage-index.json を取得する。無ければ null（壊れない） */
 export async function loadUsageIndex(manifest) {
   try {
-    const r = await fetch(usageIndexUrl(manifest), { cache: "no-store" });
+    const r = await fetch(usageIndexUrl(manifest), { cache: "no-cache" });
     if (!r.ok) return null;
     const idx = await r.json();
     if (!idx || typeof idx !== "object" || typeof idx.usage !== "object") return null;

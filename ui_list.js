@@ -10,6 +10,10 @@ import {
   saveJsonToProducts
 } from "./fs_access.js";
 
+// 初回描画件数。全872件を一度にDOM化すると約2.7万要素・画像752枚の
+// 読み込みが発生するため、先頭だけ描画しスクロールで追加する。
+const LIST_PAGE_SIZE = 60;
+
 /** HTML escape */
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (m) => ({
@@ -210,10 +214,17 @@ export function renderList(root, state) {
     location.hash = "#/new";
   });
 
-  applyFilterAndRender(root, state);
+  applyFilterAndRender(root, state, { keepVisible: true });
 }
 
-function applyFilterAndRender(root, state) {
+function applyFilterAndRender(root, state, opts = {}) {
+  if (!opts.keepVisible || !state._visibleCount) {
+    state._visibleCount = LIST_PAGE_SIZE;
+  }
+  if (state._listObserver) {
+    state._listObserver.disconnect();
+    state._listObserver = null;
+  }
   const q = (state.qApplied || "").toLowerCase();
   const brand = state.brandApplied || "";
   const cards = state.cards || [];
@@ -294,15 +305,77 @@ function applyFilterAndRender(root, state) {
       `件数：${filtered.length} / ${cards.length}（適用中：ブランド=${brand || "すべて"} / category=${category === "__none__" ? "未分類" : (category || "すべて")} / ASIN=${state.asinApplied === "has" ? "あり" : state.asinApplied === "none" ? "なし" : "すべて"} / 検索=${state.qApplied ? "あり" : "なし"}）`;
   }
 
-  const listEl = root.querySelector("#list");
-  listEl.innerHTML = filtered.map((x) => cardHtml(state, x)).join("");
+  state._filtered = filtered;
 
-  // Wire buttons
-  listEl.querySelectorAll("[data-act]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
+  const listEl = root.querySelector("#list");
+  const visible = Math.min(state._visibleCount, filtered.length);
+  listEl.innerHTML =
+    filtered.slice(0, visible).map((x) => cardHtml(state, x)).join("") +
+    moreHtml(filtered.length - visible);
+
+  wireListButtons(root, state, listEl);
+  observeListMore(root, state, listEl);
+}
+
+/** 追加表示ボタン（残りがあるときだけ） */
+function moreHtml(remaining) {
+  if (remaining <= 0) return "";
+  return `<div id="listMore" class="list-more">
+    <button type="button" data-act="more">もっと表示（残り ${remaining} 件）</button>
+    <button type="button" data-act="all">すべて表示</button>
+  </div>`;
+}
+
+/** 次のチャンク（または全件）を末尾へ追加描画する */
+function loadMoreCards(root, state, all = false) {
+  const filtered = state._filtered || [];
+  const from = Math.min(state._visibleCount || LIST_PAGE_SIZE, filtered.length);
+  const to = all ? filtered.length : Math.min(from + LIST_PAGE_SIZE, filtered.length);
+  if (to <= from) return;
+  state._visibleCount = to;
+
+  const moreEl = root.querySelector("#listMore");
+  const html = filtered.slice(from, to).map((x) => cardHtml(state, x)).join("");
+  if (moreEl) {
+    moreEl.insertAdjacentHTML("beforebegin", html);
+    const remaining = filtered.length - to;
+    if (remaining > 0) {
+      moreEl.outerHTML = moreHtml(remaining);
+      observeListMore(root, state, root.querySelector("#list"));
+    } else {
+      moreEl.remove();
+      if (state._listObserver) {
+        state._listObserver.disconnect();
+        state._listObserver = null;
+      }
+    }
+  }
+}
+
+/** 末尾ボタンが見えたら自動で次チャンクを追加する */
+function observeListMore(root, state, listEl) {
+  const moreEl = root.querySelector("#listMore");
+  if (!moreEl || typeof IntersectionObserver === "undefined") return;
+  if (state._listObserver) state._listObserver.disconnect();
+  state._listObserver = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) loadMoreCards(root, state);
+  }, { rootMargin: "600px" });
+  state._listObserver.observe(moreEl);
+}
+
+/** ボタンはイベント委譲で1つだけ配線する（従来はカード4個×全件） */
+function wireListButtons(root, state, listEl) {
+  if (listEl.dataset.wired) return;
+  listEl.dataset.wired = "1";
+  listEl.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-act]");
+    if (!btn || !listEl.contains(btn)) return;
+    {
       const act = btn.dataset.act;
+      if (act === "more") { loadMoreCards(root, state); return; }
+      if (act === "all") { loadMoreCards(root, state, true); return; }
       const file = btn.dataset.file;
-      const item = cards.find((c) => c && c.file === file);
+      const item = (state.cards || []).find((c) => c && c.file === file);
       if (!item) return;
 
       if (act === "edit") {
@@ -327,7 +400,7 @@ function applyFilterAndRender(root, state) {
       const old = btn.textContent;
       btn.textContent = ok ? "OK" : "NG";
       setTimeout(() => (btn.textContent = old), 700);
-    });
+    }
   });
 }
 
@@ -348,7 +421,7 @@ function cardHtml(state, x) {
   const imgUrl = (x.data?.imgUrl || "").trim();
 
   const thumb = imgUrl
-    ? `<div class="thumb"><img src="${esc(imgUrl)}" alt=""></div>`
+    ? `<div class="thumb"><img src="${esc(imgUrl)}" alt="" loading="lazy" decoding="async"></div>`
     : `<div class="thumb"><div class="noimg">no image</div></div>`;
 
   const err = x.data?._error
@@ -509,7 +582,7 @@ async function markCheckedToday(root, state, item, btn) {
     item.data = data;
     btn.textContent = "保存しました";
     // フィードバックを見せてから再描画（古い順ソートではカードが後ろへ移動する）
-    setTimeout(() => applyFilterAndRender(root, state), 800);
+    setTimeout(() => applyFilterAndRender(root, state, { keepVisible: true }), 800);
   } catch (e) {
     btn.disabled = false;
     btn.textContent = old;

@@ -1,5 +1,8 @@
+// cache: "no-cache" は毎回サーバーへ再検証し、未変更なら 304 で
+// キャッシュ本文を再利用する（鮮度は保ちつつ再ダウンロードを避ける）。
+// 以前の "no-store" は約2.4MBの索引を毎回フル取得していた。
 export async function loadManifest(url) {
-  const r = await fetch(url, { cache: "no-store" });
+  const r = await fetch(url, { cache: "no-cache" });
   if (!r.ok) throw new Error(`manifest load failed: HTTP ${r.status}`);
   return await r.json(); // { baseUrl, files: [] }
 }
@@ -12,7 +15,7 @@ export async function loadManifest(url) {
  */
 export async function loadProductsIndex(url = "products-index.json") {
   try {
-    const r = await fetch(url, { cache: "no-store" });
+    const r = await fetch(url, { cache: "no-cache" });
     if (!r.ok) return null;
     const idx = await r.json();
     if (!idx || !Array.isArray(idx.items)) return null;
@@ -118,7 +121,7 @@ export async function loadCardsProgressive(manifest, onBatch, opts = {}) {
 
 async function safeFetchJson(url) {
   try {
-    const r = await fetch(url, { cache: "no-store" });
+    const r = await fetch(url, { cache: "no-cache" });
     if (!r.ok) return { _error: `HTTP ${r.status}` };
     return await r.json();
   } catch (e) {

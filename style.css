@@ -357,3 +357,9 @@ textarea[name="desc"]{
 .badge-url-none{ background:#fdecea; border-color:#f2b8b5; color:#a33; }
 .badge-img{ background:#fff4e0; border-color:#f0cd8a; }
 .badge-attr{ background:#f7f7f7; }
+
+/* ===== List incremental rendering ===== */
+.list-more{ text-align:center; margin:16px 0 24px; display:flex; gap:10px; justify-content:center; }
+.list-more button{ padding:10px 24px; }
+/* 画面外カードのレイアウト計算を省略（全件表示時も効く） */
+.card{ content-visibility:auto; contain-intrinsic-size:auto 180px; }
