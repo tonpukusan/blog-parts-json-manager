@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:26:50+09:00",
+  "generatedAt": "2027-01-02T11:00:19+09:00",
   "blogs": [
     {
       "name": "スモールフィッシング",
@@ -14,9 +14,9 @@
       "blogId": "4570276085332696133"
     }
   ],
-  "totalPosts": 1604,
+  "totalPosts": 1606,
   "totalPages": 16,
-  "totalRefs": 2912,
+  "totalRefs": 2932,
   "remainingDataCont": 2001,
   "cardsRefs": [
     {
@@ -1161,6 +1161,13 @@
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
+        "postId": "637920167822404646",
+        "title": "メバリング・アジングのフロートリグ、飛距離が欲しい場面と要らない場面、フロートのタイプ別活用方法ガイド！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/float-rig-guide-mebaring-ajing.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
         "postId": "7494829125218234762",
         "title": "フロートリグのド定番といえばコレ！アルカジックジャパン ぶっとびロッカーⅡのインプレッション",
         "url": "https://tonpuku3fishing.blogspot.com/2022/03/arukazik-japan-butobi-rocker2-impression.html"
@@ -1175,6 +1182,13 @@
     ],
     "arukazikjapan_shallowfleak_expanda.json": [
       {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "637920167822404646",
+        "title": "メバリング・アジングのフロートリグ、飛距離が欲しい場面と要らない場面、フロートのタイプ別活用方法ガイド！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/float-rig-guide-mebaring-ajing.html"
+      },
+      {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
         "postId": "8565096259504308961",
@@ -1183,6 +1197,13 @@
       }
     ],
     "arukazikjapan_shallowfleak_f.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "637920167822404646",
+        "title": "メバリング・アジングのフロートリグ、飛距離が欲しい場面と要らない場面、フロートのタイプ別活用方法ガイド！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/float-rig-guide-mebaring-ajing.html"
+      },
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
@@ -1247,6 +1268,13 @@
         "postId": "2854344585904664662",
         "title": "フロートは嫌だけど軽量ジグ単で飛距離を出したい！そんなときにおススメなラインを切らずに装着できるアタリウキ、シマノ ソアレ タイディ SF-T11Q/SF-T21Qのインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2023/03/shimano-soare-tidey-sft11q-and-sft21q-product-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "637920167822404646",
+        "title": "メバリング・アジングのフロートリグ、飛距離が欲しい場面と要らない場面、フロートのタイプ別活用方法ガイド！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/float-rig-guide-mebaring-ajing.html"
       }
     ],
     "basicgear_saltex_paragus160.json": [
@@ -2260,6 +2288,15 @@
         "url": "https://tonpuku3fishing.blogspot.com/2026/05/cotancraft-snag-gripper-2000-wading-stingray-lure-retriever-impression.html"
       }
     ],
+    "cultiva_balancer_head_jh88_generic.json": [
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "637920167822404646",
+        "title": "メバリング・アジングのフロートリグ、飛距離が欲しい場面と要らない場面、フロートのタイプ別活用方法ガイド！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/float-rig-guide-mebaring-ajing.html"
+      }
+    ],
     "daiichiseiko_autokingframe_38-150r.json": [
       {
         "blog": "スモールフィッシング",
@@ -2565,6 +2602,13 @@
         "postId": "2820456897916874987",
         "title": "最高に楽しい！神明間３月中旬のナイトメバリング３連発＆シーバスも！こんどは普段あまりやらないあの釣り方でやりました！",
         "url": "https://www.small-fishing.com/2024/03/blog-post_20.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4087271180375909478",
+        "title": "ダイワ製品の値上げは2027年1月15日から！モアザン・月下美人・ルビアスは値上げ前に買うべきか？",
+        "url": "https://www.small-fishing.com/2027/01/daiwa-price-revision-20270115.html"
       }
     ],
     "daiwa_gekka_bijin_ajing.json": [
@@ -2760,6 +2804,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "4087271180375909478",
+        "title": "ダイワ製品の値上げは2027年1月15日から！モアザン・月下美人・ルビアスは値上げ前に買うべきか？",
+        "url": "https://www.small-fishing.com/2027/01/daiwa-price-revision-20270115.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "4436195805819504680",
         "title": "今更買ってしまったブルーカレントⅢ711の実釣入魂式！3月最後のメバリングではあの魚も出た！",
         "url": "https://www.small-fishing.com/2024/04/7113.html"
@@ -2797,6 +2848,13 @@
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
+        "postId": "4087271180375909478",
+        "title": "ダイワ製品の値上げは2027年1月15日から！モアザン・月下美人・ルビアスは値上げ前に買うべきか？",
+        "url": "https://www.small-fishing.com/2027/01/daiwa-price-revision-20270115.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
         "postId": "5623813072881213235",
         "title": "遂に出た！神明間メバルで自己ベストサイズ！好調続いた４月前半、ハイシーズンのシャローメバリング！",
         "url": "https://www.small-fishing.com/2024/05/blog-post.html"
@@ -2825,6 +2883,15 @@
         "postId": "8963395122774749133",
         "title": "クオリティ高いトリプルエイトノットやクインテットノットが超簡単に作れる秘密兵器！ダイワ 速攻８の字むすび と ルアーノッターLS のインプレッション",
         "url": "https://tonpuku3fishing.blogspot.com/2022/08/daiwa-sokko-hachinoji-musubi-and-lure-knotter-ls-product-impression.html"
+      }
+    ],
+    "daiwa_morethan_branzino_cgs_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4087271180375909478",
+        "title": "ダイワ製品の値上げは2027年1月15日から！モアザン・月下美人・ルビアスは値上げ前に買うべきか？",
+        "url": "https://www.small-fishing.com/2027/01/daiwa-price-revision-20270115.html"
       }
     ],
     "daiwa_morethan_branzino_ex_ags_87lml.json": [
@@ -2890,6 +2957,13 @@
         "postId": "3325203446840232027",
         "title": "あのルアー、真面目に使ってみたらやっぱり釣れるじゃん！不調のいつもの浜ナイトゲーム、奇策で絞り出す！",
         "url": "https://www.small-fishing.com/2022/05/blog-post_29.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4087271180375909478",
+        "title": "ダイワ製品の値上げは2027年1月15日から！モアザン・月下美人・ルビアスは値上げ前に買うべきか？",
+        "url": "https://www.small-fishing.com/2027/01/daiwa-price-revision-20270115.html"
       },
       {
         "blog": "スモールフィッシング",
@@ -3022,6 +3096,15 @@
         "url": "https://tonpuku3fishing.blogspot.com/2020/08/summernightseabass.html"
       }
     ],
+    "daiwa_morethan_switch_hitter_105f-li.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4087271180375909478",
+        "title": "ダイワ製品の値上げは2027年1月15日から！モアザン・月下美人・ルビアスは値上げ前に買うべきか？",
+        "url": "https://www.small-fishing.com/2027/01/daiwa-price-revision-20270115.html"
+      }
+    ],
     "daiwa_morethan_switch_hitter_85s-lv.json": [
       {
         "blog": "旧・スモールフィッシング",
@@ -3043,6 +3126,13 @@
         "postId": "5114806918670639042",
         "title": "スローに誘うS字系！ダイワ モアザン スイッチヒッター85S-LV のインプレッション",
         "url": "https://tonpuku3fishing.blogspot.com/2022/02/daiwa-morethan-switchhitter-85s-lv-impression.html"
+      },
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4087271180375909478",
+        "title": "ダイワ製品の値上げは2027年1月15日から！モアザン・月下美人・ルビアスは値上げ前に買うべきか？",
+        "url": "https://www.small-fishing.com/2027/01/daiwa-price-revision-20270115.html"
       }
     ],
     "daiwa_omatsuri.json": [
@@ -3132,6 +3222,13 @@
       }
     ],
     "daiwa_soft_cool_ex.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4087271180375909478",
+        "title": "ダイワ製品の値上げは2027年1月15日から！モアザン・月下美人・ルビアスは値上げ前に買うべきか？",
+        "url": "https://www.small-fishing.com/2027/01/daiwa-price-revision-20270115.html"
+      },
       {
         "blog": "スモールフィッシング",
         "blogId": "6710997826196513774",
@@ -10053,6 +10150,24 @@
         "url": "https://www.small-fishing.com/2026/12/2027-notable-new-tackle-summary.html"
       }
     ],
+    "olympic_century_corto_generic.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4087271180375909478",
+        "title": "ダイワ製品の値上げは2027年1月15日から！モアザン・月下美人・ルビアスは値上げ前に買うべきか？",
+        "url": "https://www.small-fishing.com/2027/01/daiwa-price-revision-20270115.html"
+      }
+    ],
+    "olympic_super_corto_at_612l_hs_at.json": [
+      {
+        "blog": "スモールフィッシング",
+        "blogId": "6710997826196513774",
+        "postId": "4087271180375909478",
+        "title": "ダイワ製品の値上げは2027年1月15日から！モアザン・月下美人・ルビアスは値上げ前に買うべきか？",
+        "url": "https://www.small-fishing.com/2027/01/daiwa-price-revision-20270115.html"
+      }
+    ],
     "orobianco_moventza_suit_case_aluminium_frame_36l_93142.json": [
       {
         "blog": "スモールフィッシング",
@@ -12874,6 +12989,13 @@
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
+        "postId": "637920167822404646",
+        "title": "メバリング・アジングのフロートリグ、飛距離が欲しい場面と要らない場面、フロートのタイプ別活用方法ガイド！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/float-rig-guide-mebaring-ajing.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
         "postId": "8609582505461694084",
         "title": "メバリングロッド対決！ソアレ エクスチューン VS ブルーカレントTZ/NANO VS ワールドシャウラテクニカルエディション 最高の一本はどれだ？！",
         "url": "https://tonpuku3fishing.blogspot.com/2021/08/Comparison-impression-of-4-light-salt-game-rods.html"
@@ -13068,6 +13190,13 @@
         "postId": "4379845115816315699",
         "title": "絶妙スペックで予想以上に活躍シーンは広い！ヤマガブランクス ブルーカレント83/TZ NANO Flex の長期使用インプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2021/05/2019-yamaga-blanks-bluecurrent-83-tz-nano-flex-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "637920167822404646",
+        "title": "メバリング・アジングのフロートリグ、飛距離が欲しい場面と要らない場面、フロートのタイプ別活用方法ガイド！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/float-rig-guide-mebaring-ajing.html"
       },
       {
         "blog": "続・スモールフィッシング",
@@ -17504,6 +17633,13 @@
       {
         "blog": "続・スモールフィッシング",
         "blogId": "5762894905488313779",
+        "postId": "637920167822404646",
+        "title": "メバリング・アジングのフロートリグ、飛距離が欲しい場面と要らない場面、フロートのタイプ別活用方法ガイド！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/float-rig-guide-mebaring-ajing.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
         "postId": "8577190543232788451",
         "title": "ラインを切らずに装着できる超便利なフロートリグ用飛ばしウキの決定版！シマノ ソアレ アウトシュートSF-A11Q／SF-A21Q のインプレと使い方",
         "url": "https://tonpuku3fishing.blogspot.com/2021/01/shimano-soare-outshoot-sf-a11q-sf-a21q-impression.html"
@@ -17569,6 +17705,13 @@
         "postId": "2854344585904664662",
         "title": "フロートは嫌だけど軽量ジグ単で飛距離を出したい！そんなときにおススメなラインを切らずに装着できるアタリウキ、シマノ ソアレ タイディ SF-T11Q/SF-T21Qのインプレッション！",
         "url": "https://tonpuku3fishing.blogspot.com/2023/03/shimano-soare-tidey-sft11q-and-sft21q-product-impression.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "637920167822404646",
+        "title": "メバリング・アジングのフロートリグ、飛距離が欲しい場面と要らない場面、フロートのタイプ別活用方法ガイド！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/float-rig-guide-mebaring-ajing.html"
       },
       {
         "blog": "続・スモールフィッシング",
@@ -21649,6 +21792,13 @@
         "postId": "2701075767860871581",
         "title": "ライトゲームでのキャロ（スプリット）シンカー、まだわざわざ専用品を使ってるの？",
         "url": "https://tonpuku3fishing.blogspot.com/2021/01/most-convenient-split-rig-sinker-for-light-salt-lure-fishing.html"
+      },
+      {
+        "blog": "続・スモールフィッシング",
+        "blogId": "5762894905488313779",
+        "postId": "637920167822404646",
+        "title": "メバリング・アジングのフロートリグ、飛距離が欲しい場面と要らない場面、フロートのタイプ別活用方法ガイド！",
+        "url": "https://tonpuku3fishing.blogspot.com/2027/01/float-rig-guide-mebaring-ajing.html"
       }
     ],
     "ygk_lonfort_real_dtex_generic.json": [
